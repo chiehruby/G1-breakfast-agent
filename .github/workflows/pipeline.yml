@@ -1,0 +1,56 @@
+name: W13 Pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: w13-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare approved W12 stub inputs
+        shell: bash
+        run: |
+          if [[ -d data/raw/w12 ]]; then
+            mkdir -p ../W12_Backup/W12_Backup
+            cp -R data/raw/w12/. ../W12_Backup/W12_Backup/
+          fi
+      - name: Run push pipeline without Gemini
+        if: github.event_name == 'push'
+        run: python run_all.py --skip-gemini
+      - name: Run full pipeline
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SKIP_GEMINI: '0'
+        run: python run_all.py
+      - name: Save run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w13-pipeline-log
+          path: logs/run_all_*.log
+      - name: Commit generated data after a successful pipeline
+        shell: bash
+        run: |
+          git add -- data/staging data/site
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update W13 pipeline data'
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
