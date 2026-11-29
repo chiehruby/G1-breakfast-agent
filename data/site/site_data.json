@@ -1,0 +1,47 @@
+{
+  "mode": "w13-skeleton",
+  "missing_inputs": [],
+  "counts": {
+    "qburger_stores": {
+      "read": 50,
+      "published": 0
+    },
+    "mwd_stores": {
+      "read": 18,
+      "published": 0
+    },
+    "nanmen": {
+      "read": 2,
+      "published": 0
+    },
+    "events": {
+      "read": 23,
+      "published": 0
+    },
+    "insights": {
+      "read": 1,
+      "published": 1
+    }
+  },
+  "qburger_stores": [],
+  "mwd_stores": [],
+  "nanmen": [],
+  "events": [],
+  "insights": [
+    {
+      "insight_id": "I-01",
+      "card_id": "RS",
+      "claim": "根據門市數量資料，Q Burger 在文山區有 10 家門市，麥味登在文山區有 1 家門市，但因理論卡欠缺分析步驟與判斷規則，無法判定競爭態勢與資源狀況。",
+      "level": "證據不足",
+      "evidence_ids": [
+        "S-QB-文山區",
+        "S-MWD-文山區"
+      ],
+      "counter_evidence_ids": [],
+      "missing_evidence": "缺乏完整的理論卡分析步驟、判斷規則，以及兩家企業的財務與經營資源資料。",
+      "limitations": "資料僅包含區域門市數量，且理論卡內容未提供定義與分析規則。",
+      "check_result": "pass",
+      "publish_state": "auto_checked"
+    }
+  ]
+}
