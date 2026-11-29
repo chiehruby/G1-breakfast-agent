@@ -54,3 +54,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Update W13 pipeline data'
           git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Insight Agent dependencies
+        run: python -m pip install pandas
+      - name: Prepare approved W12 stub inputs
