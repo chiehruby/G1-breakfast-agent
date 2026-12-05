@@ -149,3 +149,6 @@ footer #footerText{color:var(--text);font-weight:600}
   @keyframes pop{0%{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center}100%{opacity:1;transform:scale(1);transform-box:fill-box;transform-origin:center}}
   .brand-row .bar i{transition:width .9s cubic-bezier(.2,.8,.2,1)}
 }
+
+/* Draft banner — remove on 12/6 when real data is in */
+.draft-banner{background:#b3261e;color:#fff;text-align:center;font-weight:700;padding:8px 16px;font-size:.95rem;line-height:1.4}

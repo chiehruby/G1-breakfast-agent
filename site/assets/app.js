@@ -7,6 +7,7 @@ const CONFIG = {
 
 const UI = {
   en: {
+    "draft":"DRAFT — Except the store map, all content is placeholder. Real data arrives on 6 Dec.",
     "nav.home":"Home","nav.team":"Team","nav.summary":"Summary","nav.video":"Video","nav.analysis":"Analysis","nav.insights":"Insights",
     "nav.agent":"Agent","nav.reports":"Reports","nav.conclusion":"Conclusion","nav.appendix":"Appendix","nav.glossary":"Glossary",
     "home.title":"Breakfast Atlas","home.lead":"How does Q Burger compete with My Warm Day, Laya Burger and Good Morning MACC across Taipei's 12 districts?",
@@ -32,6 +33,7 @@ const UI = {
     "an.approx":"approximate location (lane)","agent.idle":"The answer will appear here."
   },
   zh: {
+    "draft":"草稿：除門市地圖外，內容皆為暫置資料，12/6 更新為正式資料。",
     "nav.home":"首頁","nav.team":"團隊","nav.summary":"執行摘要","nav.video":"影片","nav.analysis":"分析","nav.insights":"洞察",
     "nav.agent":"Agent","nav.reports":"週報","nav.conclusion":"結論","nav.appendix":"附錄","nav.glossary":"名詞表",
     "home.title":"早餐地圖 Breakfast Atlas","home.lead":"Q Burger 如何在台北 12 區與麥味登、拉亞漢堡、早安美芝城競爭？",
