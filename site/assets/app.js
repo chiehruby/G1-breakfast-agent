@@ -1,0 +1,384 @@
+// Breakfast Atlas front end. All content comes from data/*.json so final files can be swapped in without touching code.
+const CONFIG = {
+  // Ruby's Apps Script web app URL goes here (no API key in the front end). Empty = use fallback.
+  AGENT_URL: "",
+  AGENT_TIMEOUT_MS: 45000,
+};
+
+const UI = {
+  en: {
+    "nav.home":"Home","nav.team":"Team","nav.summary":"Summary","nav.video":"Video","nav.analysis":"Analysis","nav.insights":"Insights",
+    "nav.agent":"Agent","nav.reports":"Reports","nav.conclusion":"Conclusion","nav.appendix":"Appendix","nav.glossary":"Glossary",
+    "home.title":"Breakfast Atlas","home.lead":"How does Q Burger compete with My Warm Day, Laya Burger and Good Morning MACC across Taipei's 12 districts?",
+    "home.c1":"District map, MC, RS, PARTS","home.c2":"Ask the Agent about a rival","home.c3":"Weekly report history","home.c4":"2-minute project video",
+    "ui.listen":"🔊 Listen","ui.stop":"■ Stop","team.collab":"How we worked together",
+    "an.map":"District competition map","an.metric":"Show","an.mapnote":"Colour = stores per 10,000 residents. Grey = data not complete.",
+    "an.platform":"Platform strategy","an.bonus":"(bonus)","an.all":"All four brands",
+    "agent.intro":"Pick a brand. The Agent searches the latest news, analyses it for Q Burger, and shows the answer here. Answers are not saved.",
+    "agent.district":"Or pick a district:","agent.pick":"— choose —","agent.searching":"Searching the latest news and analysing… (about 10–30 s)",
+    "agent.fallback":"The live Agent is not available right now. Showing the latest weekly report instead.",
+    "agent.live":"AI live analysis, not checked by the team.","agent.sources":"Sources",
+    "rep.note":"Each run is saved as a new report. Older reports are never overwritten.","rep.period":"Reporting period","rep.run":"Run date",
+    "rep.backfill":"Backfill","rep.scheduled":"Scheduled","rep.none":"No reports yet.","rep.qb":"What it means for Q Burger","rep.events":"Events",
+    "ap.ai":"A. AI-use disclosure","ap.src":"B. Data sources and credits","ap.learn":"C. Learning journey",
+    "tbl.district":"District","tbl.pop":"Population","tbl.brand":"Brand","tbl.stores":"Stores","tbl.density":"Per 10k","tbl.cov":"Coverage",
+    "ph":"Placeholder",
+    "home.track":"Track 1 · Competitive dynamics","home.title":"Who rules <span class=\"hl\">Taipei's breakfast</span>?",
+    "home.s1":"brands","home.s2":"districts","home.s3":"stores","home.s4":"weekly reports","home.cta1":"Explore the map","home.cta2":"Ask the Agent",
+    "home.cardTitle":"Stores in Taipei by brand","home.focal":"focal",
+    "an.storeMap":"Where the stores are","an.low":"low","an.high":"high","an.na":"incomplete","an.table":"District table",
+    "an.noPoints":"Store locations will appear here once the store lists with addresses arrive.","an.noMap":"The map could not load (no internet connection).",
+    "an.pointsNote":"Each dot is one store. Coordinates come from the members' lists or OpenStreetMap address lookup; stores without a match are counted in the density but not drawn.",
+    "an.approx":"approximate location (lane)","agent.idle":"The answer will appear here."
+  },
+  zh: {
+    "nav.home":"首頁","nav.team":"團隊","nav.summary":"執行摘要","nav.video":"影片","nav.analysis":"分析","nav.insights":"洞察",
+    "nav.agent":"Agent","nav.reports":"週報","nav.conclusion":"結論","nav.appendix":"附錄","nav.glossary":"名詞表",
+    "home.title":"早餐地圖 Breakfast Atlas","home.lead":"Q Burger 如何在台北 12 區與麥味登、拉亞漢堡、早安美芝城競爭？",
+    "home.c1":"行政區地圖、MC、RS、PARTS","home.c2":"請 Agent 分析對手","home.c3":"歷史週報","home.c4":"兩分鐘專題影片",
+    "ui.listen":"🔊 語音導覽","ui.stop":"■ 停止","team.collab":"我們如何合作",
+    "an.map":"行政區競爭地圖","an.metric":"顯示","an.mapnote":"顏色＝每萬人店數。灰色＝資料未齊。",
+    "an.platform":"平台策略","an.bonus":"（加分）","an.all":"四品牌合計",
+    "agent.intro":"選一個品牌，Agent 會即時搜尋最新新聞，從 Q Burger 的角度分析並顯示在這裡。結果不會存檔。",
+    "agent.district":"或選一個行政區：","agent.pick":"— 請選擇 —","agent.searching":"正在搜尋最新新聞並分析…（約 10–30 秒）",
+    "agent.fallback":"即時 Agent 目前無法使用，改顯示最新一期週報。",
+    "agent.live":"AI 即時分析，未經組員查核。","agent.sources":"來源",
+    "rep.note":"每次執行都另存新報告，舊報告不會被覆蓋。","rep.period":"報告期間","rep.run":"執行日期",
+    "rep.backfill":"回溯補跑","rep.scheduled":"排程執行","rep.none":"尚無報告。","rep.qb":"對 Q Burger 的意義","rep.events":"事件",
+    "ap.ai":"A. AI 使用揭露","ap.src":"B. 資料來源與版權致謝","ap.learn":"C. 學習歷程",
+    "tbl.district":"行政區","tbl.pop":"人口","tbl.brand":"品牌","tbl.stores":"店數","tbl.density":"每萬人","tbl.cov":"覆蓋",
+    "ph":"暫置內容",
+    "home.track":"Track 1 · 競合動態","home.title":"誰是<span class=\"hl\">台北早餐</span>之王？",
+    "home.s1":"個品牌","home.s2":"個行政區","home.s3":"家門市","home.s4":"期週報","home.cta1":"看地圖","home.cta2":"問 Agent",
+    "home.cardTitle":"各品牌台北門市數","home.focal":"主角",
+    "an.storeMap":"門市分布","an.low":"少","an.high":"多","an.na":"資料未齊","an.table":"行政區明細表",
+    "an.noPoints":"收到含地址的門市清單後，門市位置會顯示在這裡。","an.noMap":"地圖無法載入（沒有網路連線）。",
+    "an.pointsNote":"每個點代表一家門市。座標來自組員清單或 OpenStreetMap 地址查詢；查不到的門市會算進密度，但不畫在地圖上。",
+    "an.approx":"約略位置（以巷定位）","agent.idle":"回答會顯示在這裡。"
+  }
+};
+
+const state = { hidden: new Set(), lang: localStorage.getItem("lang") || "en", content: null, density: null, reports: [], current: null };
+const $ = (s) => document.querySelector(s);
+const t = (k) => UI[state.lang][k] ?? k;
+const L = (o) => (o && typeof o === "object" && ("en" in o || "zh" in o)) ? (o[state.lang] ?? o.en ?? "") : (o ?? "");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function getJSON(path) {
+  const r = await fetch(path, { cache: "no-cache" });
+  if (!r.ok) throw new Error(path + " " + r.status);
+  return r.json();
+}
+
+// ---------- render ----------
+// Values from build_w14_site.py carry html:true (already escaped by the script); others are plain text.
+const isHTML = (v) => v && typeof v === "object" && v.html;
+const rich = (v) => (isHTML(v) ? L(v) : esc(L(v)));
+function setText(id, val, isPh) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const ph = isPh && !isHTML(val);
+  el.innerHTML = (ph ? `<span class="ph-tag">${t("ph")}</span>` : "") + rich(val);
+  el.classList.toggle("ph", !!ph);
+}
+
+function renderStatic() {
+  document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
+  document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
+  $("#langBtn").textContent = state.lang === "en" ? "中文" : "EN";
+}
+
+function renderContent() {
+  const c = state.content;
+  if (!c) return;
+  const ph = c.placeholder;
+  ["summary", "conclusion", "mc", "parts", "platform", "valuenet", "collab"].forEach((k) => setText(k === "collab" ? "collabText" : k + "Text", c[k], ph));
+  if (c.insights_html) { $("#insightList").outerHTML = `<div id="insightList">${L(c.insights_html)}</div>`; }
+  else {
+    $("#insightList").innerHTML = (ph ? `<span class="ph-tag">${t("ph")}</span>` : "") + c.insights.map((i) => `<li>${esc(L(i))}</li>`).join("");
+    $("#insightList").classList.toggle("ph", ph);
+  }
+  $("#comparisonBox").innerHTML = c.comparison_html || "";
+  $("#evidenceBox").innerHTML = c.evidence_html || "";
+  ["apAI:appendix_ai", "apSrc:appendix_sources", "apLearn:appendix_learning"].forEach((p) => {
+    const [id, key] = p.split(":");
+    setText(id, c[key], ph);
+  });
+  $("#teamGrid").innerHTML = c.team.map((m) => `
+    <div class="card">
+      ${m.video ? `<video controls preload="metadata" playsinline src="${esc(m.video)}"></video>` : `<div class="vid-ph">D-ID v2</div>`}
+      <b>${esc(m.name)}</b><span class="role">${esc(L(m.role))}</span><div class="bio">${rich(m.bio)}</div>
+    </div>`).join("");
+  $("#glossaryList").innerHTML = c.glossary.map((g) => `<div><dt>${esc(L(g.term))}</dt><dd>${esc(L(g.def))}</dd></div>`).join("");
+  const v = $("#mainVideo");
+  if (c.video?.src && v.getAttribute("data-src") !== c.video.src) {
+    v.setAttribute("data-src", c.video.src);
+    v.innerHTML = `<source src="${esc(c.video.src)}" type="video/mp4">` +
+      (c.video.en_vtt ? `<track kind="subtitles" srclang="en" label="English" src="${esc(c.video.en_vtt)}" ${state.lang === "en" ? "default" : ""}>` : "") +
+      (c.video.zh_vtt ? `<track kind="subtitles" srclang="zh-Hant" label="中文" src="${esc(c.video.zh_vtt)}" ${state.lang === "zh" ? "default" : ""}>` : "");
+    v.load();
+  }
+  $("#videoNote").textContent = L(c.video?.note) || "";
+  $("#footerText").textContent = L(c.footer);
+  $("#scheduleText").textContent = "⏱ " + L(c.schedule);
+}
+
+// District tile map: approximate geographic layout of Taipei's 12 districts.
+const LAYOUT = [
+  ["北投", "士林", "內湖", null],
+  ["大同", "中山", "松山", "南港"],
+  ["萬華", "中正", "大安", "信義"],
+  [null, "文山", null, null],
+];
+const DISTRICT_EN = { 北投:"Beitou", 士林:"Shilin", 內湖:"Neihu", 大同:"Datong", 中山:"Zhongshan", 松山:"Songshan", 南港:"Nangang", 萬華:"Wanhua", 中正:"Zhongzheng", 大安:"Da'an", 信義:"Xinyi", 文山:"Wenshan" };
+const dName = (d) => (state.lang === "en" ? DISTRICT_EN[d] || d : d + "區");
+
+function densityFor(brand) {
+  const d = state.density;
+  const out = {};
+  for (const dist of Object.keys(d.population)) {
+    const rows = d.stores.filter((r) => r.district === dist && (brand === "ALL" || r.brand === brand));
+    const complete = rows.length > 0 && rows.every((r) => r.coverage === "complete");
+    const n = rows.reduce((a, r) => a + (r.count ?? 0), 0);
+    out[dist] = { n, complete, per10k: complete ? (n / d.population[dist]) * 10000 : null };
+  }
+  return out;
+}
+
+function renderMap() {
+  const d = state.density;
+  if (!d) return;
+  const sel = $("#brandSel");
+  const cur = sel.value || "ALL";
+  sel.innerHTML = `<option value="ALL">${t("an.all")}</option>` + d.brands.map((b) => `<option value="${esc(b.id)}">${esc(L(b.name))}</option>`).join("");
+  sel.value = cur;
+  const vals = densityFor(cur);
+  const nums = Object.values(vals).map((v) => v.per10k).filter((x) => x != null);
+  const max = Math.max(...nums, 0.0001);
+  $("#districtMap").innerHTML = LAYOUT.flat().map((dist) => {
+    if (!dist) return `<div class="dcell empty"></div>`;
+    const v = vals[dist];
+    const step = v.per10k == null ? 0 : Math.min(5, 1 + Math.floor((v.per10k / max) * 4.999));
+    const dark = step >= 4;
+    return `<div class="dcell" style="background:var(--c${step});color:${dark ? "#fff" : "var(--text)"}" title="${esc(dName(dist))}: ${v.per10k == null ? "—" : v.per10k.toFixed(2)}">
+      ${esc(dName(dist))}<small>${v.per10k == null ? "—" : v.per10k.toFixed(2)}</small></div>`;
+  }).join("");
+  const rows = Object.keys(d.population).map((dist) => {
+    const v = vals[dist];
+    return `<tr><td>${esc(dName(dist))}</td><td>${d.population[dist].toLocaleString()}</td><td>${v.n}</td><td>${v.per10k == null ? "—" : v.per10k.toFixed(2)}</td><td>${v.complete ? "complete" : "partial"}</td></tr>`;
+  }).join("");
+  $("#densityTable").innerHTML = `<caption class="note">${d.placeholder ? `<span class="ph-tag">${t("ph")}</span>` : ""}${esc(L(d.source))}</caption>
+    <tr><th>${t("tbl.district")}</th><th>${t("tbl.pop")}</th><th>${t("tbl.stores")}</th><th>${t("tbl.density")}</th><th>${t("tbl.cov")}</th></tr>${rows}`;
+  if (d.rs) {
+    $("#rsTable").innerHTML = `<tr><th>${t("tbl.brand")}</th>${d.rs.cols.map((c) => `<th>${esc(L(c))}</th>`).join("")}</tr>` +
+      d.rs.rows.map((r) => `<tr><td>${esc(L(r.brand))}</td>${r.vals.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("");
+  }
+  const dsel = $("#districtSel");
+  const dcur = dsel.value;
+  dsel.innerHTML = `<option value="">${t("agent.pick")}</option>` + Object.keys(d.population).map((x) => `<option value="${esc(x)}">${esc(dName(x))}</option>`).join("");
+  dsel.value = dcur;
+  $("#agentBrands").innerHTML = d.brands.map((b) => `<button data-brand="${esc(b.id)}">${esc(L(b.name))}</button>`).join("");
+}
+
+// ---------- reports ----------
+function renderReportList() {
+  const box = $("#reportList");
+  if (!state.reports.length) { box.innerHTML = `<p class="note">${t("rep.none")}</p>`; $("#reportView").innerHTML = ""; return; }
+  box.innerHTML = state.reports.map((r) => `<button data-rep="${esc(r.file)}" class="${state.current?.file === r.file ? "active" : ""}">${esc(r.period)}${r.run_source === "backfill" ? " ·" + t("rep.backfill") : ""}</button>`).join("");
+}
+
+async function openReport(file) {
+  const meta = state.reports.find((r) => r.file === file);
+  try {
+    const rep = await getJSON("data/reports/" + file);
+    state.current = { file, rep, meta };
+  } catch (e) {
+    state.current = { file, rep: null, meta };
+  }
+  renderReportList();
+  renderReport();
+}
+
+function reportHTML(rep, meta) {
+  if (!rep) return `<p class="note">Report file missing.</p>`;
+  const src = rep.run_source === "backfill" ? t("rep.backfill") : t("rep.scheduled");
+  return `<p><span class="tag">${esc(src)}</span> ${t("rep.period")}: <b>${esc(rep.period)}</b> · ${t("rep.run")}: ${esc(rep.run_date)}</p>
+    ${rep.placeholder ? `<p><span class="ph-tag">${t("ph")}</span></p>` : ""}
+    <h3>${t("rep.qb")}</h3><p>${esc(L(rep.q_burger_implication))}</p>
+    <h3>${t("rep.events")}</h3><ul>${(rep.events || []).map((e) => `<li>[${esc(e.event_id)}] ${esc(e.brand)} · ${esc(e.date)} · ${esc(L(e.summary))} ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">↗</a>` : ""}</li>`).join("") || "<li>—</li>"}</ul>`;
+}
+function renderReport() { const c = state.current; $("#reportView").innerHTML = c ? reportHTML(c.rep, c.meta) : ""; }
+
+// ---------- agent ----------
+async function askAgent(payload) {
+  const out = $("#agentOut");
+  out.innerHTML = `<p><span class="spinner"></span>${t("agent.searching")}</p>`;
+  if (CONFIG.AGENT_URL) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), CONFIG.AGENT_TIMEOUT_MS);
+      // text/plain avoids a CORS preflight, which Apps Script web apps do not answer.
+      const r = await fetch(CONFIG.AGENT_URL, { method: "POST", body: JSON.stringify({ ...payload, lang: state.lang }), headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const a = await r.json();
+      if (a.error) throw new Error(a.error);
+      out.innerHTML = `<p class="note">${t("agent.live")}</p><p>${esc(a.answer)}</p>` +
+        (a.sources?.length ? `<p class="note">${t("agent.sources")}:</p><ul>${a.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></li>`).join("")}</ul>` : "");
+      return;
+    } catch (e) {
+      console.warn("Agent failed, using fallback:", e.message);
+    }
+  }
+  // Fallback: district → precomputed answer; brand → latest weekly report.
+  if (payload.district && state.content?.district_fallback?.[payload.district]) {
+    out.innerHTML = `<p class="note">${t("agent.fallback")}</p><p>${esc(L(state.content.district_fallback[payload.district]))}</p>`;
+    return;
+  }
+  const latest = state.reports[0];
+  if (!latest) { out.innerHTML = `<p class="note">${t("agent.fallback")}</p><p>${t("rep.none")}</p>`; return; }
+  let rep = null;
+  try { rep = await getJSON("data/reports/" + latest.file); } catch (e) {}
+  out.innerHTML = `<p class="note">${t("agent.fallback")}</p>` + reportHTML(rep, latest);
+}
+
+// ---------- audio guide ----------
+let speaking = null;
+function pickVoice(lang) {
+  const vs = speechSynthesis.getVoices();
+  if (lang === "zh") return vs.find((v) => /Yating/i.test(v.name)) || vs.find((v) => /zh[-_]TW/i.test(v.lang)) || vs.find((v) => /^zh/i.test(v.lang));
+  return vs.find((v) => /en[-_]GB/i.test(v.lang) && /male|george|ryan|daniel|thomas/i.test(v.name)) || vs.find((v) => /en[-_]GB/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang));
+}
+function speak(btn) {
+  if (!("speechSynthesis" in window)) return;
+  if (speaking === btn) { speechSynthesis.cancel(); return; }
+  speechSynthesis.cancel();
+  const sec = document.getElementById(btn.dataset.speak);
+  const text = [...sec.querySelectorAll("h2,h3,p,li,.card b,.card span")].map((e) => e.textContent.replace(t("ph"), "")).join(". ");
+  const u = new SpeechSynthesisUtterance(text);
+  const v = pickVoice(state.lang);
+  if (v) u.voice = v;
+  u.lang = state.lang === "zh" ? "zh-TW" : "en-GB";
+  u.onend = u.onerror = () => { speaking = null; btn.textContent = t("ui.listen"); };
+  speaking = btn; btn.textContent = t("ui.stop");
+  speechSynthesis.speak(u);
+}
+
+// ---------- motion ----------
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el, target) {
+  if (target == null) { el.textContent = "—"; return; }
+  if (REDUCED || document.hidden || el.dataset.done == String(target)) { el.textContent = target; return; }
+  el.dataset.done = String(target);
+  const t0 = performance.now(), dur = 900;
+  const step = (now) => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  setTimeout(() => (el.textContent = target), dur + 150);  // final value even if frames are paused
+}
+function setupReveal() {
+  const els = document.querySelectorAll("section:not(.hero) > *, .hero > *");
+  // Never risk hidden content: skip motion when it is off, unsupported, or the page starts in a background tab.
+  if (REDUCED || document.hidden || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  els.forEach((el, i) => { el.classList.add("reveal"); el.style.transitionDelay = (el.parentElement.classList.contains("hero") ? i * 0.12 : 0) + "s"; io.observe(el); });
+  // Safety net: if the observer never fires (some embedded or background views), show everything.
+  setTimeout(() => { if (!document.querySelector(".reveal.in")) els.forEach((el) => el.classList.add("in")); }, 1500);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) els.forEach((el) => el.classList.add("in")); });
+}
+
+// ---------- wiring ----------
+// ---------- brand colours, hero bars, store map ----------
+const brandColor = (id) => getComputedStyle(document.documentElement).getPropertyValue("--" + id).trim() || "#888";
+function brandCounts() {
+  const d = state.density; const out = {};
+  if (!d) return out;
+  for (const b of d.brands) out[b.id] = d.stores.filter((r) => r.brand === b.id).reduce((a, r) => a + (r.count || 0), 0);
+  return out;
+}
+function renderHero() {
+  const d = state.density;
+  if (!d) return;
+  const counts = brandCounts();
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const max = Math.max(...Object.values(counts), 1);
+  countUp($("#statStores"), d.placeholder ? null : total);
+  countUp($("#statReports"), state.reports.length || null);
+  $("#brandBars").innerHTML = d.brands.map((b) => `<div class="brand-row"><span class="dot" style="background:${brandColor(b.id)}"></span>
+    <span class="bn">${esc(L(b.name))}${b.id === "qburger" ? `<span class="focal">${t("home.focal")}</span>` : ""}</span>
+    <span class="bar"><i data-w="${(counts[b.id] / max) * 100}%" style="width:0;background:${brandColor(b.id)}"></i></span><span class="cnt">${counts[b.id]}</span></div>`).join("");
+  setTimeout(() => document.querySelectorAll("#brandBars .bar i").forEach((i) => (i.style.width = i.dataset.w)), 60);
+  $("#brandBarsNote").innerHTML = d.placeholder ? `<span class="ph-tag">${t("ph")}</span>` : esc(L(d.source));
+  $("#brandChips").innerHTML = d.brands.map((b) => {
+    const n = (d.store_points || []).filter((p) => p.brand === b.id).length;
+    return `<button class="chip" data-chip="${esc(b.id)}" aria-pressed="${state.hidden.has(b.id) ? "false" : "true"}"><span class="dot" style="background:${brandColor(b.id)}"></span>${esc(L(b.name))} <small>${n}</small></button>`;
+  }).join("");
+}
+let lmap = null, layers = {};
+function renderStoreMap() {
+  const box = $("#storeMap"), d = state.density;
+  $("#storeMapNote").textContent = t("an.pointsNote");
+  const LF = window.L;  // Leaflet (our own L() helper is for translations)
+  if (!LF || !LF.map) { box.innerHTML = `<div class="map-empty">${t("an.noMap")}</div>`; return; }
+  if (!lmap) {
+    lmap = LF.map(box, { scrollWheelZoom: false, zoomControl: true }).setView([25.06, 121.55], 12);
+    LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap contributors" }).addTo(lmap);
+  }
+  Object.values(layers).forEach((g) => g.remove()); layers = {};
+  const pts = d?.store_points || [];
+  box.querySelector(".map-empty")?.remove();
+  if (!pts.length) {
+    const msg = document.createElement("div"); msg.className = "map-empty";
+    msg.style.cssText = "position:absolute;inset:0;z-index:500;background:color-mix(in srgb,var(--surface) 70%,transparent)";
+    msg.textContent = t("an.noPoints"); box.appendChild(msg); return;
+  }
+  const order = ["macc", "laya", "mwd", "qburger"];  // Q Burger drawn last, on top
+  for (const id of order) {
+    const g = LF.layerGroup();
+    for (const p of pts.filter((x) => x.brand === id)) {
+      const focal = id === "qburger";
+      LF.circleMarker([p.lat, p.lng], { radius: focal ? 7 : 5, color: "#fff", weight: focal ? 2 : 1.5, fillColor: brandColor(id), fillOpacity: 0.95 })
+        .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.address || "")}${p.coord_source === "nominatim_lane" ? `<br><small>${t("an.approx")}</small>` : ""}`)
+        .addTo(g);
+      const m = g.getLayers().at(-1);
+      if (!REDUCED) m.on("add", () => { const el = m.getElement(); if (el) { el.style.animationDelay = Math.min(1.2, Math.random() * 1.2) + "s"; el.classList.add("pop"); } });
+    }
+    layers[id] = g;
+    if (!state.hidden.has(id)) g.addTo(lmap);
+  }
+  const all = pts.filter((p) => !state.hidden.has(p.brand)).map((p) => [p.lat, p.lng]);
+  if (all.length) lmap.fitBounds(all, { padding: [24, 24], maxZoom: 14 });
+  setTimeout(() => lmap.invalidateSize(), 50);
+}
+
+function renderAll() { renderStatic(); renderContent(); renderHero(); renderMap(); renderStoreMap(); renderReportList(); renderReport(); }
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "langBtn") { state.lang = state.lang === "en" ? "zh" : "en"; localStorage.setItem("lang", state.lang); speechSynthesis?.cancel(); renderAll(); }
+  else if (b.id === "themeBtn") { const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; localStorage.setItem("theme", n); renderHero(); renderStoreMap(); }
+  else if (b.dataset.chip) { const id = b.dataset.chip; state.hidden.has(id) ? state.hidden.delete(id) : state.hidden.add(id); renderHero(); renderStoreMap(); }
+  else if (b.id === "menuBtn") { const open = $("#nav").classList.toggle("open"); b.setAttribute("aria-expanded", open); }
+  else if (b.dataset.rep) openReport(b.dataset.rep);
+  else if (b.dataset.brand) askAgent({ type: "brand", brand: b.dataset.brand });
+  else if (b.classList.contains("speak")) speak(b);
+});
+$("#nav").addEventListener("click", (e) => { if (e.target.tagName === "A") $("#nav").classList.remove("open"); });
+$("#brandSel").addEventListener("change", renderMap);
+$("#districtSel").addEventListener("change", (e) => { if (e.target.value) askAgent({ type: "district", district: e.target.value }); });
+
+(async function init() {
+  const saved = localStorage.getItem("theme");
+  if (saved) document.documentElement.dataset.theme = saved;
+  else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+  renderStatic();
+  setupReveal();
+  const [content, density, index, cfg] = await Promise.allSettled([getJSON("data/content.json"), getJSON("data/density.json"), getJSON("data/reports/index.json"), getJSON("data/config.json")]);
+  if (cfg.status === "fulfilled" && cfg.value.AGENT_URL) CONFIG.AGENT_URL = cfg.value.AGENT_URL;
+  if (content.status === "fulfilled") state.content = content.value; else console.error(content.reason);
+  if (density.status === "fulfilled") state.density = density.value; else console.error(density.reason);
+  if (index.status === "fulfilled") state.reports = [...index.value.reports].sort((a, b) => (a.period < b.period ? 1 : -1));
+  renderAll();
+  if (state.reports[0]) openReport(state.reports[0].file);
+})();

@@ -1,0 +1,844 @@
+{
+ "placeholder": true,
+ "source": {
+  "en": "PLACEHOLDER district numbers for layout only. Map dots: Q Burger W13 store list (Angus, 11/29) geocoded with OpenStreetMap; other brands arrive 12/6.",
+  "zh": "行政區數字為暫置，僅供版面測試。地圖點：Q Burger W13 門市清單（Angus，11/29）經 OpenStreetMap 查座標；其他品牌 12/6 交件後加入。"
+ },
+ "brands": [
+  {
+   "id": "qburger",
+   "name": {
+    "en": "Q Burger",
+    "zh": "Q Burger"
+   }
+  },
+  {
+   "id": "mwd",
+   "name": {
+    "en": "My Warm Day",
+    "zh": "麥味登"
+   }
+  },
+  {
+   "id": "laya",
+   "name": {
+    "en": "Laya Burger",
+    "zh": "拉亞漢堡"
+   }
+  },
+  {
+   "id": "macc",
+   "name": {
+    "en": "Good Morning MACC",
+    "zh": "早安美芝城"
+   }
+  }
+ ],
+ "population": {
+  "北投": 100000,
+  "士林": 115000,
+  "內湖": 130000,
+  "大同": 145000,
+  "中山": 160000,
+  "松山": 175000,
+  "南港": 190000,
+  "萬華": 205000,
+  "中正": 220000,
+  "大安": 235000,
+  "信義": 250000,
+  "文山": 265000
+ },
+ "stores": [
+  {
+   "brand": "qburger",
+   "district": "北投",
+   "count": 2,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "士林",
+   "count": 12,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "內湖",
+   "count": 4,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "大同",
+   "count": 12,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "中山",
+   "count": 10,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "松山",
+   "count": 3,
+   "coverage": "partial"
+  },
+  {
+   "brand": "qburger",
+   "district": "南港",
+   "count": 0,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "萬華",
+   "count": 6,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "中正",
+   "count": 12,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "大安",
+   "count": 11,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "信義",
+   "count": 11,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "文山",
+   "count": 9,
+   "coverage": "complete"
+  },
+  {
+   "brand": "mwd",
+   "district": "北投",
+   "count": 5,
+   "coverage": "partial"
+  },
+  {
+   "brand": "mwd",
+   "district": "士林",
+   "count": 0,
+   "coverage": "complete"
+  },
+  {
+   "brand": "mwd",
+   "district": "內湖",
+   "count": 0,
+   "coverage": "complete"
+  },
+  {
+   "brand": "mwd",
+   "district": "大同",
+   "count": 6,
+   "coverage": "complete"
+  },
+  {
+   "brand": "mwd",
+   "district": "中山",
+   "count": 6,
+   "coverage": "complete"
+  },
+  {
+   "brand": "mwd",
+   "district": "松山",
+   "count": 8,
+   "coverage": "complete"
+  },
+  {
+   "brand": "mwd",
+   "district": "南港",
+   "count": 7,
+   "coverage": "complete"
+  },
+  {
+   "brand": "mwd",
+   "district": "萬華",
+   "count": 8,
+   "coverage": "complete"
+  },
+  {
+   "brand": "mwd",
+   "district": "中正",
+   "count": 3,
+   "coverage": "complete"
+  },
+  {
+   "brand": "mwd",
+   "district": "大安",
+   "count": 12,
+   "coverage": "complete"
+  },
+  {
+   "brand": "mwd",
+   "district": "信義",
+   "count": 4,
+   "coverage": "complete"
+  },
+  {
+   "brand": "mwd",
+   "district": "文山",
+   "count": 6,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "北投",
+   "count": 8,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "士林",
+   "count": 1,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "內湖",
+   "count": 11,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "大同",
+   "count": 1,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "中山",
+   "count": 11,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "松山",
+   "count": 8,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "南港",
+   "count": 6,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "萬華",
+   "count": 10,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "中正",
+   "count": 4,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "大安",
+   "count": 7,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "信義",
+   "count": 8,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "文山",
+   "count": 0,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "北投",
+   "count": 11,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "士林",
+   "count": 6,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "內湖",
+   "count": 5,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "大同",
+   "count": 11,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "中山",
+   "count": 11,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "松山",
+   "count": 7,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "南港",
+   "count": 1,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "萬華",
+   "count": 8,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "中正",
+   "count": 5,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "大安",
+   "count": 0,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "信義",
+   "count": 4,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "文山",
+   "count": 9,
+   "coverage": "complete"
+  }
+ ],
+ "rs": {
+  "cols": [
+   {
+    "en": "Feature match with Q Burger",
+    "zh": "與 Q Burger 特徵相同"
+   },
+   {
+    "en": "Taipei stores",
+    "zh": "台北店數"
+   },
+   {
+    "en": "Nationwide stores",
+    "zh": "全國店數"
+   }
+  ],
+  "rows": [
+   {
+    "brand": {
+     "en": "My Warm Day",
+     "zh": "麥味登"
+    },
+    "vals": [
+     "TBD",
+     "TBD",
+     "TBD"
+    ]
+   },
+   {
+    "brand": {
+     "en": "Laya Burger",
+     "zh": "拉亞漢堡"
+    },
+    "vals": [
+     "TBD",
+     "TBD",
+     "TBD"
+    ]
+   },
+   {
+    "brand": {
+     "en": "Good Morning MACC",
+     "zh": "早安美芝城"
+    },
+    "vals": [
+     "TBD",
+     "TBD",
+     "TBD"
+    ]
+   }
+  ]
+ },
+ "store_points": [
+  {
+   "brand": "qburger",
+   "name": "信義林口店",
+   "address": "台北市信義區林口街116號",
+   "district": "信義",
+   "lat": 25.039906,
+   "lng": 121.580331,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "中正延平南店",
+   "address": "台北市中正區南門里延平南路199號",
+   "district": "中正",
+   "lat": 25.033041,
+   "lng": 121.507451,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "中正汀州店",
+   "address": "台北市中正區文盛里汀州路三段109號1樓",
+   "district": "中正",
+   "lat": 25.016806,
+   "lng": 121.529932,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "大安通化店",
+   "address": "台北市大安區臨江里通化街171巷39號1樓",
+   "district": "大安",
+   "lat": 25.027638,
+   "lng": 121.555678,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "松山八德店",
+   "address": "台北市松山區八德路三段12巷51弄36號",
+   "district": "松山",
+   "lat": 25.046066,
+   "lng": 121.551914,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "中山中原店",
+   "address": "台北市中山區中原街41號1樓",
+   "district": "中山",
+   "lat": 25.056968,
+   "lng": 121.52896,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "中山吉林店",
+   "address": "台北市中山區吉林路397號",
+   "district": "中山",
+   "lat": 25.065807,
+   "lng": 121.530551,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "中山天祥店",
+   "address": "台北市中山區天祥路22號1樓",
+   "district": "中山",
+   "lat": 25.061116,
+   "lng": 121.521012,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "大安樂業店",
+   "address": "台北市大安區樂業街153號",
+   "district": "大安",
+   "lat": 25.019607,
+   "lng": 121.553704,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "大橋頭店",
+   "address": "台北市大同區民權西路226號",
+   "district": "大同",
+   "lat": 25.062788,
+   "lng": 121.513229,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "大同大龍店",
+   "address": "台北市大同區大龍街150號",
+   "district": "大同",
+   "lat": 25.067758,
+   "lng": 121.515837,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "士林福港店",
+   "address": "台北市士林區福港街292號",
+   "district": "士林",
+   "lat": 25.082768,
+   "lng": 121.517672,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "士林延平店",
+   "address": "台北市士林區延平北路五段57號",
+   "district": "士林",
+   "lat": 25.080411,
+   "lng": 121.510672,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "士林通河店",
+   "address": "台北市士林區通河街125號",
+   "district": "士林",
+   "lat": 25.08076,
+   "lng": 121.52127,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "士林忠義店",
+   "address": "台北市士林區忠義街113號",
+   "district": "士林",
+   "lat": 25.107056,
+   "lng": 121.532631,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "內湖港墘店",
+   "address": "台北市內湖區麗山街68巷16號",
+   "district": "內湖",
+   "lat": 25.082056,
+   "lng": 121.579051,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "內湖康寧店",
+   "address": "台北市內湖區康寧路一段146號",
+   "district": "內湖",
+   "lat": 25.079194,
+   "lng": 121.593995,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "中正寧波店",
+   "address": "台北市中正區寧波西街100號1樓",
+   "district": "中正",
+   "lat": 25.029605,
+   "lng": 121.514469,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "中山錦州店",
+   "address": "台北市中山區吉林路205號",
+   "district": "中山",
+   "lat": 25.060099,
+   "lng": 121.530345,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "中山農安店",
+   "address": "台北市中山區農安街170號",
+   "district": "中山",
+   "lat": 25.06457,
+   "lng": 121.534499,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "中山復興店",
+   "address": "台北市中山區復興北路514巷34號1樓",
+   "district": "中山",
+   "lat": 25.065889,
+   "lng": 121.542734,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "萬華青年店",
+   "address": "台北市萬華區青年路140號1樓",
+   "district": "萬華",
+   "lat": 25.021823,
+   "lng": 121.502442,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "南港福德店",
+   "address": "台北市南港區福德街312號1樓",
+   "district": "南港",
+   "lat": 25.039365,
+   "lng": 121.587668,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "信義信安店",
+   "address": "台北市信義區信安街127號",
+   "district": "信義",
+   "lat": 25.024222,
+   "lng": 121.555922,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "信義虎林店",
+   "address": "台北市信義區信義路六段106號1樓",
+   "district": "信義",
+   "lat": 25.035867,
+   "lng": 121.577793,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "信義松仁店",
+   "address": "台北市信義區松仁路227號1樓",
+   "district": "信義",
+   "lat": 25.026296,
+   "lng": 121.568697,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "信義松山店",
+   "address": "台北市信義區松山路465巷2號",
+   "district": "信義",
+   "lat": 25.039506,
+   "lng": 121.578489,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "信義吳興店",
+   "address": "台北市信義區吳興街281巷59號",
+   "district": "信義",
+   "lat": 25.026565,
+   "lng": 121.565776,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "信義永吉店",
+   "address": "台北市信義區永吉路120巷1號1樓",
+   "district": "信義",
+   "lat": 25.045466,
+   "lng": 121.570392,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "松山南京五店",
+   "address": "台北市松山區南京東路五段250巷18弄2-1號",
+   "district": "松山",
+   "lat": 25.049946,
+   "lng": 121.566186,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "松山民生店",
+   "address": "台北市松山區民生東路四段103號1樓",
+   "district": "松山",
+   "lat": 25.05815,
+   "lng": 121.55253,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "松山撫遠店",
+   "address": "台北市松山區撫遠街352號",
+   "district": "松山",
+   "lat": 25.062738,
+   "lng": 121.56595,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "北投唭哩岸店",
+   "address": "台北市北投區立農街一段277號1樓",
+   "district": "北投",
+   "lat": 25.119463,
+   "lng": 121.505979,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "北投立農店",
+   "address": "台北市北投區立農街二段259號1樓",
+   "district": "北投",
+   "lat": 25.118848,
+   "lng": 121.514479,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "北投中和店",
+   "address": "台北市北投區中和街402號",
+   "district": "北投",
+   "lat": 25.143557,
+   "lng": 121.498192,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "北投懷德店",
+   "address": "台北市北投區建民路161-5號1樓",
+   "district": "北投",
+   "lat": 25.111373,
+   "lng": 121.519683,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "北投致遠店",
+   "address": "台北市北投區致遠一路一段95號",
+   "district": "北投",
+   "lat": 25.10932,
+   "lng": 121.51522,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "北投知行店",
+   "address": "台北市北投區知行路249號",
+   "district": "北投",
+   "lat": 25.120851,
+   "lng": 121.467087,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "文山興德店",
+   "address": "台北市文山區興隆路二段215之2號1樓",
+   "district": "文山",
+   "lat": 25.001097,
+   "lng": 121.550061,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "文山興隆店",
+   "address": "台北市文山區興隆路四段112號",
+   "district": "文山",
+   "lat": 24.983041,
+   "lng": 121.562072,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "文山萬和店",
+   "address": "台北市文山區羅斯福路五段218巷3號1樓",
+   "district": "文山",
+   "lat": 25.002008,
+   "lng": 121.53845,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "文山新光店",
+   "address": "台北市文山區新光路一段26號",
+   "district": "文山",
+   "lat": 24.989008,
+   "lng": 121.573616,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "文山恆光店",
+   "address": "台北市文山區木新路二段242號1樓",
+   "district": "文山",
+   "lat": 24.98331,
+   "lng": 121.566641,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "文山光輝店",
+   "address": "台北市文山區木柵路一段270號",
+   "district": "文山",
+   "lat": 24.98799,
+   "lng": 121.554672,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "文山世新店",
+   "address": "台北市文山區木柵路一段101號",
+   "district": "文山",
+   "lat": 24.987129,
+   "lng": 121.547512,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "文山木新店",
+   "address": "台北市文山區木新路三段224號一樓",
+   "district": "文山",
+   "lat": 24.981487,
+   "lng": 121.559299,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "文山萬隆店",
+   "address": "台北市文山區萬隆里景福街4號1樓",
+   "district": "文山",
+   "lat": 24.999643,
+   "lng": 121.539455,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "文山景福店",
+   "address": "台北市文山區景福街234號",
+   "district": "文山",
+   "lat": 24.993633,
+   "lng": 121.539372,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "內湖麗山店",
+   "address": "台北市內湖區內湖路一段629巷41號1樓",
+   "district": "內湖",
+   "lat": 25.081566,
+   "lng": 121.575012,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "qburger",
+   "name": "內湖達人店",
+   "address": "台北市內湖區內湖路二段326號",
+   "district": "內湖",
+   "lat": 25.081536,
+   "lng": 121.588771,
+   "coord_source": "nominatim_house"
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "placeholder": true,
+ "team": [
+  {
+   "name": "Koko",
+   "role": {
+    "en": "Role 1 — Store data (My Warm Day, Good Morning MACC)",
+    "zh": "Role 1：門市資料（麥味登、早安美芝城）"
+   },
+   "bio": {
+    "en": "[Placeholder] profile from W14_RoleX_Team_Profile.md",
+    "zh": "［暫置］profile from W14_RoleX_Team_Profile.md"
+   },
+   "video": ""
+  },
+  {
+   "name": "Natalia",
+   "role": {
+    "en": "Role 2 — Store data (Q Burger, Laya) and video",
+    "zh": "Role 2：門市資料（Q Burger、拉亞）與影片"
+   },
+   "bio": {
+    "en": "[Placeholder] profile from W14_RoleX_Team_Profile.md",
+    "zh": "［暫置］profile from W14_RoleX_Team_Profile.md"
+   },
+   "video": ""
+  },
+  {
+   "name": "Kenny",
+   "role": {
+    "en": "Role 3 — Strategy evidence and appendices",
+    "zh": "Role 3：策略證據與附錄"
+   },
+   "bio": {
+    "en": "[Placeholder] profile from W14_RoleX_Team_Profile.md",
+    "zh": "［暫置］profile from W14_RoleX_Team_Profile.md"
+   },
+   "video": ""
+  },
+  {
+   "name": "Angus",
+   "role": {
+    "en": "Role 4 — Comparison and final content",
+    "zh": "Role 4：比較分析與定稿"
+   },
+   "bio": {
+    "en": "[Placeholder] profile from W14_RoleX_Team_Profile.md",
+    "zh": "［暫置］profile from W14_RoleX_Team_Profile.md"
+   },
+   "video": ""
+  },
+  {
+   "name": "Ruby",
+   "role": {
+    "en": "Role 5 — Agent, reports and schedule",
+    "zh": "Role 5：Agent、週報與排程"
+   },
+   "bio": {
+    "en": "[Placeholder] profile from W14_RoleX_Team_Profile.md",
+    "zh": "［暫置］profile from W14_RoleX_Team_Profile.md"
+   },
+   "video": ""
+  },
+  {
+   "name": "Tina",
+   "role": {
+    "en": "Role 6 — Integration, website and deployment",
+    "zh": "Role 6：整合、網站與部署"
+   },
+   "bio": {
+    "en": "[Placeholder] profile from W14_RoleX_Team_Profile.md",
+    "zh": "［暫置］profile from W14_RoleX_Team_Profile.md"
+   },
+   "video": ""
+  }
+ ],
+ "collab": {
+  "en": "[Placeholder] Collaboration text from Angus.",
+  "zh": "［暫置］Collaboration text from Angus."
+ },
+ "summary": {
+  "en": "[Placeholder] Executive summary from Angus.",
+  "zh": "［暫置］Executive summary from Angus."
+ },
+ "mc": {
+  "en": "[Placeholder] MC / RS / AMC analysis from Angus and Kenny.",
+  "zh": "［暫置］MC / RS / AMC analysis from Angus and Kenny."
+ },
+ "parts": {
+  "en": "[Placeholder] PARTS analysis.",
+  "zh": "［暫置］PARTS analysis."
+ },
+ "platform": {
+  "en": "[Placeholder] Platform strategy analysis.",
+  "zh": "［暫置］Platform strategy analysis."
+ },
+ "valuenet": {
+  "en": "[Placeholder] Value Net (bonus).",
+  "zh": "［暫置］Value Net (bonus)."
+ },
+ "insights": [
+  {
+   "en": "[Placeholder] Insight 1",
+   "zh": "［暫置］Insight 1"
+  },
+  {
+   "en": "[Placeholder] Insight 2",
+   "zh": "［暫置］Insight 2"
+  },
+  {
+   "en": "[Placeholder] Insight 3",
+   "zh": "［暫置］Insight 3"
+  }
+ ],
+ "conclusion": {
+  "en": "[Placeholder] Conclusion from Angus.",
+  "zh": "［暫置］Conclusion from Angus."
+ },
+ "appendix_ai": {
+  "en": "[Placeholder] AI-use disclosure from Kenny.",
+  "zh": "［暫置］AI-use disclosure from Kenny."
+ },
+ "appendix_sources": {
+  "en": "[Placeholder] Data sources and credits from Kenny.",
+  "zh": "［暫置］Data sources and credits from Kenny."
+ },
+ "appendix_learning": {
+  "en": "[Placeholder] Learning journey from Kenny.",
+  "zh": "［暫置］Learning journey from Kenny."
+ },
+ "glossary": [
+  {
+   "term": {
+    "en": "MC (market commonality)",
+    "zh": "MC（市場共同性）"
+   },
+   "def": {
+    "en": "[Placeholder] definition from Kenny's glossary",
+    "zh": "［暫置］definition from Kenny's glossary"
+   }
+  },
+  {
+   "term": {
+    "en": "RS (resource similarity)",
+    "zh": "RS（資源相似性）"
+   },
+   "def": {
+    "en": "[Placeholder] definition",
+    "zh": "［暫置］definition"
+   }
+  },
+  {
+   "term": {
+    "en": "AMC (awareness, motivation, capability)",
+    "zh": "AMC（察覺、動機、能力）"
+   },
+   "def": {
+    "en": "[Placeholder] definition",
+    "zh": "［暫置］definition"
+   }
+  },
+  {
+   "term": {
+    "en": "PARTS",
+    "zh": "PARTS"
+   },
+   "def": {
+    "en": "[Placeholder] definition",
+    "zh": "［暫置］definition"
+   }
+  }
+ ],
+ "video": {
+  "src": "media/project_video.mp4",
+  "en_vtt": "media/project_video_en.vtt",
+  "zh_vtt": "media/project_video_zh.vtt",
+  "note": {
+   "en": "[Placeholder] Natalia's 2-minute video goes here.",
+   "zh": "［暫置］Natalia's 2-minute video goes here."
+  }
+ },
+ "district_fallback": {
+  "北投": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 北投.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 北投."
+  },
+  "士林": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 士林.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 士林."
+  },
+  "內湖": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 內湖.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 內湖."
+  },
+  "大同": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 大同.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 大同."
+  },
+  "中山": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 中山.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 中山."
+  },
+  "松山": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 松山.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 松山."
+  },
+  "南港": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 南港.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 南港."
+  },
+  "萬華": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 萬華.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 萬華."
+  },
+  "中正": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 中正.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 中正."
+  },
+  "大安": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 大安.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 大安."
+  },
+  "信義": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 信義.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 信義."
+  },
+  "文山": {
+   "en": "[Placeholder] Precomputed expand / hold / avoid answer for 文山.",
+   "zh": "［暫置］Precomputed expand / hold / avoid answer for 文山."
+  }
+ },
+ "footer": {
+  "en": "Instructors: Prof. Shihmin Lo & Prof. Katie Mei",
+  "zh": "授課教師：駱世民 & 梅筱珍"
+ },
+ "schedule": {
+  "en": "Schedule: the Agent runs automatically every Sunday at 10:00 (Taiwan time) and saves a new weekly report.",
+  "zh": "排程：Agent 每週日 10:00（台灣時間）自動執行，並另存一份新週報。"
+ }
+}

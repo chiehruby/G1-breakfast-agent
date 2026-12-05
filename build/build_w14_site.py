@@ -1,0 +1,530 @@
+"""Turn the team's W14 hand-in files into the website's data files.
+
+Usage (from the repo root):
+    py build/build_w14_site.py --inbox "../W14/inbox"
+
+Put every file you download from Drive into the inbox folder (sub-folders are fine).
+The script finds files by their agreed names (W14_RoleN_...), converts them, copies
+media into site/media/, and writes site/data/*.json. Anything it cannot find keeps
+its placeholder, and is listed in the report at the end. It never invents values.
+"""
+import argparse, csv, html, json, re, shutil, sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+SITE = REPO / "site"
+DATA = SITE / "data"
+MEDIA = SITE / "media"
+
+DISTRICTS = ["北投", "士林", "內湖", "大同", "中山", "松山", "南港", "萬華", "中正", "大安", "信義", "文山"]
+DISTRICT_EN = {"beitou": "北投", "shilin": "士林", "neihu": "內湖", "datong": "大同", "zhongshan": "中山", "songshan": "松山",
+               "nangang": "南港", "wanhua": "萬華", "zhongzheng": "中正", "daan": "大安", "da'an": "大安", "xinyi": "信義", "wenshan": "文山"}
+BRANDS = {  # id: (EN, ZH, aliases)
+    "qburger": ("Q Burger", "Q Burger", ["q burger", "qburger", "饗樂", "q burger 早午餐"]),
+    "mwd": ("My Warm Day", "麥味登", ["my warm day", "麥味登", "mwd"]),
+    "laya": ("Laya Burger", "拉亞漢堡", ["laya", "laya burger", "拉亞", "拉亞漢堡"]),
+    "macc": ("Good Morning MACC", "早安美芝城", ["good morning macc", "macc", "美芝城", "早安美芝城"]),
+}
+ROLES = {1: "Koko", 2: "Natalia", 3: "Kenny", 4: "Angus", 5: "Ruby", 6: "Tina"}
+
+report = {"ok": [], "missing": [], "warn": []}
+ok = report["ok"].append
+missing = report["missing"].append
+warn = report["warn"].append
+
+
+# ---------------- helpers ----------------
+def find(inbox, pattern):
+    """Newest file whose name matches the regex (case-insensitive)."""
+    hits = [p for p in inbox.rglob("*") if p.is_file() and re.search(pattern, p.name, re.I)]
+    return max(hits, key=lambda p: p.stat().st_mtime) if hits else None
+
+
+def read_text(p):
+    for enc in ("utf-8-sig", "utf-8", "cp950"):
+        try:
+            return p.read_text(encoding=enc)
+        except UnicodeDecodeError:
+            continue
+    return p.read_text(encoding="utf-8", errors="replace")
+
+
+def read_csv(p):
+    text = read_text(p)
+    dialect = csv.Sniffer().sniff(text[:2000], delimiters=",\t;") if text.strip() else csv.excel
+    rows = list(csv.DictReader(text.splitlines(), dialect=dialect))
+    return [{(k or "").strip().lower(): (v or "").strip() for k, v in r.items()} for r in rows]
+
+
+def num(s):
+    try:
+        return float(str(s).replace(",", "").strip())
+    except ValueError:
+        return None
+
+
+def brand_id(s):
+    s2 = (s or "").strip().lower()
+    for bid, (_, _, aliases) in BRANDS.items():
+        if s2 == bid or any(a in s2 for a in aliases):
+            return bid
+    return None
+
+
+def district(s):
+    s2 = (s or "").strip().replace("臺北市", "").replace("台北市", "").replace("區", "")
+    if s2 in DISTRICTS:
+        return s2
+    return DISTRICT_EN.get(s2.lower().replace(" district", "").replace("-", "").strip())
+
+
+def inline_md(s):
+    s = html.escape(s, quote=False)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
+    s = re.sub(r"(?<![\"'>])(https?://[^\s<]+)", r'<a href="\1" target="_blank" rel="noopener">\1</a>', s)
+    return s
+
+
+def md_to_html(md):
+    """Small, safe Markdown subset: headings, paragraphs, bullet/numbered lists, tables."""
+    out, para, lst, tbl = [], [], None, []
+
+    def flush():
+        nonlocal para, lst, tbl
+        if para:
+            out.append("<p>" + " ".join(inline_md(x) for x in para) + "</p>")
+        if lst:
+            tag, items = lst
+            out.append(f"<{tag}>" + "".join(f"<li>{inline_md(i)}</li>" for i in items) + f"</{tag}>")
+        if tbl:
+            rows = [[c.strip() for c in r.strip().strip("|").split("|")] for r in tbl if not re.match(r"^\s*\|?\s*:?-{2,}", r)]
+            if rows:
+                head, body = rows[0], rows[1:]
+                out.append('<div class="table-wrap"><table><tr>' + "".join(f"<th>{inline_md(c)}</th>" for c in head) + "</tr>" +
+                           "".join("<tr>" + "".join(f"<td>{inline_md(c)}</td>" for c in r) + "</tr>" for r in body) + "</table></div>")
+        para, lst, tbl = [], None, []
+
+    for line in md.splitlines():
+        s = line.rstrip()
+        if not s.strip():
+            flush(); continue
+        if s.lstrip().startswith("|"):
+            if para or lst: flush()
+            tbl.append(s); continue
+        elif tbl:
+            flush()
+        m = re.match(r"^(#{1,6})\s+(.*)", s)
+        if m:
+            flush()
+            lvl = min(6, len(m.group(1)) + 2)
+            out.append(f"<h{lvl}>{inline_md(m.group(2))}</h{lvl}>"); continue
+        m = re.match(r"^\s*([-*]|\d+[.)])\s+(.*)", s)
+        if m:
+            tag = "ol" if m.group(1)[0].isdigit() else "ul"
+            if para: flush()
+            if lst and lst[0] != tag: flush()
+            if not lst: lst = (tag, [])
+            lst[1].append(m.group(2)); continue
+        if lst and line.startswith(("  ", "\t")):
+            lst[1][-1] += " " + s.strip(); continue
+        if lst: flush()
+        para.append(s.strip())
+    flush()
+    return "\n".join(out)
+
+
+def split_sections(md):
+    """[(heading, body_md)] for every #/##/### heading; text before the first heading has heading ''."""
+    parts, head, buf = [], "", []
+    for line in md.splitlines():
+        m = re.match(r"^#{1,3}\s+(.*)", line)
+        if m:
+            parts.append((head, "\n".join(buf))); head, buf = m.group(1).strip(), []
+        else:
+            buf.append(line)
+    parts.append((head, "\n".join(buf)))
+    return [(h, b.strip()) for h, b in parts if b.strip() or h]
+
+
+def pick(sections, *keywords):
+    """Body of the first section whose heading contains any keyword (case-insensitive)."""
+    for h, b in sections:
+        hl = h.lower()
+        if b and any(k.lower() in hl for k in keywords):
+            return b
+    return None
+
+
+def bi(md_text):
+    """Bilingual value. If the text has '## English' / '## 中文' style halves, split them; otherwise use it for both."""
+    secs = split_sections(md_text)
+    en = pick(secs, "english", "(en)", "en version")
+    zh = pick(secs, "中文", "(zh)", "zh version")
+    if en and zh:
+        return {"en": md_to_html(en), "zh": md_to_html(zh), "html": True}
+    h = md_to_html(md_text)
+    return {"en": h, "zh": h, "html": True}
+
+
+def table_html(rows, limit=None):
+    if not rows:
+        return ""
+    cols = list(rows[0].keys())
+    body = rows[:limit] if limit else rows
+    return ('<div class="table-wrap"><table><tr>' + "".join(f"<th>{html.escape(c)}</th>" for c in cols) + "</tr>" +
+            "".join("<tr>" + "".join(f"<td>{inline_md(r.get(c, ''))}</td>" for c in cols) + "</tr>" for r in body) + "</table></div>")
+
+
+def copy_media(src, rel):
+    dst = SITE / rel
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+    mb = dst.stat().st_size / 1e6
+    if mb > 95:
+        warn(f"{rel} is {mb:.0f} MB. GitHub rejects files over 100 MB; re-export smaller.")
+    elif mb > 50:
+        warn(f"{rel} is {mb:.0f} MB. GitHub warns above 50 MB; consider a smaller export.")
+    return rel.replace("\\", "/")
+
+
+# ---------------- converters ----------------
+def build_density(inbox, dens):
+    rows = []
+    for role in (1, 2):
+        p = find(inbox, rf"W14_Role{role}_.*Density.*\.csv$")
+        if not p:
+            missing(f"Role {role} ({ROLES[role]}) density CSV"); continue
+        got = read_csv(p)
+        rows += got
+        ok(f"Role {role} density: {p.name} ({len(got)} rows)")
+    if not rows:
+        return False
+    pop, stores, months = {}, [], set()
+    for r in rows:
+        b, d = brand_id(r.get("brand")), district(r.get("district"))
+        if not b or not d:
+            warn(f"Skipped density row (unknown brand/district): {r.get('brand')} / {r.get('district')}"); continue
+        pv = num(r.get("population"))
+        if pv:
+            if d in pop and abs(pop[d] - pv) > 0.5:
+                warn(f"Population for {d} differs between files: {pop[d]:.0f} vs {pv:.0f}")
+            pop.setdefault(d, pv)
+        if r.get("year_month"):
+            months.add(r["year_month"])
+        cov = (r.get("coverage") or "").lower()
+        cnt = num(r.get("confirmed_store_count"))
+        stores.append({"brand": b, "district": d, "count": int(cnt) if cnt is not None else 0,
+                       "coverage": cov if cov in ("complete", "partial", "missing") else "partial"})
+    for b in BRANDS:
+        have = {s["district"] for s in stores if s["brand"] == b}
+        if len(have) < 12:
+            warn(f"{BRANDS[b][0]}: only {len(have)}/12 districts in density files")
+    lost = [d for d in DISTRICTS if d not in pop]
+    if lost:
+        warn("No population for: " + "、".join(lost))
+    if len(months) > 1:
+        warn("Different population months: " + ", ".join(sorted(months)))
+    dens["population"] = {d: int(pop[d]) for d in DISTRICTS if d in pop}
+    dens["stores"] = stores
+    dens["placeholder"] = False
+    src = "Population: data.gov.tw 128370" + (f" ({', '.join(sorted(months))})" if months else "") + ". Stores: Role 1 (Koko) and Role 2 (Natalia), merged by Angus."
+    dens["source"] = {"en": src, "zh": src.replace("Population", "人口").replace("Stores", "門市")}
+    return True
+
+
+GEOCODE_CACHE = REPO / "build" / "geocode_cache.json"
+
+
+def _nominatim(params):
+    import time, urllib.parse, urllib.request
+    params = {**params, "format": "json", "limit": 1, "countrycodes": "tw"}
+    url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"User-Agent": "cdps-student-course-project/1.0"})
+    time.sleep(1.1)  # Nominatim policy: at most 1 request per second
+    with urllib.request.urlopen(req, timeout=20) as r:
+        hits = json.loads(r.read().decode("utf-8"))
+    if hits:
+        lat, lng = float(hits[0]["lat"]), float(hits[0]["lon"])
+        if 24.95 < lat < 25.22 and 121.45 < lng < 121.67:
+            return round(lat, 6), round(lng, 6), hits[0].get("display_name", "")
+    return None
+
+
+def geocode(address, cache):
+    """Nominatim (OpenStreetMap), free. Tries the exact house number first, then the lane (巷).
+    Returns (lat, lng, precision) with precision 'house' or 'lane', or None. Road-only matches are
+    rejected because they can be far from the store. Results are cached in build/geocode_cache.json."""
+    key = address.strip()
+    if key in cache:
+        return tuple(cache[key]) if cache[key] else None
+    a = re.sub(r"^(臺北市|台北市)", "", key.replace("台", "臺"))
+    a = re.sub(r"^\d{3,6}", "", a)                 # postcode
+    a = re.sub(r"^[\u4e00-\u9fff]{2}區", "", a)     # district (the street search does not need it)
+    a = re.sub(r"^[\u4e00-\u9fff]{1,3}里(?=[\u4e00-\u9fff]+(?:路|街|大道))", "", a)  # village (里) name
+    m = re.match(r"(.+?(?:路|街|大道)(?:[一二三四五六七八九十]+段)?)((?:\d+巷)?(?:\d+弄)?)(\d+)(?:[之-]\d+)?號", a)
+    want = re.search(r"([一-鿿]{2})區", key.replace("台", "臺"))
+    def same_district(hit):  # geocode district check: the match must be in the district written in the address
+        return hit and (not want or want.group(1) + "區" in hit[2])
+    res = None
+    try:
+        if m:
+            road, lane, no = m.group(1), m.group(2), m.group(3)
+            hit = _nominatim({"street": f"{no} {road}{lane}", "city": "臺北市"})
+            if same_district(hit):
+                res = (hit[0], hit[1], "house")
+            elif lane:
+                hit = _nominatim({"q": "臺北市" + road + re.sub(r"\d+弄$", "", lane)})
+                if same_district(hit):
+                    res = (hit[0], hit[1], "lane")
+    except Exception as e:
+        warn(f"Geocoding failed for {key}: {e}")
+        return None
+    cache[key] = list(res) if res else None
+    return res
+
+
+def build_store_lists(inbox, dens, do_geocode=True):
+    allrows = []
+    for role in (1, 2):
+        p = find(inbox, rf"W14_Role{role}_.*Stores.*\.csv$")
+        if p:
+            got = read_csv(p); allrows += got
+            ok(f"Role {role} store list: {p.name} ({len(got)} rows)")
+        else:
+            missing(f"Role {role} ({ROLES[role]}) store list CSV")
+    if not allrows:
+        return
+    cache = json.loads(GEOCODE_CACHE.read_text(encoding="utf-8")) if GEOCODE_CACHE.exists() else {}
+    pts, given, looked, failed = [], 0, 0, []
+    for r in allrows:
+        b = brand_id(r.get("brand"))
+        if not b:
+            continue
+        lat, lng = num(r.get("latitude") or r.get("lat")), num(r.get("longitude") or r.get("lng"))
+        src = "member"
+        if lat and lng and 24.9 < lat < 25.3 and 121.4 < lng < 121.7:
+            given += 1
+        else:
+            lat = lng = None
+            addr = r.get("address") or r.get("address_raw") or ""
+            if do_geocode and addr:
+                hit = geocode(addr, cache)
+                if hit:
+                    lat, lng, prec = hit; src = "nominatim_" + prec; looked += 1
+                else:
+                    failed.append(f"{r.get('store_name', '')} ({addr})")
+        if lat and lng:
+            pts.append({"brand": b, "name": r.get("store_name", ""), "address": r.get("address") or r.get("address_raw") or "",
+                        "district": district(r.get("district")) or "", "lat": lat, "lng": lng, "coord_source": src})
+    GEOCODE_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
+    dens["store_points"] = pts
+    ok(f"Store points: {len(pts)} of {len(allrows)} (member coordinates {given}, looked up {looked})")
+    if failed:
+        warn(f"No coordinates for {len(failed)} stores (counted in density, not drawn on the map): " + "; ".join(failed[:10]) + (" …" if len(failed) > 10 else ""))
+
+
+def build_angus(inbox, content, dens):
+    p = find(inbox, r"W14_Role4_.*Insights.*\.md$")
+    if p:
+        secs = split_sections(read_text(p))
+        mapping = {"summary": ("executive summary", "summary", "執行摘要"), "insights_html": ("insight", "洞察"),
+                   "conclusion": ("conclusion", "結論"), "collab": ("collaboration", "teamwork", "協作", "合作"),
+                   "mc": ("mc", "rs", "amc", "competitive dynamics"), "parts": ("parts",),
+                   "platform": ("platform", "平台"), "valuenet": ("value net", "價值網")}
+        for key, kws in mapping.items():
+            body = pick(secs, *kws)
+            if body:
+                content[key] = bi(body); ok(f"Angus → {key}")
+            else:
+                missing(f"Angus Insights.md section for '{key}' (heading containing: {', '.join(kws)})")
+    else:
+        missing("Role 4 (Angus) Insights.md")
+    p = find(inbox, r"W14_Role4_.*Comparison.*\.csv$")
+    if p:
+        rows = read_csv(p)
+        content["comparison_html"] = table_html(rows)
+        ok(f"Angus comparison table: {len(rows)} rows")
+    else:
+        missing("Role 4 (Angus) Comparison.csv")
+    p = find(inbox, r"W14_Role4_.*Page_Content_Map.*\.md$")
+    if p:
+        ok(f"Angus page map found: {p.name} (read it by hand to check placement)")
+    else:
+        missing("Role 4 (Angus) Page_Content_Map.md")
+
+
+def build_kenny(inbox, content):
+    p = find(inbox, r"W14_Role3_.*Appendi.*\.md$")
+    if p:
+        secs = split_sections(read_text(p))
+        for key, kws in {"appendix_ai": ("ai", "人工智慧", "ai 使用"), "appendix_sources": ("source", "copyright", "credit", "來源", "版權"),
+                         "appendix_learning": ("learning", "journey", "學習")}.items():
+            body = pick(secs, *kws)
+            if body:
+                content[key] = bi(body); ok(f"Kenny → {key}")
+            else:
+                missing(f"Kenny Appendices.md section for '{key}'")
+    else:
+        missing("Role 3 (Kenny) Appendices.md")
+    p = find(inbox, r"W14_Role3_.*Glossary.*\.md$")
+    if p:
+        text = read_text(p)
+        terms = []
+        for line in text.splitlines():  # table rows: | term | definition | (optional | 中文 |)
+            if line.strip().startswith("|") and not re.match(r"^\s*\|?\s*:?-{2,}", line):
+                cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                if len(cells) >= 2 and cells[0].lower() not in ("term", "名詞", "terms"):
+                    zh_def = cells[2] if len(cells) >= 3 else cells[1]
+                    terms.append({"term": {"en": cells[0], "zh": cells[0]}, "def": {"en": cells[1], "zh": zh_def}})
+        if not terms:  # "### Term" + paragraph, or "**Term**: definition"
+            for h, b in split_sections(text):
+                if h and b:
+                    terms.append({"term": {"en": h, "zh": h}, "def": {"en": " ".join(b.split()), "zh": " ".join(b.split())}})
+            for m in re.finditer(r"^\s*[-*]?\s*\*\*(.+?)\*\*\s*[:：—-]\s*(.+)$", text, re.M):
+                terms.append({"term": {"en": m.group(1), "zh": m.group(1)}, "def": {"en": m.group(2), "zh": m.group(2)}})
+        if terms:
+            content["glossary"] = terms; ok(f"Kenny glossary: {len(terms)} terms")
+        else:
+            warn("Kenny glossary found but no terms could be read; check its format.")
+    else:
+        missing("Role 3 (Kenny) Glossary.md")
+    p = find(inbox, r"W14_Role3_.*Evidence.*\.csv$")
+    if p:
+        rows = read_csv(p)
+        content["evidence_html"] = table_html(rows); ok(f"Kenny evidence: {len(rows)} rows")
+    else:
+        missing("Role 3 (Kenny) Evidence.csv")
+
+
+def build_team(inbox, content):
+    for role, name in ROLES.items():
+        m = next((x for x in content["team"] if x["name"] == name), None)
+        if m is None:
+            continue
+        p = find(inbox, rf"W14_Role{role}_Team_Profile\.md$")
+        if p:
+            m["bio"] = bi(read_text(p)); ok(f"Profile: {name}")
+        else:
+            missing(f"Profile: Role {role} {name}")
+        v = find(inbox, rf"W14_Role{role}_Team_DID_v2\.(mp4|webm|mov)$")
+        if v:
+            m["video"] = copy_media(v, f"media/team/role{role}_did_v2{v.suffix.lower()}"); ok(f"D-ID v2: {name}")
+            if v.suffix.lower() == ".mov":
+                warn(f"{name}'s D-ID is .mov; some browsers cannot play it. Ask for MP4.")
+        else:
+            missing(f"D-ID v2 video: Role {role} {name}")
+
+
+def build_video(inbox, content):
+    v = find(inbox, r"W14_Role2_.*Animation\.(mp4|webm)$")
+    if v:
+        content["video"]["src"] = copy_media(v, "media/project_video" + v.suffix.lower())
+        content["video"]["note"] = {"en": "Draft video (W14).", "zh": "影片初稿（W14）。"}
+        ok(f"Project video: {v.name}")
+    else:
+        missing("Role 2 (Natalia) Animation.mp4")
+    for lang in ("EN", "ZH"):
+        s = find(inbox, rf"W14_Role2_.*_{lang}\.(vtt|srt)$")
+        key = lang.lower() + "_vtt"
+        if not s:
+            missing(f"Natalia {lang} subtitles (.vtt)"); continue
+        dst = SITE / f"media/project_video_{lang.lower()}.vtt"
+        text = read_text(s)
+        if s.suffix.lower() == ".srt":  # convert SRT → WebVTT
+            text = "WEBVTT\n\n" + re.sub(r"(\d\d:\d\d:\d\d),(\d\d\d)", r"\1.\2", text)
+            warn(f"{s.name} was SRT; converted to WebVTT.")
+        elif not text.lstrip().startswith("WEBVTT"):
+            warn(f"{s.name} does not start with WEBVTT; browsers may ignore it.")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(text, encoding="utf-8")
+        content["video"][key] = f"media/project_video_{lang.lower()}.vtt"
+        ok(f"{lang} subtitles: {s.name}")
+
+
+def build_ruby(inbox, config):
+    p = find(inbox, r"W14_Role5_.*Handoff.*\.md$")
+    if p:
+        text = read_text(p)
+        m = re.search(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec", text)
+        if m:
+            config["AGENT_URL"] = m.group(0); ok("Agent URL found in Ruby's handoff")
+        else:
+            missing("Apps Script URL (https://script.google.com/macros/s/.../exec) in Ruby's handoff")
+        if re.search(r"AIza[0-9A-Za-z_-]{20,}", text):
+            warn("Ruby's handoff seems to contain an API key. Do NOT publish it; ask Ruby to remove it.")
+    else:
+        missing("Role 5 (Ruby) Cloud_Handoff.md")
+    # Weekly reports: either a reports folder in the inbox, or Ruby's repo path data/reports.
+    rep_dir = next((d for d in inbox.rglob("reports") if d.is_dir() and any(d.glob("*.json"))), None)
+    if rep_dir is None and (REPO / "data" / "reports").is_dir():
+        rep_dir = REPO / "data" / "reports"
+    if not rep_dir:
+        missing("Ruby's weekly report JSON files (a 'reports' folder)"); return
+    files = sorted(f for f in rep_dir.glob("*.json") if f.name != "index.json")
+    if not files:
+        missing("Weekly report JSON files"); return
+    out_dir = DATA / "reports"
+    for old in out_dir.glob("*.json"):
+        old.unlink()
+    index = []
+    for f in files:
+        try:
+            r = json.loads(read_text(f))
+        except json.JSONDecodeError:
+            warn(f"Report {f.name} is not valid JSON; skipped."); continue
+        g = lambda *ks: next((r[k] for k in ks if k in r and r[k] not in (None, "")), None)
+        period = g("period", "reporting_period", "report_period") or f.stem
+        if isinstance(period, dict):
+            period = f"{period.get('start', '')}–{period.get('end', '')}"
+        src = str(g("run_source", "run_type", "trigger") or "scheduled").lower()
+        src = "backfill" if "back" in src or "回溯" in src else "scheduled"
+        events = g("events", "approved_events", "items") or []
+        rep = {"placeholder": False, "period": period, "run_date": g("run_date", "generated_at", "run_at") or "—", "run_source": src,
+               "q_burger_implication": g("q_burger_implication", "implication", "insight", "summary")
+                   or (" / ".join(f"[{i.get('insight_id', '')}] {i.get('claim', '')} ({i.get('level', '')})" for i in r.get("insights", []) if isinstance(i, dict)) or {"en": "—", "zh": "—"}),
+               "events": [{"event_id": e.get("event_id") or e.get("input_id") or e.get("id") or "", "brand": e.get("brand", ""),
+                           "date": e.get("date") or e.get("published") or "", "summary": e.get("summary") or e.get("title") or e.get("original_quote") or "",
+                           "url": e.get("url") or e.get("source_url") or ""} for e in events if isinstance(e, dict)]}
+        (out_dir / f.name).write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+        index.append({"file": f.name, "period": period, "run_source": src})
+    (out_dir / "index.json").write_text(json.dumps({"reports": index}, ensure_ascii=False, indent=1), encoding="utf-8")
+    ok(f"Weekly reports: {len(index)} ({sum(1 for i in index if i['run_source'] == 'backfill')} backfill)")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--inbox", required=True, help="folder with the files downloaded from Drive")
+    ap.add_argument("--no-geocode", action="store_true", help="skip address lookup for stores without coordinates")
+    args = ap.parse_args()
+    inbox = Path(args.inbox).resolve()
+    if not inbox.is_dir():
+        sys.exit(f"Inbox folder not found: {inbox}")
+    content = json.loads((DATA / "content.json").read_text(encoding="utf-8"))
+    dens = json.loads((DATA / "density.json").read_text(encoding="utf-8"))
+    cfg_path = DATA / "config.json"
+    config = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {"AGENT_URL": ""}
+
+    build_density(inbox, dens)
+    build_store_lists(inbox, dens, do_geocode=not args.no_geocode)
+    build_angus(inbox, content, dens)
+    build_kenny(inbox, content)
+    build_team(inbox, content)
+    build_video(inbox, content)
+    build_ruby(inbox, config)
+    content["placeholder"] = bool(report["missing"])
+
+    (DATA / "content.json").write_text(json.dumps(content, ensure_ascii=False, indent=1), encoding="utf-8")
+    (DATA / "density.json").write_text(json.dumps(dens, ensure_ascii=False, indent=1), encoding="utf-8")
+    cfg_path.write_text(json.dumps(config, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    print("\n=== Done ===")
+    for k, title in (("ok", "Converted"), ("warn", "Check by hand"), ("missing", "Still missing (placeholder kept)")):
+        print(f"\n{title} ({len(report[k])}):")
+        for x in report[k]:
+            print("  -", x)
+
+
+if __name__ == "__main__":
+    main()
