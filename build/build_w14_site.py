@@ -551,7 +551,7 @@ def build_bilingual(inbox, content):
     if not p:
         return
     data = json.loads(read_text(p))
-    tag_en = '<p class="note">English translation by AI from Angus\'s Chinese text; pending author check.</p>'
+    tag_en = '<p class="note">AI translation from Angus\'s Chinese text.</p>'
     for key, v in data.get("sections", {}).items():
         content[key] = {"en": tag_en + md_to_html(v["en"]), "zh": md_to_html(v["zh"]), "html": True}
         ok(f"Bilingual section: {key}")
@@ -559,14 +559,17 @@ def build_bilingual(inbox, content):
         m = next((x for x in content.get("team", []) if x["name"] == name), None)
         if not m:
             warn(f"Bilingual profile: no team member named {name}"); continue
-        zh_note = '<p class="note">中文為 AI 翻譯，待本人確認。</p>' if name in ("Angus", "Koko", "Natalia") else ""
+        zh_note = '<p class="note">中文為 AI 翻譯。</p>' if name in ("Angus", "Koko", "Natalia") else ""
         m["bio"] = {"en": md_to_html(v["en"]), "zh": zh_note + md_to_html(v["zh"]), "html": True}
         ok(f"Bilingual profile: {name}")
     ai = content.get("appendix_ai")
     line = ("Tina (Role 6) used Claude to translate Angus's Chinese summary, findings, frameworks and collaboration text into English, "
-            "and English-only team intros into Chinese. Translations are labelled on the page and are pending author checks.")
+            "and English-only team intros into Chinese. Translations are labelled on the page.")
     line_zh = ("Tina（角色 6）使用 Claude 將 Angus 的中文摘要、發現、框架與協作段落翻成英文，並將僅有英文的組員簡介翻成中文。"
-               "網頁上已標示為 AI 翻譯，待原作者確認。")
+               "網頁上已標示為 AI 翻譯。")
+    if isinstance(ai, dict):  # drop any earlier version of this disclosure, then add the current one
+        ai["en"] = re.sub(r"<p>Tina \(Role 6\) used Claude.*?</p>", "", ai.get("en", ""), flags=re.S)
+        ai["zh"] = re.sub(r"<p>Tina（角色 6）使用 Claude.*?</p>", "", ai.get("zh", ""), flags=re.S)
     if isinstance(ai, dict) and line not in ai.get("en", ""):
         ai["en"] = ai.get("en", "") + f"<p>{line}</p>"
         ai["zh"] = ai.get("zh", "") + f"<p>{line_zh}</p>"
