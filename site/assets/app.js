@@ -7,6 +7,7 @@ const CONFIG = {
 
 const UI = {
   en: {
+    "ui.more":"Read more","an.frameworks":"Strategy frameworks: PARTS · AMC · MC/RS · Platform","an.fullTable":"Full comparison table (48 rows, Angus)","ui.less":"Show less",
     "draft":"DRAFT — Some parts still wait for team files: the live Agent, weekly reports and some videos and profiles.",
     "nav.home":"Home","nav.team":"Team","nav.summary":"Summary","nav.video":"Video","nav.analysis":"Analysis","nav.insights":"Insights",
     "nav.agent":"Agent","nav.reports":"Reports","nav.conclusion":"Conclusion","nav.appendix":"Appendix","nav.glossary":"Glossary",
@@ -33,6 +34,7 @@ const UI = {
     "an.approx":"approximate location (lane)","agent.idle":"The answer will appear here."
   },
   zh: {
+    "ui.more":"看更多","an.frameworks":"策略框架：PARTS · AMC · MC/RS · 平台策略","an.fullTable":"完整比較表（48 列，Angus 整理）","ui.less":"收起",
     "draft":"草稿：部分內容仍待組員交件（即時 Agent、週報、部分影片與簡介）。",
     "nav.home":"首頁","nav.team":"團隊","nav.summary":"執行摘要","nav.video":"影片","nav.analysis":"分析","nav.insights":"洞察",
     "nav.agent":"Agent","nav.reports":"週報","nav.conclusion":"結論","nav.appendix":"附錄","nav.glossary":"名詞表",
@@ -96,12 +98,20 @@ function renderContent() {
   if (!c) return;
   const ph = c.placeholder;
   ["summary", "conclusion", "mc", "parts", "platform", "valuenet", "collab"].forEach((k) => setText(k === "collab" ? "collabText" : k + "Text", c[k], ph));
+  // Framework boxes with no member content yet: hide them (and their heading) instead of showing a placeholder.
+  ["parts", "platform", "valuenet"].forEach((k) => {
+    const box = document.getElementById(k + "Text"); if (!box) return;
+    const txt = JSON.stringify(c[k] || "");
+    const empty = !c[k] || /Placeholder|暫置/.test(txt);
+    box.hidden = empty; const h = box.previousElementSibling; if (h && h.tagName === "H3") h.hidden = empty;
+  });
   if (c.insights_html) { $("#insightList").outerHTML = `<div id="insightList">${L(c.insights_html)}</div>`; }
   else {
     $("#insightList").innerHTML = (ph ? `<span class="ph-tag">${t("ph")}</span>` : "") + c.insights.map((i) => `<li>${esc(L(i))}</li>`).join("");
     $("#insightList").classList.toggle("ph", ph);
   }
-  $("#comparisonBox").innerHTML = c.comparison_html || "";
+  $("#comparisonBox").innerHTML = c.comparison_html
+    ? `<details><summary>${t("an.fullTable")}</summary><div class="table-wrap">${c.comparison_html}</div></details>` : "";
   $("#evidenceBox").innerHTML = c.evidence_html || "";
   ["apAI:appendix_ai", "apSrc:appendix_sources", "apLearn:appendix_learning"].forEach((p) => {
     const [id, key] = p.split(":");
@@ -111,7 +121,15 @@ function renderContent() {
     <div class="card">
       ${m.video ? `<video controls preload="metadata" playsinline src="${esc(m.video)}"></video>` : `<div class="vid-ph">D-ID v2</div>`}
       <b>${esc(m.name)}</b><span class="role">${esc(L(m.role))}</span><div class="bio">${rich(m.bio)}</div>
+      <button class="more" type="button" aria-expanded="false">${t("ui.more")}</button>
     </div>`).join("");
+  setTimeout(() => ["summaryText", "insightList", "mcText", "collabText"].forEach((id) => clampLong(document.getElementById(id))), 0);
+  // Long profiles: show a short preview; the button opens the rest.
+  document.querySelectorAll("#teamGrid .card").forEach((card) => {
+    const bio = card.querySelector(".bio"), btn = card.querySelector(".more");
+    if (bio.scrollHeight <= bio.clientHeight + 4) { btn.hidden = true; bio.classList.add("open"); return; }
+    btn.onclick = () => { const open = bio.classList.toggle("open"); btn.setAttribute("aria-expanded", open); btn.textContent = t(open ? "ui.less" : "ui.more"); };
+  });
   $("#glossaryList").innerHTML = c.glossary.map((g) => `<div><dt>${esc(L(g.term))}</dt><dd>${esc(L(g.def))}</dd></div>`).join("");
   const v = $("#mainVideo");
   if (c.video?.src && v.getAttribute("data-src") !== c.video.src) {
@@ -455,3 +473,15 @@ $("#districtSel").addEventListener("change", (e) => { if (e.target.value) askAge
   renderAll();
   if (state.reports[0]) openReport(state.reports[0].file);
 })();
+
+// Long text panels: show a preview and a "Read more" button.
+function clampLong(el) {
+  if (!el) return;
+  el.classList.add("clamp"); el.classList.remove("open");
+  let btn = el.nextElementSibling;
+  if (!btn || !btn.classList.contains("more-btn")) { btn = document.createElement("button"); btn.type = "button"; btn.className = "more more-btn"; el.after(btn); }
+  btn.textContent = t("ui.more"); btn.setAttribute("aria-expanded", "false");
+  if (el.scrollHeight <= el.clientHeight + 4) { el.classList.add("open"); btn.hidden = true; return; }
+  btn.hidden = false;
+  btn.onclick = () => { const open = el.classList.toggle("open"); btn.setAttribute("aria-expanded", open); btn.textContent = t(open ? "ui.less" : "ui.more"); };
+}

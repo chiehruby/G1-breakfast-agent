@@ -172,7 +172,26 @@ def bi(md_text):
     zh = pick(secs, "中文", "(zh)", "zh version")
     if en and zh:
         return {"en": md_to_html(en), "zh": md_to_html(zh), "html": True}
+    def kind(block):
+        cjk = len(re.findall(r"[\u4e00-\u9fff]", block))
+        lat = len(re.findall(r"[A-Za-z]", block))
+        if block.lstrip().startswith(("#", "|", "-", "*", "```")) and cjk and lat:
+            return "both"          # headings, tables, lists with both scripts: keep in both versions
+        if cjk >= 0.3 * max(lat, 1) * 0.5 and cjk > 5:
+            return "zh"
+        return "en" if lat > 5 else "both"
+    blocks = [b for b in re.split(r"\n\s*\n", md_text) if b.strip()]
+    kinds = [kind(b) for b in blocks]
+    n_en, n_zh = kinds.count("en"), kinds.count("zh")
+    if n_en and n_zh:
+        en = "\n\n".join(b for b, k in zip(blocks, kinds) if k != "zh")
+        zh = "\n\n".join(b for b, k in zip(blocks, kinds) if k != "en")
+        return {"en": md_to_html(en), "zh": md_to_html(zh), "html": True}
     h = md_to_html(md_text)
+    if n_zh and not n_en:
+        return {"en": '<p class="note">Provided in Chinese only.</p>' + h, "zh": h, "html": True}
+    if n_en and not n_zh:
+        return {"en": h, "zh": '<p class="note">本段僅提供英文。</p>' + h, "html": True}
     return {"en": h, "zh": h, "html": True}
 
 
@@ -522,6 +541,35 @@ def build_ruby(inbox, config, content):
     ok(f"Weekly reports: {len(index)} ({sum(1 for i in index if i['run_source'] == 'backfill')} backfill)")
 
 
+def build_bilingual(inbox, content):
+    """Tina's bilingual site text (W14_Role6_Site_Bilingual.json): one language per mode.
+    Overrides Angus's sections and the team intros. AI-translated parts get a visible label."""
+    p = find(inbox, r"W14_Role6_Site_Bilingual\.json$")
+    if not p:
+        return
+    data = json.loads(read_text(p))
+    tag_en = '<p class="note">English translation by AI from Angus\'s Chinese text; pending author check.</p>'
+    for key, v in data.get("sections", {}).items():
+        content[key] = {"en": tag_en + md_to_html(v["en"]), "zh": md_to_html(v["zh"]), "html": True}
+        ok(f"Bilingual section: {key}")
+    for name, v in data.get("profiles", {}).items():
+        m = next((x for x in content.get("team", []) if x["name"] == name), None)
+        if not m:
+            warn(f"Bilingual profile: no team member named {name}"); continue
+        zh_note = '<p class="note">中文為 AI 翻譯，待本人確認。</p>' if name == "Angus" else ""
+        m["bio"] = {"en": md_to_html(v["en"]), "zh": zh_note + md_to_html(v["zh"]), "html": True}
+        ok(f"Bilingual profile: {name}")
+    ai = content.get("appendix_ai")
+    line = ("Tina (Role 6) used Claude to translate Angus's Chinese summary, findings, frameworks and collaboration text into English, "
+            "and English-only team intros into Chinese. Translations are labelled on the page and are pending author checks.")
+    line_zh = ("Tina（角色 6）使用 Claude 將 Angus 的中文摘要、發現、框架與協作段落翻成英文，並將僅有英文的組員簡介翻成中文。"
+               "網頁上已標示為 AI 翻譯，待原作者確認。")
+    if isinstance(ai, dict) and line not in ai.get("en", ""):
+        ai["en"] = ai.get("en", "") + f"<p>{line}</p>"
+        ai["zh"] = ai.get("zh", "") + f"<p>{line_zh}</p>"
+        ok("Appendix A: added AI-translation disclosure")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inbox", required=True, help="folder with the files downloaded from Drive")
@@ -542,6 +590,7 @@ def main():
     build_team(inbox, content)
     build_video(inbox, content)
     build_ruby(inbox, config, content)
+    build_bilingual(inbox, content)
     content["placeholder"] = bool(report["missing"])
 
     (DATA / "content.json").write_text(json.dumps(content, ensure_ascii=False, indent=1), encoding="utf-8")
