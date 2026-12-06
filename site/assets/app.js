@@ -67,6 +67,19 @@ const $ = (s) => document.querySelector(s);
 const t = (k) => UI[state.lang][k] ?? k;
 const L = (o) => (o && typeof o === "object" && ("en" in o || "zh" in o)) ? (o[state.lang] ?? o.en ?? "") : (o ?? "");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Light markdown for Agent text: escape first, then **bold** and "* " / "- " bullets.
+function mdLite(s) {
+  const lines = esc(s).split(/\n/);
+  let html = "", inList = false;
+  for (let ln of lines) {
+    ln = ln.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    const m = ln.match(/^\s*[*-]\s+(.*)/);
+    if (m) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${m[1]}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    if (ln.trim()) html += `<p>${ln}</p>`;
+  }
+  return html + (inList ? "</ul>" : "");
+}
 
 async function getJSON(path) {
   const r = await fetch(path, { cache: "no-cache" });
@@ -287,7 +300,7 @@ function renderReport() { const c = state.current; $("#reportView").innerHTML = 
           ? "AI 即時分析，未人工查核"
           : "Live AI analysis, not manually verified";
 
-        out.innerHTML = `<p class="note">${esc(label)}</p><p>${esc(summary)}</p>` +
+        out.innerHTML = `<p class="note">${esc(label)}</p>${mdLite(summary)}` +
           (links ? `<ul>${links}</ul>` : "");
         return;
       }
@@ -299,7 +312,7 @@ function renderReport() { const c = state.current; $("#reportView").innerHTML = 
         const link = safeLink(result.report_url);
 
         out.innerHTML = `<p class="note">${t("agent.fallback")}</p>` +
-          `<p>${esc(summary)}</p>` +
+          `${mdLite(summary)}` +
           (dates ? `<p class="note">${esc(dates)}</p>` : "") +
           (link ? `<p>${link}</p>` : "");
         return;

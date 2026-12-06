@@ -483,7 +483,9 @@ def build_ruby(inbox, config, content):
     p = find(inbox, r"W14_Role5_.*Handoff.*\.md$")
     if p:
         text = read_text(p)
-        m = re.search(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec", text)
+        wl = find(inbox, r"W14_Role5_.*Work_Log.*\.md$")  # Ruby also posts the /exec URL in her work log
+        url_text = text + "\n" + (read_text(wl) if wl else "")
+        m = re.search(r"https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec", url_text)
         if m:
             config["AGENT_URL"] = m.group(0); ok("Agent URL found in Ruby's handoff")
         else:
