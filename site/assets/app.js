@@ -7,14 +7,14 @@ const CONFIG = {
 
 const UI = {
   en: {
-    "ui.more":"Read more","map.pins":"{t} stores ({n} on map)","an.frameworks":"Strategy frameworks: PARTS · AMC · MC/RS · Platform","an.fullTable":"Full comparison table (48 rows, Angus)","ui.less":"Show less",
+    "ui.more":"Read more","an.lowerBound":"My Warm Day and Good Morning MACC lists are incomplete (lower bounds), so store counts cannot be compared directly. ≥ on the map = lower bound.","map.pins":"{t} stores ({n} on map)","an.frameworks":"Strategy frameworks: PARTS · AMC · MC/RS · Platform","an.fullTable":"Full comparison table (48 rows, Angus)","ui.less":"Show less",
     "draft":"DRAFT — Some parts still wait for team files: the live Agent, weekly reports and some videos and profiles.",
     "nav.home":"Home","nav.team":"Team","nav.summary":"Summary","nav.video":"Video","nav.analysis":"Analysis","nav.insights":"Insights",
     "nav.agent":"Agent","nav.reports":"Reports","nav.conclusion":"Conclusion","nav.appendix":"Appendix","nav.glossary":"Glossary",
     "home.title":"Breakfast Atlas","home.lead":"How does Q Burger compete with My Warm Day, Laya Burger and Good Morning MACC across Taipei's 12 districts?",
     "home.c1":"District map, MC, RS, PARTS","home.c2":"Ask the Agent about a rival","home.c3":"Weekly report history","home.c4":"2-minute project video",
     "ui.listen":"🔊 Listen","ui.stop":"■ Stop","team.collab":"How we worked together",
-    "an.map":"District competition map","an.metric":"Show","an.mapnote":"Colour = stores per 10,000 residents. Grey = data not complete.",
+    "an.map":"District competition map","an.metric":"Show","an.mapnote":"Colour = stores per 10,000 residents. ≥ = lower bound (partial list). Grey = no data.",
     "an.platform":"Platform strategy","an.bonus":"(bonus)","an.all":"All four brands",
     "agent.intro":"Pick a brand. The Agent searches the latest news, analyses it for Q Burger, and shows the answer here. Answers are not saved.",
     "agent.district":"Or pick a district:","agent.pick":"— choose —","agent.searching":"Searching the latest news and analysing… (about 10–30 s)",
@@ -28,13 +28,13 @@ const UI = {
     "home.track":"Track 1 · Competitive dynamics","home.title":"Who rules <span class=\"hl\">Taipei's breakfast</span>?",
     "home.s1":"brands","home.s2":"districts","home.s3":"stores","home.s4":"weekly reports","home.cta1":"Explore the map","home.cta2":"Ask the Agent",
     "home.cardTitle":"Stores in Taipei by brand","home.focal":"focal",
-    "an.storeMap":"Where the stores are","an.low":"low","an.high":"high","an.na":"incomplete","an.table":"District table",
+    "an.storeMap":"Where the stores are","an.low":"low","an.high":"high","an.na":"no data","an.table":"District table",
     "an.noPoints":"Store locations will appear here once the store lists with addresses arrive.","an.noMap":"The map could not load (no internet connection).",
     "an.pointsNote":"Each dot is one store. Coordinates come from the members' lists or OpenStreetMap address lookup; stores without a match are counted in the density but not drawn.",
     "an.approx":"approximate location (lane)","agent.idle":"The answer will appear here."
   },
   zh: {
-    "ui.more":"看更多","map.pins":"{t} 家（地圖 {n} 點）","an.frameworks":"策略框架：PARTS · AMC · MC/RS · 平台策略","an.fullTable":"完整比較表（48 列，Angus 整理）","ui.less":"收起",
+    "ui.more":"看更多","an.lowerBound":"麥味登與早安美芝城的清單不完整（下限值），門市數不能直接比較。地圖上的 ≥ 代表下限。","map.pins":"{t} 家（地圖 {n} 點）","an.frameworks":"策略框架：PARTS · AMC · MC/RS · 平台策略","an.fullTable":"完整比較表（48 列，Angus 整理）","ui.less":"收起",
     "draft":"草稿：部分內容仍待組員交件（即時 Agent、週報、部分影片與簡介）。",
     "nav.home":"首頁","nav.team":"團隊","nav.summary":"執行摘要","nav.video":"影片","nav.analysis":"分析","nav.insights":"洞察",
     "nav.agent":"Agent","nav.reports":"週報","nav.conclusion":"結論","nav.appendix":"附錄","nav.glossary":"名詞表",
@@ -55,7 +55,7 @@ const UI = {
     "home.track":"Track 1 · 競合動態","home.title":"誰是<span class=\"hl\">台北早餐</span>之王？",
     "home.s1":"個品牌","home.s2":"個行政區","home.s3":"家門市","home.s4":"期週報","home.cta1":"看地圖","home.cta2":"問 Agent",
     "home.cardTitle":"各品牌台北門市數","home.focal":"主角",
-    "an.storeMap":"門市分布","an.low":"少","an.high":"多","an.na":"資料未齊","an.table":"行政區明細表",
+    "an.storeMap":"門市分布","an.low":"少","an.high":"多","an.na":"無資料","an.table":"行政區明細表",
     "an.noPoints":"收到含地址的門市清單後，門市位置會顯示在這裡。","an.noMap":"地圖無法載入（沒有網路連線）。",
     "an.pointsNote":"每個點代表一家門市。座標來自組員清單或 OpenStreetMap 地址查詢；查不到的門市會算進密度，但不畫在地圖上。",
     "an.approx":"約略位置（以巷定位）","agent.idle":"回答會顯示在這裡。"
@@ -108,6 +108,8 @@ function renderContent() {
   const noConc = !c.conclusion || /Placeholder|暫置/.test(JSON.stringify(c.conclusion));
   $("#conclusion").hidden = noConc;
   document.querySelectorAll('a[href="#conclusion"]').forEach((x) => { x.hidden = noConc; });
+  const fw = document.getElementById("fwTables");
+  if (fw) fw.innerHTML = c.framework_tables ? L(c.framework_tables) : "";
   if (c.insights_html) { $("#insightList").outerHTML = `<div id="insightList">${L(c.insights_html)}</div>`; }
   else {
     $("#insightList").innerHTML = (ph ? `<span class="ph-tag">${t("ph")}</span>` : "") + c.insights.map((i) => `<li>${esc(L(i))}</li>`).join("");
@@ -164,7 +166,9 @@ function densityFor(brand) {
     const rows = d.stores.filter((r) => r.district === dist && (brand === "ALL" || r.brand === brand));
     const complete = rows.length > 0 && rows.every((r) => r.coverage === "complete");
     const n = rows.reduce((a, r) => a + (r.count ?? 0), 0);
-    out[dist] = { n, complete, per10k: complete ? (n / d.population[dist]) * 10000 : null };
+    // Partial lists still give a lower bound; only show nothing when there is no usable number.
+    const usable = complete || (n > 0 && rows.some((r) => r.coverage !== "missing"));
+    out[dist] = { n, complete, per10k: usable ? (n / d.population[dist]) * 10000 : null };
   }
   return out;
 }
@@ -185,7 +189,7 @@ function renderMap() {
     const step = v.per10k == null ? 0 : Math.min(5, 1 + Math.floor((v.per10k / max) * 4.999));
     const dark = step >= 4;
     return `<div class="dcell" style="background:var(--c${step});color:${dark ? "#fff" : "var(--text)"}" title="${esc(dName(dist))}: ${v.per10k == null ? "—" : v.per10k.toFixed(2)}">
-      ${esc(dName(dist))}<small>${v.per10k == null ? "—" : v.per10k.toFixed(2)}</small></div>`;
+      ${esc(dName(dist))}<small>${v.per10k == null ? "—" : (v.complete ? "" : "≥") + v.per10k.toFixed(2)}</small></div>`;
   }).join("");
   const rows = Object.keys(d.population).map((dist) => {
     const v = vals[dist];
@@ -404,7 +408,7 @@ function renderHero() {
     <span class="bn">${esc(L(b.name))}${b.id === "qburger" ? `<span class="focal">${t("home.focal")}</span>` : ""}</span>
     <span class="bar"><i data-w="${(counts[b.id] / max) * 100}%" style="width:0;background:${brandColor(b.id)}"></i></span><span class="cnt">${counts[b.id]}</span></div>`).join("");
   setTimeout(() => document.querySelectorAll("#brandBars .bar i").forEach((i) => (i.style.width = i.dataset.w)), 60);
-  $("#brandBarsNote").innerHTML = d.placeholder ? `<span class="ph-tag">${t("ph")}</span>` : esc(L(d.source));
+  $("#brandBarsNote").innerHTML = d.placeholder ? `<span class="ph-tag">${t("ph")}</span>` : esc(t("an.lowerBound")) + " " + esc(L(d.source));
   $("#brandChips").innerHTML = d.brands.map((b) => {
     const n = (d.store_points || []).filter((p) => p.brand === b.id).length;
     const total = (d.stores || []).filter((s) => s.brand === b.id).reduce((x, s) => x + (s.count || 0), 0);

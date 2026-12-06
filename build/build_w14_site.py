@@ -573,6 +573,71 @@ def build_bilingual(inbox, content):
         ok("Appendix A: added AI-translation disclosure")
 
 
+def build_frameworks(inbox, content, dens):
+    """MC table (district overlap with Q Burger, from the density files) and RS table (capabilities,
+    from Kenny's evidence IDs). Both are [Integration check] tables: counts and evidence only, no judgement."""
+    names = {"qburger": ("Q Burger", "Q Burger"), "mwd": ("My Warm Day", "麥味登"),
+             "laya": ("Laya Burger", "拉亞漢堡"), "macc": ("Good Morning MACC", "早安美芝城")}
+    cov = {}
+    for r in dens.get("stores", []):
+        cov[(r["brand"], r["district"])] = (r["count"], r["coverage"])
+    qb = {d for (b, d), (n, c) in cov.items() if b == "qburger" and n > 0}
+    def mc_rows(lang):
+        out = []
+        for b in ("mwd", "laya", "macc"):
+            have = {d for (bb, d), (n, c) in cov.items() if bb == b and n > 0}
+            known = {d for (bb, d), (n, c) in cov.items() if bb == b and c != "missing"}
+            both = sorted(qb & have)
+            covs = {c for (bb, d), (n, c) in cov.items() if bb == b}
+            note = {"en": "lower bound (partial / missing data)" if covs != {"complete"} else "complete lists",
+                    "zh": "下限（資料部分收錄或缺漏）" if covs != {"complete"} else "清單完整"}[lang]
+            dn = "、".join(x + "區" for x in both) if lang == "zh" else ", ".join(both)
+            out.append([names[b][0 if lang == "en" else 1], f"{len(both)} / {len(qb)}", f"{len(known)} / 12", dn or "—", note])
+        return out
+    head = {"en": ["Rival", "Districts shared with Q Burger", "Districts with data", "Shared districts", "Data status"],
+            "zh": ["對手", "與 Q Burger 重疊的行政區", "有資料的行政區", "重疊行政區", "資料狀態"]}
+    def html_table(h, rows):
+        return "<div class=\"table-wrap\"><table><tr>" + "".join(f"<th>{x}</th>" for x in h) + "</tr>" + "".join(
+            "<tr>" + "".join(f"<td>{x}</td>" for x in r) + "</tr>" for r in rows) + "</table></div>"
+    mc = {lang: html_table(head[lang], mc_rows(lang)) for lang in ("en", "zh")}
+
+    # RS: which capabilities each brand has public evidence for (Kenny's evidence IDs)
+    p = find(inbox, r"W14_Role3_.*Evidence.*\.csv$")
+    rs = None
+    if p:
+        ev = read_csv(p)
+        caps = [("App ordering", "App 點餐", r"\bapp\b|preorder|ordering app"),
+                ("Member points / coupons", "會員集點／優惠", r"point|coupon|loyalty|reward"),
+                ("LINE ordering / membership", "LINE 點餐／會員", r"\bline\b"),
+                ("Franchise supply / central kitchen", "加盟供應／中央廚房", r"central kitchen|logistics|franchise supply"),
+                ("Menu / positioning", "菜單／品牌定位", r"burger category|menu category|positioning")]
+        bmap = {"Q Burger": "qburger", "My Warm Day": "mwd", "Laya Burger": "laya", "Good Morning MACC": "macc"}
+        def rs_rows(lang):
+            out = []
+            for bname, bid in bmap.items():
+                rows = [e for e in ev if e.get("brand") == bname and (e.get("status") or "").lower().startswith("confirmed")]
+                cells = []
+                for cen, czh, rx in caps:
+                    ids = [e["evidence_id"] for e in rows if re.search(rx, (e.get("trait", "") + " " + e.get("evidence_note", "")), re.I)]
+                    cells.append("✓ " + ", ".join(ids) if ids else ("no evidence found" if lang == "en" else "未見證據"))
+                out.append([names[bid][0 if lang == "en" else 1]] + cells)
+            return out
+        rhead = {"en": ["Brand"] + [c[0] for c in caps], "zh": ["品牌"] + [c[1] for c in caps]}
+        rs = {lang: html_table(rhead[lang], rs_rows(lang)) for lang in ("en", "zh")}
+        ok("RS table from Kenny's evidence")
+    intro = {"en": "<p class=\"note\">[Integration check] Built by Tina from the members' density files and Kenny's evidence table. "
+                   "Counts and evidence only; the analysis is Angus's. My Warm Day and Good Morning MACC are lower bounds.</p>",
+             "zh": "<p class=\"note\">[Integration check] 由 Tina 依組員的密度檔與 Kenny 證據表整理，只列數字與證據，分析由 Angus 撰寫。"
+                   "麥味登與早安美芝城為下限值。</p>"}
+    t_mc = {"en": "<h4>MC: market commonality (district overlap)</h4>", "zh": "<h4>MC：市場共同性（行政區重疊）</h4>"}
+    t_rs = {"en": "<h4>RS: resource similarity (public evidence of capabilities)</h4>", "zh": "<h4>RS：資源相似性（公開證據中的能力）</h4>"}
+    content["framework_tables"] = {lang: intro[lang] + t_mc[lang] + mc[lang] + ((t_rs[lang] + rs[lang]) if rs else "")
+                                   for lang in ("en", "zh")}
+    content["framework_tables"]["html"] = True
+    dens.pop("rs", None)
+    ok("MC table from density files")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inbox", required=True, help="folder with the files downloaded from Drive")
@@ -594,6 +659,7 @@ def main():
     build_video(inbox, content)
     build_ruby(inbox, config, content)
     build_bilingual(inbox, content)
+    build_frameworks(inbox, content, dens)
     content["placeholder"] = bool(report["missing"])
 
     (DATA / "content.json").write_text(json.dumps(content, ensure_ascii=False, indent=1), encoding="utf-8")

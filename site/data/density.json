@@ -338,57 +338,6 @@
    "coverage": "complete"
   }
  ],
- "rs": {
-  "cols": [
-   {
-    "en": "Feature match with Q Burger",
-    "zh": "與 Q Burger 特徵相同"
-   },
-   {
-    "en": "Taipei stores",
-    "zh": "台北店數"
-   },
-   {
-    "en": "Nationwide stores",
-    "zh": "全國店數"
-   }
-  ],
-  "rows": [
-   {
-    "brand": {
-     "en": "My Warm Day",
-     "zh": "麥味登"
-    },
-    "vals": [
-     "TBD",
-     "TBD",
-     "TBD"
-    ]
-   },
-   {
-    "brand": {
-     "en": "Laya Burger",
-     "zh": "拉亞漢堡"
-    },
-    "vals": [
-     "TBD",
-     "TBD",
-     "TBD"
-    ]
-   },
-   {
-    "brand": {
-     "en": "Good Morning MACC",
-     "zh": "早安美芝城"
-    },
-    "vals": [
-     "TBD",
-     "TBD",
-     "TBD"
-    ]
-   }
-  ]
- },
  "store_points": [
   {
    "brand": "mwd",
