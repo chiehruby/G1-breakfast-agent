@@ -141,7 +141,8 @@ function renderContent() {
       <b>${esc(m.name)}</b><span class="role">${esc(L(m.role))}</span><div class="bio">${rich(m.bio)}</div>
       <button class="more" type="button" aria-expanded="false">${t("ui.more")}</button>
     </div>`).join("");
-  setTimeout(() => ["summaryText", "insightList", "mcText", "collabText"].forEach((id) => clampLong(document.getElementById(id))), 0);
+  setTimeout(() => ["summaryText", "collabText"].forEach((id) => clampLong(document.getElementById(id))), 0);
+  if (typeof applyVisuals === "function") setTimeout(applyVisuals, 0);
   // Long profiles: show a short preview; the button opens the rest.
   document.querySelectorAll("#teamGrid .card").forEach((card) => {
     const bio = card.querySelector(".bio"), btn = card.querySelector(".more");
