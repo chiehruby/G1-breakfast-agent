@@ -2,7 +2,7 @@
 const CONFIG = {
   // Ruby's Apps Script web app URL goes here (no API key in the front end). Empty = use fallback.
   AGENT_URL: "",
-  AGENT_TIMEOUT_MS: 45000,
+  AGENT_TIMEOUT_MS: 90000,
 };
 
 const UI = {
