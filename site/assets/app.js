@@ -213,7 +213,7 @@ function reportHTML(rep, meta) {
 function renderReport() { const c = state.current; $("#reportView").innerHTML = c ? reportHTML(c.rep, c.meta) : ""; }
 
 // ---------- agent ----------
-async function askAgent(payload) {
+ async function askAgent(payload) {
   const out = $("#agentOut");
   out.innerHTML = `<p><span class="spinner"></span>${t("agent.searching")}</p>`;
   if (CONFIG.AGENT_URL) {
@@ -233,16 +233,40 @@ async function askAgent(payload) {
       console.warn("Agent failed, using fallback:", e.message);
     }
   }
-  // Fallback: district → precomputed answer; brand → latest weekly report.
+
   if (payload.district && state.content?.district_fallback?.[payload.district]) {
     out.innerHTML = `<p class="note">${t("agent.fallback")}</p><p>${esc(L(state.content.district_fallback[payload.district]))}</p>`;
     return;
   }
-  const latest = state.reports[0];
-  if (!latest) { out.innerHTML = `<p class="note">${t("agent.fallback")}</p><p>${t("rep.none")}</p>`; return; }
-  let rep = null;
-  try { rep = await getJSON("data/reports/" + latest.file); } catch (e) {}
-  out.innerHTML = `<p class="note">${t("agent.fallback")}</p>` + reportHTML(rep, latest);
+
+  const unavailable = state.lang === "zh"
+    ? "目前沒有可用的核准資料。"
+    : "No approved fallback data is available.";
+
+  if (!payload.district) {
+    const candidates = [...state.reports].sort(
+      (a, b) => (b.period || "").localeCompare(a.period || "")
+    );
+
+    for (const meta of candidates) {
+      try {
+        const rep = await getJSON("data/reports/" + meta.file);
+        if (
+          rep.approved === true &&
+          rep.placeholder === false &&
+          /^\d{4}-\d{2}-\d{2}$/.test(rep.run_date || "")
+        ) {
+          out.innerHTML =
+            `<p class="note">${t("agent.fallback")}</p>` + reportHTML(rep, meta);
+          return;
+        }
+      } catch (error) {
+        console.warn("Could not load fallback report:", meta.file);
+      }
+    }
+  }
+
+  out.innerHTML = `<p class="note">${esc(unavailable)}</p>`;
 }
 
 // ---------- audio guide ----------
