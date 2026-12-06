@@ -1,22 +1,32 @@
 {
- "placeholder": true,
- "period": "2026-11-09–2026-11-15",
- "run_date": "TBD",
- "run_source": "backfill",
- "q_burger_implication": {
-  "en": "[Placeholder] Gemini output from Ruby's pipeline.",
-  "zh": "［暫置］Gemini output from Ruby's pipeline."
- },
- "events": [
-  {
-   "event_id": "E-TBD",
-   "brand": "TBD",
-   "date": "TBD",
-   "summary": {
-    "en": "[Placeholder] event",
-    "zh": "［暫置］event"
-   },
-   "url": ""
-  }
- ]
+  "placeholder": true,
+  "period": "2026-11-09–2026-11-15",
+  "run_date": "TBD",
+  "run_source": "backfill",
+  "q_burger_implication": {
+    "en": "[Backfill draft] Two announcements were recovered from the W12 archive. Laya Burger and Good Morning MACC have no entries in this archive for the period. Q Burger's source quotation needs manual verification. Strategic analysis is pending.",
+    "zh": "［回溯草稿］從 W12 歸檔找到兩筆公告。該歸檔本期未見拉亞漢堡與早安美芝城資料。Q Burger 的原文引句待人工複核，策略分析待補。"
+  },
+  "events": [
+    {
+      "event_id": "W46-MWD-01",
+      "brand": "My Warm Day",
+      "date": "2026-11-10",
+      "summary": {
+        "en": "My Warm Day announced that all its menu items contain no added artificial colors or preservatives.",
+        "zh": "麥味登宣布全品項餐點不添加人工色素及人工防腐劑。"
+      },
+      "url": "https://www.youngqin.com.tw//index.php?code=list&flag=detail&ids=884&article_id=6982"
+    },
+    {
+      "event_id": "W46-QB-01",
+      "brand": "Q Burger",
+      "date": "2026-11-13",
+      "summary": {
+        "en": "Q Burger promoted products made with 100% Arabica coffee beans and fresh milk, highlighting support for Taiwanese dairy farmers.",
+        "zh": "Q Burger 推廣使用 100% 阿拉比卡咖啡豆與純鮮乳的產品，並強調支持台灣酪農。"
+      },
+      "url": "https://www.qburger.com.tw/article/131-%E5%9A%B4%E9%81%B8%E9%85%AA%E8%BE%B2%EF%BD%9C100"
+    }
+  ]
 }
