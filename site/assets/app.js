@@ -216,53 +216,100 @@ function renderReport() { const c = state.current; $("#reportView").innerHTML = 
  async function askAgent(payload) {
   const out = $("#agentOut");
   out.innerHTML = `<p><span class="spinner"></span>${t("agent.searching")}</p>`;
-  if (CONFIG.AGENT_URL) {
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), CONFIG.AGENT_TIMEOUT_MS);
-      // text/plain avoids a CORS preflight, which Apps Script web apps do not answer.
-      const r = await fetch(CONFIG.AGENT_URL, { method: "POST", body: JSON.stringify({ ...payload, lang: state.lang }), headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: ctrl.signal });
-      clearTimeout(timer);
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const a = await r.json();
-      if (a.error) throw new Error(a.error);
-      out.innerHTML = `<p class="note">${t("agent.live")}</p><p>${esc(a.answer)}</p>` +
-        (a.sources?.length ? `<p class="note">${t("agent.sources")}:</p><ul>${a.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a></li>`).join("")}</ul>` : "");
-      return;
-    } catch (e) {
-      console.warn("Agent failed, using fallback:", e.message);
-    }
-  }
-
-  if (payload.district && state.content?.district_fallback?.[payload.district]) {
-    out.innerHTML = `<p class="note">${t("agent.fallback")}</p><p>${esc(L(state.content.district_fallback[payload.district]))}</p>`;
-    return;
-  }
 
   const unavailable = state.lang === "zh"
     ? "目前沒有可用的核准資料。"
     : "No approved fallback data is available.";
 
-  if (!payload.district) {
-    const candidates = [...state.reports].sort(
-      (a, b) => (b.period || "").localeCompare(a.period || "")
-    );
+  const safeLink = (value, label) => {
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:") return "";
+      return `<a href="${esc(url.href)}" target="_blank" rel="noopener">${esc(label || url.href)}</a>`;
+    } catch {
+      return "";
+    }
+  };
 
-    for (const meta of candidates) {
-      try {
-        const rep = await getJSON("data/reports/" + meta.file);
-        if (
-          rep.approved === true &&
-          rep.placeholder === false &&
-          /^\d{4}-\d{2}-\d{2}$/.test(rep.run_date || "")
-        ) {
-          out.innerHTML =
-            `<p class="note">${t("agent.fallback")}</p>` + reportHTML(rep, meta);
-          return;
-        }
-      } catch (error) {
-        console.warn("Could not load fallback report:", meta.file);
+  // The current live endpoint handles brand news.
+  if (CONFIG.AGENT_URL && payload.type === "brand" && payload.brand) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), CONFIG.AGENT_TIMEOUT_MS);
+
+    try {
+      const response = await fetch(CONFIG.AGENT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ topic: "brand_news", brand: payload.brand }),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const result = await response.json();
+      const summary = typeof result.summary === "string" ? result.summary.trim() : "";
+
+      if (result.ok === true && result.mode === "live" && summary) {
+        const sources = Array.isArray(result.sources) ? result.sources : [];
+        const links = sources.map((source) => {
+          const link = safeLink(source.source_url, source.title);
+          return link
+            ? `<li>${link} ${esc(source.published_at || "")}</li>`
+            : "";
+        }).join("");
+        const label = state.lang === "zh"
+          ? "AI 即時分析，未人工查核"
+          : "Live AI analysis, not manually verified";
+
+        out.innerHTML = `<p class="note">${esc(label)}</p><p>${esc(summary)}</p>` +
+          (links ? `<ul>${links}</ul>` : "");
+        return;
       }
+
+      if (result.ok === true && result.mode === "fallback" && summary) {
+        const period = [result.period?.start, result.period?.end]
+          .filter(Boolean).join(" – ");
+        const dates = [result.run_date, period].filter(Boolean).join(" · ");
+        const link = safeLink(result.report_url);
+
+        out.innerHTML = `<p class="note">${t("agent.fallback")}</p>` +
+          `<p>${esc(summary)}</p>` +
+          (dates ? `<p class="note">${esc(dates)}</p>` : "") +
+          (link ? `<p>${link}</p>` : "");
+        return;
+      }
+    } catch (error) {
+      console.warn("Agent request failed, using website fallback:", error.message);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  if (payload.district) {
+    const answer = state.content?.district_fallback?.[payload.district];
+    out.innerHTML = answer
+      ? `<p class="note">${t("agent.fallback")}</p><p>${esc(L(answer))}</p>`
+      : `<p class="note">${esc(unavailable)}</p>`;
+    return;
+  }
+
+  const candidates = [...state.reports].sort(
+    (a, b) => (b.period || "").localeCompare(a.period || "")
+  );
+
+  for (const meta of candidates) {
+    try {
+      const report = await getJSON("data/reports/" + meta.file);
+      if (
+        report.approved === true &&
+        report.placeholder === false &&
+        /^\d{4}-\d{2}-\d{2}$/.test(report.run_date || "")
+      ) {
+        out.innerHTML =
+          `<p class="note">${t("agent.fallback")}</p>` + reportHTML(report, meta);
+        return;
+      }
+    } catch (error) {
+      console.warn("Could not load fallback report:", meta.file);
     }
   }
 
