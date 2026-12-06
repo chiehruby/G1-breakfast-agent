@@ -1,11 +1,12 @@
 {
-  "placeholder": true,
+  "approved": true,
+  "placeholder": false,
   "period": "2026-11-09–2026-11-15",
-  "run_date": "TBD",
+  "run_date": "2026-12-06",
   "run_source": "backfill",
   "q_burger_implication": {
-    "en": "[Backfill draft] Two announcements were recovered from the W12 archive. Laya Burger and Good Morning MACC have no entries in this archive for the period. Q Burger's source quotation needs manual verification. Strategic analysis is pending.",
-    "zh": "［回溯草稿］從 W12 歸檔找到兩筆公告。該歸檔本期未見拉亞漢堡與早安美芝城資料。Q Burger 的原文引句待人工複核，策略分析待補。"
+    "en": "Both announcements emphasize ingredients. Q Burger highlighted Arabica coffee, fresh milk and support for Taiwanese dairy farmers, while My Warm Day emphasized its policy on added artificial colors and preservatives across its menu. This may point to competition over ingredient quality and transparency. The announcements provide no evidence of changes in prices, sales or customer preferences. The W12 archive contains no entries for Laya Burger or Good Morning MACC in this reporting period.",
+    "zh": "兩則公告都著重食材。Q Burger 強調阿拉比卡咖啡豆、純鮮乳與支持台灣酪農，麥味登則強調全品項無添加人工色素與人工防腐劑。這顯示原料品質與資訊透明可能是兩品牌的競爭面向。公告未提供價格、銷量或顧客偏好變化的證據。W12 歸檔於本期未收錄拉亞漢堡與早安美芝城的事件。"
   },
   "events": [
     {
@@ -13,8 +14,8 @@
       "brand": "My Warm Day",
       "date": "2026-11-10",
       "summary": {
-        "en": "My Warm Day announced that all its menu items contain no added artificial colors or preservatives.",
-        "zh": "麥味登宣布全品項餐點不添加人工色素及人工防腐劑。"
+        "en": "In a November 10 announcement, My Warm Day stated that its entire menu contains no added artificial colors or artificial preservatives.",
+        "zh": "麥味登於 11 月 10 日公告，全品項無添加人工色素及人工防腐劑。"
       },
       "url": "https://www.youngqin.com.tw//index.php?code=list&flag=detail&ids=884&article_id=6982"
     },
@@ -23,8 +24,8 @@
       "brand": "Q Burger",
       "date": "2026-11-13",
       "summary": {
-        "en": "Q Burger promoted products made with 100% Arabica coffee beans and fresh milk, highlighting support for Taiwanese dairy farmers.",
-        "zh": "Q Burger 推廣使用 100% 阿拉比卡咖啡豆與純鮮乳的產品，並強調支持台灣酪農。"
+        "en": "In a November 13 announcement, Q Burger highlighted its use of 100% Arabica coffee beans and 100% pure fresh milk, and expressed support for Taiwanese dairy farmers.",
+        "zh": "Q Burger 於 11 月 13 日公告，強調選用 100% 阿拉比卡咖啡豆及 100% 純鮮乳，並表達對台灣酪農的支持。"
       },
       "url": "https://www.qburger.com.tw/article/131-%E5%9A%B4%E9%81%B8%E9%85%AA%E8%BE%B2%EF%BD%9C100"
     }
