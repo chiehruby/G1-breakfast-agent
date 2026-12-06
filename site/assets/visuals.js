@@ -106,8 +106,8 @@ function valueNet(box) {
   const n = {
     top: node(/customer|顧客/i, zh ? "顧客" : "Customers", zh ? "臺北早餐客群・62 家門市＋自有 App" : "Taipei breakfast customers · 62 stores + own app"),
     left: node(/competitor|競爭者/i, zh ? "競爭者" : "Competitors", zh ? "拉亞 11/12・美芝城 ≥9/12・麥味登 ≥5/12 區重疊" : "Laya 11/12 · MACC ≥9/12 · My Warm Day ≥5/12 districts"),
-    right: node(/complement|互補者/i, zh ? "互補者" : "Complementors", ""),
-    bottom: node(/supplier|供應商/i, zh ? "供應商" : "Suppliers", ""),
+    right: node(/complement|互補者/i, zh ? "互補者" : "Complementors", zh ? "Uber Eats・foodpanda・聯名（Zespri、胡同燒肉）" : "Uber Eats · foodpanda · co-brands (Zespri, Hutong)"),
+    bottom: node(/supplier|供應商/i, zh ? "供應商" : "Suppliers", zh ? "食材、包材、耗材（只有類別）" : "Ingredients, packaging, consumables (categories only)"),
   };
   const W = 640, H = 330, cx = W / 2, cy = H / 2;
   const pos = { top: [cx, 48], bottom: [cx, H - 48], left: [118, cy], right: [W - 118, cy] };
