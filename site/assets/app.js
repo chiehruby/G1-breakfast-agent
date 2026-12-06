@@ -2,7 +2,7 @@
 const CONFIG = {
   // Ruby's Apps Script web app URL goes here (no API key in the front end). Empty = use fallback.
   AGENT_URL: "",
-  AGENT_TIMEOUT_MS: 45000,
+  AGENT_TIMEOUT_MS: 60000,
 };
 
 const UI = {
@@ -16,8 +16,8 @@ const UI = {
     "ui.listen":"🔊 Listen","ui.stop":"■ Stop","team.collab":"How we worked together",
     "an.map":"District competition map","an.metric":"Show","an.mapnote":"Colour = stores per 10,000 residents. ≥ = lower bound (partial list). Grey = no data.",
     "an.platform":"Platform strategy","an.bonus":"(bonus)","an.all":"All four brands",
-    "agent.intro":"Pick a brand. The Agent searches the latest news, analyses it for Q Burger, and shows the answer here. Answers are not saved.",
-    "agent.district":"Or pick a district:","agent.pick":"— choose —","agent.searching":"Searching the latest news and analysing… (about 10–30 s)",
+    "agent.intro":`Pick a brand. The Agent searches the latest news, analyses it for Q Burger, and shows the answer here. Answers are not saved. The maximum wait is ${CONFIG.AGENT_TIMEOUT_MS / 1000} seconds.`,
+    "agent.district":"Or pick a district:","agent.pick":"— choose —","agent.searching":`Searching the latest news and analysing… (up to ${CONFIG.AGENT_TIMEOUT_MS / 1000} seconds)`,
     "agent.fallback":"The live Agent is not available right now. Showing the latest weekly report instead.",
     "agent.live":"AI live analysis, not checked by the team.","agent.sources":"Sources",
     "rep.note":"Each run is saved as a new report. Older reports are never overwritten.","rep.period":"Reporting period","rep.run":"Run date",
@@ -43,8 +43,8 @@ const UI = {
     "ui.listen":"🔊 語音導覽","ui.stop":"■ 停止","team.collab":"我們如何合作",
     "an.map":"行政區競爭地圖","an.metric":"顯示","an.mapnote":"顏色＝每萬人店數。灰色＝資料未齊。",
     "an.platform":"平台策略","an.bonus":"（加分）","an.all":"四品牌合計",
-    "agent.intro":"選一個品牌，Agent 會即時搜尋最新新聞，從 Q Burger 的角度分析並顯示在這裡。結果不會存檔。",
-    "agent.district":"或選一個行政區：","agent.pick":"— 請選擇 —","agent.searching":"正在搜尋最新新聞並分析…（約 10–30 秒）",
+    "agent.intro":`選一個品牌，Agent 會即時搜尋最新新聞，從 Q Burger 的角度分析並顯示在這裡。結果不會存檔。等待上限為 ${CONFIG.AGENT_TIMEOUT_MS / 1000} 秒。`,
+    "agent.district":"或選一個行政區：","agent.pick":"— 請選擇 —","agent.searching":`正在搜尋最新新聞並分析…（等待上限為 ${CONFIG.AGENT_TIMEOUT_MS / 1000} 秒）`,
     "agent.fallback":"即時 Agent 目前無法使用，改顯示最新一期週報。",
     "agent.live":"AI 即時分析，未經組員查核。","agent.sources":"來源",
     "rep.note":"每次執行都另存新報告，舊報告不會被覆蓋。","rep.period":"報告期間","rep.run":"執行日期",
