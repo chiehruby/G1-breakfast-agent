@@ -136,16 +136,24 @@ def md_to_html(md):
 
 
 def split_sections(md):
-    """[(heading, body_md)] for every #/##/### heading; text before the first heading has heading ''."""
-    parts, head, buf = [], "", []
-    for line in md.splitlines():
-        m = re.match(r"^#{1,3}\s+(.*)", line)
-        if m:
-            parts.append((head, "\n".join(buf))); head, buf = m.group(1).strip(), []
-        else:
-            buf.append(line)
-    parts.append((head, "\n".join(buf)))
-    return [(h, b.strip()) for h, b in parts if b.strip() or h]
+    """[(heading, body_md)] for every #/##/### heading. A body runs until the next heading of the same
+    or higher level, so it includes its subsections. A single top-level title (#) is skipped when the
+    file has ## headings, so the document title never wins a keyword match."""
+    lines = md.splitlines()
+    heads = [(i, len(m.group(1)), m.group(2).strip()) for i, l in enumerate(lines)
+             for m in [re.match(r"^(#{1,3})\s+(.*)", l)] if m]
+    out = []
+    first = heads[0][0] if heads else len(lines)
+    pre = "\n".join(lines[:first]).strip()
+    if pre:
+        out.append(("", pre))
+    has_h2 = any(lv >= 2 for _, lv, _ in heads)
+    for k, (i, lv, h) in enumerate(heads):
+        if lv == 1 and has_h2:
+            continue
+        end = next((j for j, l2, _ in heads[k + 1:] if l2 <= lv), len(lines))
+        out.append((h, "\n".join(lines[i + 1:end]).strip()))
+    return out
 
 
 def pick(sections, *keywords):
@@ -199,6 +207,11 @@ def build_density(inbox, dens):
         got = read_csv(p)
         rows += got
         ok(f"Role {role} density: {p.name} ({len(got)} rows)")
+    if not rows:
+        p = find(inbox, r"W14_Role4_.*Comparison.*\.csv$")
+        if p:
+            rows = read_csv(p)
+            ok(f"Density taken from Angus's merged table: {p.name} ({len(rows)} rows)")
     if not rows:
         return False
     pop, stores, months = {}, [], set()
@@ -328,10 +341,10 @@ def build_store_lists(inbox, dens, do_geocode=True):
 def build_angus(inbox, content, dens):
     p = find(inbox, r"W14_Role4_.*Insights.*\.md$")
     if p:
-        secs = split_sections(read_text(p))
-        mapping = {"summary": ("executive summary", "summary", "執行摘要"), "insights_html": ("insight", "洞察"),
+        secs = split_sections(re.sub(r"\[cite:[^\]]*\]", "", read_text(p)))  # drop AI citation markers
+        mapping = {"summary": ("executive summary", "summary", "執行摘要"), "insights_html": ("insight", "洞察", "findings", "發現"),
                    "conclusion": ("conclusion", "結論"), "collab": ("collaboration", "teamwork", "協作", "合作"),
-                   "mc": ("mc", "rs", "amc", "competitive dynamics"), "parts": ("parts",),
+                   "mc": ("mc", "rs", "amc", "competitive dynamics", "framework", "框架"), "parts": ("parts",),
                    "platform": ("platform", "平台"), "valuenet": ("value net", "價值網")}
         for key, kws in mapping.items():
             body = pick(secs, *kws)
@@ -358,7 +371,7 @@ def build_angus(inbox, content, dens):
 def build_kenny(inbox, content):
     p = find(inbox, r"W14_Role3_.*Appendi.*\.md$")
     if p:
-        secs = split_sections(read_text(p))
+        secs = split_sections(re.sub(r"\[cite:[^\]]*\]", "", read_text(p)))  # drop AI citation markers
         for key, kws in {"appendix_ai": ("ai", "人工智慧", "ai 使用"), "appendix_sources": ("source", "copyright", "credit", "來源", "版權"),
                          "appendix_learning": ("learning", "journey", "學習")}.items():
             body = pick(secs, *kws)
@@ -443,7 +456,7 @@ def build_video(inbox, content):
         ok(f"{lang} subtitles: {s.name}")
 
 
-def build_ruby(inbox, config):
+def build_ruby(inbox, config, content):
     p = find(inbox, r"W14_Role5_.*Handoff.*\.md$")
     if p:
         text = read_text(p)
@@ -452,6 +465,22 @@ def build_ruby(inbox, config):
             config["AGENT_URL"] = m.group(0); ok("Agent URL found in Ruby's handoff")
         else:
             missing("Apps Script URL (https://script.google.com/macros/s/.../exec) in Ruby's handoff")
+        # District answers Ruby approved: a ```json block placed under a heading that names the district.
+        for head, body in split_sections(text):
+            dm = re.search(r"([一-鿿]{2})區", head)
+            jm = re.search(r"```json\s*(\{.*?\})\s*```", body, re.S)
+            if dm and jm:
+                try:
+                    ans = json.loads(jm.group(1))
+                    if ans.get("en") and ans.get("zh"):
+                        content.setdefault("district_fallback", {})[dm.group(1)] = ans
+                        ok(f"District answer from Ruby: {dm.group(1)}")
+                except json.JSONDecodeError:
+                    warn(f"District JSON under '{head}' is not valid; skipped.")
+        if "首期自動執行待驗" in text or "first scheduled run is still pending" in text:
+            content["schedule"] = {"en": "Schedule: planned every Sunday at 10:00 (Taiwan time). The first automatic run is pending verification.",
+                                   "zh": "排程：規劃每週日 10:00（台灣時間），首期自動執行待驗。"}
+            ok("Schedule text: Ruby's wording (first run pending)")
         if re.search(r"AIza[0-9A-Za-z_-]{20,}", text):
             warn("Ruby's handoff seems to contain an API key. Do NOT publish it; ask Ruby to remove it.")
     else:
@@ -512,7 +541,7 @@ def main():
     build_kenny(inbox, content)
     build_team(inbox, content)
     build_video(inbox, content)
-    build_ruby(inbox, config)
+    build_ruby(inbox, config, content)
     content["placeholder"] = bool(report["missing"])
 
     (DATA / "content.json").write_text(json.dumps(content, ensure_ascii=False, indent=1), encoding="utf-8")

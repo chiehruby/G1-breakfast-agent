@@ -1,8 +1,8 @@
 {
- "placeholder": true,
+ "placeholder": false,
  "source": {
-  "en": "PLACEHOLDER district numbers for layout only. Map dots: Q Burger W13 store list (Angus, 11/29) geocoded with OpenStreetMap; other brands arrive 12/6.",
-  "zh": "行政區數字為暫置，僅供版面測試。地圖點：Q Burger W13 門市清單（Angus，11/29）經 OpenStreetMap 查座標；其他品牌 12/6 交件後加入。"
+  "en": "Population: data.gov.tw 128370 (2026-10). Stores: Role 1 (Koko) and Role 2 (Natalia), merged by Angus.",
+  "zh": "人口: data.gov.tw 128370 (2026-10). 門市: Role 1 (Koko) and Role 2 (Natalia), merged by Angus."
  },
  "brands": [
   {
@@ -35,307 +35,307 @@
   }
  ],
  "population": {
-  "北投": 100000,
-  "士林": 115000,
-  "內湖": 130000,
-  "大同": 145000,
-  "中山": 160000,
-  "松山": 175000,
-  "南港": 190000,
-  "萬華": 205000,
-  "中正": 220000,
-  "大安": 235000,
-  "信義": 250000,
-  "文山": 265000
+  "北投": 233970,
+  "士林": 255401,
+  "內湖": 265417,
+  "大同": 115611,
+  "中山": 210371,
+  "松山": 185603,
+  "南港": 111382,
+  "萬華": 167057,
+  "中正": 142557,
+  "大安": 279535,
+  "信義": 199142,
+  "文山": 252020
  },
  "stores": [
   {
    "brand": "qburger",
-   "district": "北投",
+   "district": "中正",
+   "count": 3,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "大同",
    "count": 2,
    "coverage": "complete"
   },
   {
    "brand": "qburger",
-   "district": "士林",
-   "count": 12,
+   "district": "中山",
+   "count": 7,
    "coverage": "complete"
   },
   {
    "brand": "qburger",
-   "district": "內湖",
+   "district": "松山",
    "count": 4,
    "coverage": "complete"
   },
   {
    "brand": "qburger",
-   "district": "大同",
+   "district": "大安",
+   "count": 2,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "萬華",
+   "count": 4,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "信義",
+   "count": 7,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "士林",
+   "count": 5,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "北投",
+   "count": 8,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "內湖",
+   "count": 6,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "南港",
+   "count": 2,
+   "coverage": "complete"
+  },
+  {
+   "brand": "qburger",
+   "district": "文山",
    "count": 12,
    "coverage": "complete"
   },
   {
-   "brand": "qburger",
-   "district": "中山",
-   "count": 10,
+   "brand": "laya",
+   "district": "中正",
+   "count": 7,
    "coverage": "complete"
   },
   {
-   "brand": "qburger",
+   "brand": "laya",
+   "district": "大同",
+   "count": 1,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "中山",
+   "count": 4,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "松山",
+   "count": 3,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "大安",
+   "count": 4,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "萬華",
+   "count": 0,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "信義",
+   "count": 4,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "士林",
+   "count": 2,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "北投",
+   "count": 5,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "內湖",
+   "count": 7,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "南港",
+   "count": 1,
+   "coverage": "complete"
+  },
+  {
+   "brand": "laya",
+   "district": "文山",
+   "count": 5,
+   "coverage": "complete"
+  },
+  {
+   "brand": "macc",
+   "district": "中正",
+   "count": 1,
+   "coverage": "partial"
+  },
+  {
+   "brand": "macc",
+   "district": "大同",
+   "count": 4,
+   "coverage": "partial"
+  },
+  {
+   "brand": "macc",
+   "district": "中山",
+   "count": 2,
+   "coverage": "partial"
+  },
+  {
+   "brand": "macc",
+   "district": "松山",
+   "count": 2,
+   "coverage": "partial"
+  },
+  {
+   "brand": "macc",
+   "district": "大安",
+   "count": 1,
+   "coverage": "partial"
+  },
+  {
+   "brand": "macc",
+   "district": "萬華",
+   "count": 1,
+   "coverage": "partial"
+  },
+  {
+   "brand": "macc",
+   "district": "信義",
+   "count": 5,
+   "coverage": "partial"
+  },
+  {
+   "brand": "macc",
+   "district": "士林",
+   "count": 0,
+   "coverage": "partial"
+  },
+  {
+   "brand": "macc",
+   "district": "北投",
+   "count": 0,
+   "coverage": "partial"
+  },
+  {
+   "brand": "macc",
+   "district": "內湖",
+   "count": 2,
+   "coverage": "partial"
+  },
+  {
+   "brand": "macc",
+   "district": "南港",
+   "count": 0,
+   "coverage": "partial"
+  },
+  {
+   "brand": "macc",
+   "district": "文山",
+   "count": 5,
+   "coverage": "partial"
+  },
+  {
+   "brand": "mwd",
+   "district": "中正",
+   "count": 0,
+   "coverage": "missing"
+  },
+  {
+   "brand": "mwd",
+   "district": "大同",
+   "count": 0,
+   "coverage": "missing"
+  },
+  {
+   "brand": "mwd",
+   "district": "中山",
+   "count": 4,
+   "coverage": "partial"
+  },
+  {
+   "brand": "mwd",
    "district": "松山",
    "count": 3,
    "coverage": "partial"
   },
   {
-   "brand": "qburger",
-   "district": "南港",
-   "count": 0,
-   "coverage": "complete"
-  },
-  {
-   "brand": "qburger",
-   "district": "萬華",
-   "count": 6,
-   "coverage": "complete"
-  },
-  {
-   "brand": "qburger",
-   "district": "中正",
-   "count": 12,
-   "coverage": "complete"
-  },
-  {
-   "brand": "qburger",
+   "brand": "mwd",
    "district": "大安",
-   "count": 11,
-   "coverage": "complete"
-  },
-  {
-   "brand": "qburger",
-   "district": "信義",
-   "count": 11,
-   "coverage": "complete"
-  },
-  {
-   "brand": "qburger",
-   "district": "文山",
-   "count": 9,
-   "coverage": "complete"
+   "count": 0,
+   "coverage": "missing"
   },
   {
    "brand": "mwd",
-   "district": "北投",
-   "count": 5,
+   "district": "萬華",
+   "count": 0,
+   "coverage": "missing"
+  },
+  {
+   "brand": "mwd",
+   "district": "信義",
+   "count": 6,
    "coverage": "partial"
   },
   {
    "brand": "mwd",
    "district": "士林",
    "count": 0,
-   "coverage": "complete"
+   "coverage": "missing"
   },
   {
    "brand": "mwd",
-   "district": "內湖",
-   "count": 0,
-   "coverage": "complete"
-  },
-  {
-   "brand": "mwd",
-   "district": "大同",
-   "count": 6,
-   "coverage": "complete"
-  },
-  {
-   "brand": "mwd",
-   "district": "中山",
-   "count": 6,
-   "coverage": "complete"
-  },
-  {
-   "brand": "mwd",
-   "district": "松山",
-   "count": 8,
-   "coverage": "complete"
-  },
-  {
-   "brand": "mwd",
-   "district": "南港",
-   "count": 7,
-   "coverage": "complete"
-  },
-  {
-   "brand": "mwd",
-   "district": "萬華",
-   "count": 8,
-   "coverage": "complete"
-  },
-  {
-   "brand": "mwd",
-   "district": "中正",
-   "count": 3,
-   "coverage": "complete"
-  },
-  {
-   "brand": "mwd",
-   "district": "大安",
-   "count": 12,
-   "coverage": "complete"
-  },
-  {
-   "brand": "mwd",
-   "district": "信義",
-   "count": 4,
-   "coverage": "complete"
-  },
-  {
-   "brand": "mwd",
-   "district": "文山",
-   "count": 6,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
    "district": "北投",
-   "count": 8,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
-   "district": "士林",
-   "count": 1,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
-   "district": "內湖",
-   "count": 11,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
-   "district": "大同",
-   "count": 1,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
-   "district": "中山",
-   "count": 11,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
-   "district": "松山",
-   "count": 8,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
-   "district": "南港",
-   "count": 6,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
-   "district": "萬華",
-   "count": 10,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
-   "district": "中正",
-   "count": 4,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
-   "district": "大安",
-   "count": 7,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
-   "district": "信義",
-   "count": 8,
-   "coverage": "complete"
-  },
-  {
-   "brand": "laya",
-   "district": "文山",
    "count": 0,
-   "coverage": "complete"
+   "coverage": "missing"
   },
   {
-   "brand": "macc",
-   "district": "北投",
-   "count": 11,
-   "coverage": "complete"
-  },
-  {
-   "brand": "macc",
-   "district": "士林",
-   "count": 6,
-   "coverage": "complete"
-  },
-  {
-   "brand": "macc",
+   "brand": "mwd",
    "district": "內湖",
-   "count": 5,
-   "coverage": "complete"
+   "count": 0,
+   "coverage": "missing"
   },
   {
-   "brand": "macc",
-   "district": "大同",
-   "count": 11,
-   "coverage": "complete"
-  },
-  {
-   "brand": "macc",
-   "district": "中山",
-   "count": 11,
-   "coverage": "complete"
-  },
-  {
-   "brand": "macc",
-   "district": "松山",
-   "count": 7,
-   "coverage": "complete"
-  },
-  {
-   "brand": "macc",
+   "brand": "mwd",
    "district": "南港",
    "count": 1,
-   "coverage": "complete"
+   "coverage": "partial"
   },
   {
-   "brand": "macc",
-   "district": "萬華",
-   "count": 8,
-   "coverage": "complete"
-  },
-  {
-   "brand": "macc",
-   "district": "中正",
-   "count": 5,
-   "coverage": "complete"
-  },
-  {
-   "brand": "macc",
-   "district": "大安",
-   "count": 0,
-   "coverage": "complete"
-  },
-  {
-   "brand": "macc",
-   "district": "信義",
-   "count": 4,
-   "coverage": "complete"
-  },
-  {
-   "brand": "macc",
+   "brand": "mwd",
    "district": "文山",
-   "count": 9,
-   "coverage": "complete"
+   "count": 1,
+   "coverage": "partial"
   }
  ],
  "rs": {
