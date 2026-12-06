@@ -7,7 +7,7 @@ const CONFIG = {
 
 const UI = {
   en: {
-    "ui.more":"Read more","an.frameworks":"Strategy frameworks: PARTS · AMC · MC/RS · Platform","an.fullTable":"Full comparison table (48 rows, Angus)","ui.less":"Show less",
+    "ui.more":"Read more","map.pins":"{t} stores ({n} on map)","an.frameworks":"Strategy frameworks: PARTS · AMC · MC/RS · Platform","an.fullTable":"Full comparison table (48 rows, Angus)","ui.less":"Show less",
     "draft":"DRAFT — Some parts still wait for team files: the live Agent, weekly reports and some videos and profiles.",
     "nav.home":"Home","nav.team":"Team","nav.summary":"Summary","nav.video":"Video","nav.analysis":"Analysis","nav.insights":"Insights",
     "nav.agent":"Agent","nav.reports":"Reports","nav.conclusion":"Conclusion","nav.appendix":"Appendix","nav.glossary":"Glossary",
@@ -34,7 +34,7 @@ const UI = {
     "an.approx":"approximate location (lane)","agent.idle":"The answer will appear here."
   },
   zh: {
-    "ui.more":"看更多","an.frameworks":"策略框架：PARTS · AMC · MC/RS · 平台策略","an.fullTable":"完整比較表（48 列，Angus 整理）","ui.less":"收起",
+    "ui.more":"看更多","map.pins":"{t} 家（地圖 {n} 點）","an.frameworks":"策略框架：PARTS · AMC · MC/RS · 平台策略","an.fullTable":"完整比較表（48 列，Angus 整理）","ui.less":"收起",
     "draft":"草稿：部分內容仍待組員交件（即時 Agent、週報、部分影片與簡介）。",
     "nav.home":"首頁","nav.team":"團隊","nav.summary":"執行摘要","nav.video":"影片","nav.analysis":"分析","nav.insights":"洞察",
     "nav.agent":"Agent","nav.reports":"週報","nav.conclusion":"結論","nav.appendix":"附錄","nav.glossary":"名詞表",
@@ -105,6 +105,9 @@ function renderContent() {
     const empty = !c[k] || /Placeholder|暫置/.test(txt);
     box.hidden = empty; const h = box.previousElementSibling; if (h && h.tagName === "H3") h.hidden = empty;
   });
+  const noConc = !c.conclusion || /Placeholder|暫置/.test(JSON.stringify(c.conclusion));
+  $("#conclusion").hidden = noConc;
+  document.querySelectorAll('a[href="#conclusion"]').forEach((x) => { x.hidden = noConc; });
   if (c.insights_html) { $("#insightList").outerHTML = `<div id="insightList">${L(c.insights_html)}</div>`; }
   else {
     $("#insightList").innerHTML = (ph ? `<span class="ph-tag">${t("ph")}</span>` : "") + c.insights.map((i) => `<li>${esc(L(i))}</li>`).join("");
@@ -190,7 +193,9 @@ function renderMap() {
   }).join("");
   $("#densityTable").innerHTML = `<caption class="note">${d.placeholder ? `<span class="ph-tag">${t("ph")}</span>` : ""}${esc(L(d.source))}</caption>
     <tr><th>${t("tbl.district")}</th><th>${t("tbl.pop")}</th><th>${t("tbl.stores")}</th><th>${t("tbl.density")}</th><th>${t("tbl.cov")}</th></tr>${rows}`;
-  if (d.rs) {
+  const rsEmpty = !d.rs || d.rs.rows.every((r) => r.vals.every((x) => /^TBD$|^—?$/.test(String(x).trim())));
+  $("#rsTable").closest(".table-wrap").hidden = rsEmpty;
+  if (d.rs && !rsEmpty) {
     $("#rsTable").innerHTML = `<tr><th>${t("tbl.brand")}</th>${d.rs.cols.map((c) => `<th>${esc(L(c))}</th>`).join("")}</tr>` +
       d.rs.rows.map((r) => `<tr><td>${esc(L(r.brand))}</td>${r.vals.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("");
   }
@@ -236,8 +241,8 @@ function renderReport() { const c = state.current; $("#reportView").innerHTML = 
   out.innerHTML = `<p><span class="spinner"></span>${t("agent.searching")}</p>`;
 
   const unavailable = state.lang === "zh"
-    ? "目前沒有可用的核准資料。"
-    : "No approved fallback data is available.";
+    ? "即時 Agent 尚未上線（等待 Ruby 部署），週報也還在核准中，所以目前沒有可顯示的答案。"
+    : "The live Agent is not online yet (waiting for Ruby's deployment), and the weekly reports are still being approved, so there is no answer to show yet.";
 
   const safeLink = (value, label) => {
     try {
@@ -402,7 +407,9 @@ function renderHero() {
   $("#brandBarsNote").innerHTML = d.placeholder ? `<span class="ph-tag">${t("ph")}</span>` : esc(L(d.source));
   $("#brandChips").innerHTML = d.brands.map((b) => {
     const n = (d.store_points || []).filter((p) => p.brand === b.id).length;
-    return `<button class="chip" data-chip="${esc(b.id)}" aria-pressed="${state.hidden.has(b.id) ? "false" : "true"}"><span class="dot" style="background:${brandColor(b.id)}"></span>${esc(L(b.name))} <small>${n}</small></button>`;
+    const total = (d.stores || []).filter((s) => s.brand === b.id).reduce((x, s) => x + (s.count || 0), 0);
+    const label = n === total ? `${total}` : t("map.pins").replace("{t}", total).replace("{n}", n);
+    return `<button class="chip" data-chip="${esc(b.id)}" aria-pressed="${state.hidden.has(b.id) ? "false" : "true"}"><span class="dot" style="background:${brandColor(b.id)}"></span>${esc(L(b.name))} <small>${label}</small></button>`;
   }).join("");
 }
 let lmap = null, layers = {};
@@ -469,7 +476,14 @@ $("#districtSel").addEventListener("change", (e) => { if (e.target.value) askAge
   if (cfg.status === "fulfilled" && cfg.value.AGENT_URL) CONFIG.AGENT_URL = cfg.value.AGENT_URL;
   if (content.status === "fulfilled") state.content = content.value; else console.error(content.reason);
   if (density.status === "fulfilled") state.density = density.value; else console.error(density.reason);
-  if (index.status === "fulfilled") state.reports = [...index.value.reports].sort((a, b) => (a.period < b.period ? 1 : -1));
+  if (index.status === "fulfilled") {
+    const all = [...index.value.reports].sort((a, b) => (a.period < b.period ? 1 : -1));
+    // Hide placeholder reports: keep a report only if it has at least one real event.
+    const keep = await Promise.all(all.map((m) => getJSON("data/reports/" + m.file)
+      .then((r) => (r.events || []).some((e) => e.event_id && !/TBD/.test(e.event_id)))
+      .catch(() => false)));
+    state.reports = all.filter((_, i) => keep[i]);
+  }
   renderAll();
   if (state.reports[0]) openReport(state.reports[0].file);
 })();

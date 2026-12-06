@@ -51,7 +51,10 @@ def read_text(p):
 
 def read_csv(p):
     text = read_text(p)
-    dialect = csv.Sniffer().sniff(text[:2000], delimiters=",\t;") if text.strip() else csv.excel
+    try:
+        dialect = csv.Sniffer().sniff(text[:2000], delimiters=",\t;") if text.strip() else csv.excel
+    except csv.Error:
+        dialect = csv.excel  # long quoted fields can confuse the sniffer; these files are comma-separated
     rows = list(csv.DictReader(text.splitlines(), dialect=dialect))
     return [{(k or "").strip().lower(): (v or "").strip() for k, v in r.items()} for r in rows]
 
@@ -220,7 +223,7 @@ def copy_media(src, rel):
 def build_density(inbox, dens):
     rows = []
     for role in (1, 2):
-        p = find(inbox, rf"W14_Role{role}_.*Density.*\.csv$")
+        p = find(inbox, rf"W14_Role{role}_.*_Density\.csv$")  # not ..._DensityAndVideo_Stores.csv
         if not p:
             missing(f"Role {role} ({ROLES[role]}) density CSV"); continue
         got = read_csv(p)
@@ -332,8 +335,8 @@ def build_store_lists(inbox, dens, do_geocode=True):
     pts, given, looked, failed = [], 0, 0, []
     for r in allrows:
         b = brand_id(r.get("brand"))
-        if not b:
-            continue
+        if not b or (r.get("confirmed") or "yes").strip().lower() not in ("yes", "y", "true", "1"):
+            continue  # unknown brand, or a store the member marked as not confirmed
         lat, lng = num(r.get("latitude") or r.get("lat")), num(r.get("longitude") or r.get("lng"))
         src = "member"
         if lat and lng and 24.9 < lat < 25.3 and 121.4 < lng < 121.7:
@@ -556,7 +559,7 @@ def build_bilingual(inbox, content):
         m = next((x for x in content.get("team", []) if x["name"] == name), None)
         if not m:
             warn(f"Bilingual profile: no team member named {name}"); continue
-        zh_note = '<p class="note">中文為 AI 翻譯，待本人確認。</p>' if name == "Angus" else ""
+        zh_note = '<p class="note">中文為 AI 翻譯，待本人確認。</p>' if name in ("Angus", "Koko", "Natalia") else ""
         m["bio"] = {"en": md_to_html(v["en"]), "zh": zh_note + md_to_html(v["zh"]), "html": True}
         ok(f"Bilingual profile: {name}")
     ai = content.get("appendix_ai")

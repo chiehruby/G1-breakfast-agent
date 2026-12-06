@@ -8,8 +8,9 @@
     "zh": "Role 1：門市資料（麥味登、早安美芝城）"
    },
    "bio": {
-    "en": "[Placeholder] profile from W14_RoleX_Team_Profile.md",
-    "zh": "［暫置］profile from W14_RoleX_Team_Profile.md"
+    "en": "<p>In W14, I cleaned and standardized the Taipei store lists and 12-district density calculations for <b>My Warm Day</b> and <b>Good Morning MACC</b> using the agreed <b>2026-10 (115年10月)</b> official Taipei population denominator, explicitly marking partial and missing district coverage. I handed off the verified CSVs and source documentation to <b>Angus (Role 4)</b> so he could merge them with <b>Natalia's (Role 2)</b> Q Burger and Laya Burger density tables into the four-brand comparison package for the website.</p>",
+    "zh": "<p class=\"note\">中文為 AI 翻譯，待本人確認。</p><p>W14 我負責整理<b>麥味登</b>與<b>早安美芝城</b>的臺北門市清單，並用大家約定的 <b>2026 年 10 月（115 年 10 月）</b>臺北市官方人口作為分母，計算 12 區門市密度，清楚標示部分收錄與缺漏的行政區。我把核對過的 CSV 與來源說明交給 <b>Angus（角色 4）</b>，讓他和 <b>Natalia（角色 2）</b>的 Q Burger、拉亞漢堡密度表合併成網站用的四品牌比較包。</p>",
+    "html": true
    },
    "video": "media/team/role1_did_v2.mp4"
   },
@@ -20,8 +21,9 @@
     "zh": "Role 2：門市資料（Q Burger、拉亞）與影片"
    },
    "bio": {
-    "en": "[Placeholder] profile from W14_RoleX_Team_Profile.md",
-    "zh": "［暫置］profile from W14_RoleX_Team_Profile.md"
+    "en": "<p>I am responsible for collecting and organizing store data for Q Burger and Laya Burger across Taipei's 12 administrative districts. My work includes checking official store listings, documenting sources and data coverage, and calculating store density using district population data. I also prepare the project animation, English narration, and English and Traditional Chinese subtitle tracks.</p>",
+    "zh": "<p class=\"note\">中文為 AI 翻譯，待本人確認。</p><p>我負責蒐集並整理 Q Burger 與拉亞漢堡在臺北 12 個行政區的門市資料，包括核對官方門市清單、記錄資料來源與覆蓋範圍，並用各區人口計算門市密度。我也製作專案動畫、英文旁白，以及英文與繁體中文字幕。</p>",
+    "html": true
    },
    "video": ""
   },
