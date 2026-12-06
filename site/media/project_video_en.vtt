@@ -1,104 +1,105 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.446
-Every morning, breakfast shops serve
-thousands of customers across Taipei.
+00:00:00.000 --> 00:00:03.800
+Every morning, breakfast shops serve thousands of customers across Taipei.
 
 2
-00:00:05.446 --> 00:00:07.589
-But where do these brands compete?
+00:00:04.090 --> 00:00:08.500
+But where do these brands compete, and how can we understand their market presence?
 
 3
-00:00:07.589 --> 00:00:15.000
-Breakfast Atlas explores store distribution
-and helps us understand Taipei's changing
-breakfast market.
+00:00:08.730 --> 00:00:14.200
+Breakfast Atlas explores store distribution and helps us understand Taipei's changing breakfast market.
 
 4
-00:00:15.000 --> 00:00:22.544
-Our project compares four breakfast brands: Q
-Burger, Laya Burger, My Warm Day, and Good
-Morning MACC.
+00:00:14.580 --> 00:00:21.300
+Our project compares four popular breakfast brands: Q Burger, Laya Burger, My Warm Day, and Good Morning MACC.
 
 5
-00:00:22.544 --> 00:00:30.000
-We analyze their presence across Taipei's
-twelve administrative districts using
-reliable and traceable data sources.
+00:00:21.810 --> 00:00:27.700
+We analyze their presence across Taipei's twelve administrative districts using reliable and traceable data sources.
 
 6
-00:00:30.000 --> 00:00:36.213
-First, we collect store names and addresses
-from official brand websites.
+00:00:28.370 --> 00:00:32.000
+First, we collect store names and addresses from official brand websites.
 
 7
-00:00:36.213 --> 00:00:40.385
-Each outlet is assigned to its corresponding
-district.
+00:00:32.000 --> 00:00:35.300
+Each outlet is assigned to its corresponding district.
 
 8
-00:00:40.385 --> 00:00:45.000
-We also record our sources and clearly
-identify any missing information.
+00:00:35.670 --> 00:00:39.800
+We also record our data sources and clearly identify any missing information.
 
 9
-00:00:45.000 --> 00:00:50.592
-However, store numbers alone do not tell the
-whole story.
+00:00:40.150 --> 00:00:44.000
+This process helps us maintain data accuracy and makes future updates easier.
 
 10
-00:00:50.592 --> 00:01:00.000
-We divide the number of confirmed stores by
-the district population and multiply it by
-ten thousand to calculate store density.
+00:00:44.710 --> 00:00:48.000
+However, store numbers alone do not tell the whole story.
 
 11
-00:01:00.000 --> 00:01:06.213
-For example, Zhongzheng District has three
-confirmed Q Burger stores.
+00:00:48.000 --> 00:00:51.000
+Different districts have different population sizes.
 
 12
-00:01:06.213 --> 00:01:15.000
-With approximately one hundred forty-three
-thousand residents, its store density is zero
-point two one per ten thousand people.
+00:00:51.000 --> 00:00:54.300
+To make a fair comparison, we divide the number of confirmed stores
 
 13
-00:01:15.000 --> 00:01:22.456
-Our collected data includes sixty-two Q
-Burger outlets and forty-three Laya Burger
-outlets.
+00:00:54.300 --> 00:00:57.050
+by the district population and multiply it by ten thousand.
 
 14
-00:01:22.456 --> 00:01:30.000
-Our manual review of Laya Burger's official
-website found no outlets in Wanhua District.
+00:00:57.310 --> 00:01:02.000
+For example, Zhongzheng District has three confirmed Q Burger stores.
 
 15
-00:01:30.000 --> 00:01:39.554
-Our project also explores how an AI Agent and
-an interactive website can organize data,
-compare districts, and communicate business
-insights.
+00:01:02.000 --> 00:01:05.000
+With approximately one hundred forty-three thousand residents,
 
 16
-00:01:39.554 --> 00:01:45.000
-The dashboard shown here is a concept
-demonstration.
+00:01:05.000 --> 00:01:09.050
+its store density is zero point two one per ten thousand people.
 
 17
-00:01:45.000 --> 00:01:50.752
-Breakfast Atlas combines official store
-information, population data, and transparent
-research methods.
+00:01:09.490 --> 00:01:14.800
+Our collected data includes sixty-two Q Burger outlets and forty-three Laya Burger outlets.
 
 18
-00:01:50.752 --> 00:01:58.512
-By comparing store density, we can better
-understand market competition and support
-informed business decisions.
+00:01:15.100 --> 00:01:20.700
+After manually reviewing Laya Burger's official website, we found no listed outlets in Wanhua District.
 
 19
-00:01:58.512 --> 00:02:00.000
-Thank you for watching.
+00:01:21.580 --> 00:01:26.100
+By comparing store density across districts, we can better understand market coverage,
+
+20
+00:01:26.100 --> 00:01:31.600
+identify areas with stronger competition, and explore potential opportunities for future expansion.
+
+21
+00:01:32.120 --> 00:01:37.100
+Our project also explores how an AI Agent and an interactive website can organize data,
+
+22
+00:01:37.100 --> 00:01:41.400
+visualize store distribution, and present analytical results more efficiently.
+
+23
+00:01:42.150 --> 00:01:45.800
+Instead of reviewing complicated spreadsheets, users can understand important information
+
+24
+00:01:45.800 --> 00:01:50.200
+through interactive maps, charts, and visual dashboards.
+
+25
+00:01:50.930 --> 00:01:55.400
+Ultimately, Breakfast Atlas aims to transform raw data into meaningful business insights,
+
+26
+00:01:55.400 --> 00:02:00.900
+helping businesses better understand market competition and make more informed strategic decisions.

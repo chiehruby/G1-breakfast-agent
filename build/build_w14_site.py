@@ -368,8 +368,9 @@ def build_angus(inbox, content, dens):
                    "conclusion": ("conclusion", "結論"), "collab": ("collaboration", "teamwork", "協作", "合作"),
                    "mc": ("mc", "rs", "amc", "competitive dynamics", "framework", "框架"), "parts": ("parts",),
                    "platform": ("platform", "平台"), "valuenet": ("value net", "價值網")}
+        exact = {"insights_html": "insights", "conclusion": "conclusion", "parts": "parts", "platform": "platform strategy"}
         for key, kws in mapping.items():
-            body = pick(secs, *kws)
+            body = next((b for h, b in secs if b and key in exact and h.strip().lower() == exact[key]), None) or pick(secs, *kws)
             if body:
                 content[key] = bi(body); ok(f"Angus → {key}")
             else:
@@ -553,8 +554,18 @@ def build_bilingual(inbox, content):
     data = json.loads(read_text(p))
     tag_en = '<p class="note">AI translation from Angus\'s Chinese text.</p>'
     for key, v in data.get("sections", {}).items():
+        if v.get("draft"):  # Tina's AI first draft, not a member's text
+            content[key] = {"en": '<p class="note">AI first draft (Tina with Claude) from team evidence; pending group review.</p>' + md_to_html(v["en"]),
+                            "zh": '<p class="note">AI 初稿（Tina 用 Claude 依組內證據整理），待組員審閱。</p>' + md_to_html(v["zh"]), "html": True}
+            ok(f"Bilingual section (AI draft): {key}"); continue
         content[key] = {"en": tag_en + md_to_html(v["en"]), "zh": md_to_html(v["zh"]), "html": True}
         ok(f"Bilingual section: {key}")
+    f = data.get("sections", {}).get("findings")  # Angus's section 2 findings go under his Insights
+    if f and isinstance(content.get("insights_html"), dict):
+        content.pop("findings", None)
+        for lang in ("en", "zh"):
+            body = md_to_html(f[lang])
+            content["insights_html"][lang] = content["insights_html"][lang] + ("<h4>Comparison findings</h4>" if lang == "en" else "<h4>比較發現</h4>") + body
     for name, v in data.get("profiles", {}).items():
         m = next((x for x in content.get("team", []) if x["name"] == name), None)
         if not m:
