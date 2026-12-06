@@ -1,0 +1,54 @@
+name: W14 Weekly Reports
+on:
+  workflow_dispatch:
+    inputs:
+      period_end:
+        description: Optional Sunday date for preview (YYYY-MM-DD)
+        type: string
+  schedule:
+    - cron: "0 2 * * 0" # Sunday 10:00 Asia/Taipei
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: w14-reports-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate and build
+        env:
+          PERIOD_END: ${{ inputs.period_end }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT" == "schedule" ]]; then
+            python build/publish_w14_weekly.py --publish
+          elif [[ -n "$PERIOD_END" ]]; then
+            python build/publish_w14_weekly.py --period-end "$PERIOD_END"
+          else
+            python build/publish_w14_weekly.py
+          fi
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: weekly-report-preview
+          path: weekly-report-preview.json
+          if-no-files-found: error
+      - name: Commit and request Pages deployment
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- site/data/reports
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish approved W14 weekly report'
+          git push
+          gh workflow run pages.yml --ref "$GITHUB_REF_NAME"
+
