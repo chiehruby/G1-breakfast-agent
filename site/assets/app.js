@@ -488,13 +488,27 @@ function districtStyle(dist, hovered = false) {
       fillOpacity: isDark ? 0.2 : 0.14,
     };
   }
+  // Fill follows the "Show" select: all brands = leading brand (stronger lead = more opaque);
+  // one brand = that brand's stores per 10,000 residents.
+  let fillColor = isDark ? "#f1e9df" : "#2b2118", fillOpacity = isDark ? 0.03 : 0.02;
+  const cur = $("#brandSel")?.value || "ALL";
+  if (state.density) {
+    if (cur === "ALL") {
+      const x = leadersBy()[dist];
+      if (x?.brand) { fillColor = brandColor(x.brand); fillOpacity = 0.22 + x.margin * 0.4; }
+    } else {
+      const vals = densityFor(cur), nums = Object.values(vals).map((v) => v.per10k).filter((v) => v != null);
+      const v = vals[dist]?.per10k, max = Math.max(...nums, 0.0001);
+      if (v != null) { fillColor = brandColor(cur); fillOpacity = 0.08 + (v / max) * 0.5; }
+    }
+  }
   return {
     color: isDark ? "#d4c7b8" : "#5b4f45",
-    weight: hovered ? 2.2 : 1.4,
-    opacity: hovered ? 0.9 : 0.72,
-    dashArray: "5 5",
-    fillColor: isDark ? "#f1e9df" : "#2b2118",
-    fillOpacity: hovered ? (isDark ? 0.09 : 0.07) : (isDark ? 0.03 : 0.02),
+    weight: hovered ? 2.4 : 1.4,
+    opacity: hovered ? 0.95 : 0.8,
+    dashArray: null,
+    fillColor,
+    fillOpacity: hovered ? Math.min(0.8, fillOpacity + 0.12) : fillOpacity,
   };
 }
 function updateDistrictStyles() {
@@ -603,7 +617,7 @@ document.addEventListener("keydown", (e) => {
   if (cell) { e.preventDefault(); selectDistrict(cell.dataset.district); }
 });
 $("#nav").addEventListener("click", (e) => { if (e.target.tagName === "A") $("#nav").classList.remove("open"); });
-$("#brandSel").addEventListener("change", renderMap);
+$("#brandSel").addEventListener("change", () => { renderMap(); updateDistrictStyles(); });
 $("#districtSel").addEventListener("change", (e) => {
   state.selectedDistrict = e.target.value || null;
   updateDistrictStyles();
