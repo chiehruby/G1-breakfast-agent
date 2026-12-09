@@ -17,7 +17,7 @@ const bName = (id) => { const b = BRANDS.find((x) => x[0] === id); return state.
 const ICONS = [
   [/players|參與者/i, "👥"], [/added value|附加價值/i, "➕"], [/rules|規則/i, "📏"], [/tactics|戰術/i, "🎯"], [/scope|範疇/i, "🔭"],
   [/customer|顧客/i, "🛒"], [/competitor|競爭者/i, "⚔️"], [/supplier|供應商/i, "🚚"], [/complement|互補者/i, "🤝"],
-  [/means|意涵/i, "💡"], [/channel|通路|control|控制/i, "🔐"], [/app|LINE/i, "📱"], [/overlap|重疊/i, "🗺️"], [/density|密度/i, "📊"], [/digital|數位/i, "📱"],
+  [/means|意涵/i, "💡"], [/channel|通路|control|控制/i, "🔗"], [/app|LINE/i, "📱"], [/overlap|重疊/i, "🗺️"], [/density|密度/i, "📊"], [/digital|數位/i, "📱"],
 ];
 const iconFor = (s) => (ICONS.find(([re]) => re.test(s)) || [0, "•"])[1];
 
@@ -54,7 +54,7 @@ function hbars(rows, max, legend) {
     svg += `<text x="${labW - 8}" y="${y0 + rowH / 2}" text-anchor="end" dominant-baseline="middle" class="vz-lab">${esc(r.label)}</text>`;
     r.values.forEach((val, j) => {
       const y = y0 + (rowH - r.values.length * (barH + 2)) / 2 + j * (barH + 2);
-      const bw = Math.max(2, (val.v / max) * (w - labW - 60));
+      const bw = Math.max(2, (val.v / max) * (w - labW - 90));
       svg += `<g><title>${esc(r.label)} · ${esc(val.name)}: ${val.lower ? "≥" : ""}${val.v}</title>` +
         `<rect x="${labW}" y="${y}" width="${bw}" height="${barH}" rx="2" fill="${val.color}" ${val.lower ? 'fill-opacity=".55"' : ""}></rect>` +
         `<text x="${labW + bw + 6}" y="${y + barH / 2}" dominant-baseline="middle" class="vz-val">${val.lower ? "≥" : ""}${val.v}${val.suffix || ""}</text></g>`;

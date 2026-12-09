@@ -76,18 +76,20 @@
   <section id="analysis">
     <div class="sec-head"><div><span class="kicker">04</span><h2 data-i18n="nav.analysis">Analysis</h2></div>
       <button class="speak" data-speak="analysis" data-i18n="ui.listen">🔊 Listen</button></div>
+    <p class="map-insight" id="mapInsight"></p>
     <h3 data-i18n="an.storeMap">Where the stores are</h3>
     <div id="brandChips" class="chips" role="group" aria-label="Brands"></div>
     <div class="map-grid">
       <div id="storeMap"></div>
       <div class="panel">
-        <h3 style="margin-top:0" data-i18n="an.map">Stores per 10,000 residents</h3>
+        <h3 style="margin-top:0" id="mapTitle">Which brand leads each district</h3>
         <div class="controls">
           <label for="brandSel" data-i18n="an.metric">Show</label>
           <select id="brandSel"></select>
         </div>
         <div id="districtMap" class="dmap" role="img" aria-label="Taipei districts"></div>
-        <div class="legend"><span data-i18n="an.low">low</span><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i><span data-i18n="an.high">high</span><i style="background:var(--c0);margin-left:8px"></i><span data-i18n="an.na">no data</span></div>
+        <div class="legend lead-legend" id="leadLegend"></div>
+        <div class="legend" id="densLegend"><span data-i18n="an.low">low</span><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i><span data-i18n="an.high">high</span><i style="background:var(--c0);margin-left:8px"></i><span data-i18n="an.na">no data</span></div>
       </div>
     </div>
     <p class="note" id="storeMapNote"></p>
@@ -155,11 +157,12 @@
 
 <footer>
   <p id="footerText"></p>
-  <p class="note">© 2026 CDPS G1 · Map data © OpenStreetMap contributors</p>
+  <p class="note" data-i18n-html="footer.credit">© 2026 CDPS G1 · Map data © OpenStreetMap contributors · District boundaries: <a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">MOI NLSC (data.gov.tw #7441)</a> (<a href="https://data.gov.tw/licenses" target="_blank" rel="noopener">Open Government Data License, v1.0</a>)</p>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="assets/app.js"></script>
 <script src="assets/visuals.js"></script>
+<button id="toTop" class="to-top" hidden aria-label="Back to top">↑</button>
 </body>
 </html>

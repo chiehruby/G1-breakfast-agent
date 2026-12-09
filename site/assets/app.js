@@ -23,14 +23,17 @@ const UI = {
     "rep.note":"Each run is saved as a new report. Older reports are never overwritten.","rep.period":"Reporting period","rep.run":"Run date",
     "rep.backfill":"Backfill","rep.scheduled":"Scheduled","rep.none":"No reports yet.","rep.qb":"What it means for Q Burger","rep.events":"Events",
     "ap.ai":"A. AI-use disclosure","ap.src":"B. Data sources and credits","ap.learn":"C. Learning journey",
-    "tbl.district":"District","tbl.pop":"Population","tbl.brand":"Brand","tbl.stores":"Stores","tbl.density":"Per 10k","tbl.cov":"Coverage",
+    "tbl.district":"District","tbl.pop":"Population (people)","tbl.brand":"Brand","tbl.stores":"Stores (count)","tbl.density":"Stores per 10,000 people","tbl.cov":"Data completeness",
     "ph":"Placeholder",
     "home.track":"Track 1 · Competitive dynamics","home.title":"Who rules <span class=\"hl\">Taipei's breakfast</span>?",
     "home.s1":"brands","home.s2":"districts","home.s3":"stores","home.s4":"weekly reports","home.cta1":"Explore the map","home.cta2":"Ask the Agent",
     "home.cardTitle":"Stores in Taipei by brand","home.focal":"focal",
-    "an.storeMap":"Where the stores are","an.low":"low","an.high":"high","an.na":"no data","an.table":"District table",
+    "an.storeMap":"Where the stores are","an.low":"low","an.high":"high","an.na":"no data","an.leadTitle":"Which brand leads each district","an.leadLegend":"Colour = brand with the most stores · darker = bigger lead","an.leadInsight":"Q Burger leads {n} of 12 districts by store count.","an.leadOthers":"Others lead in: {list}.","an.tie":"tie","cov.complete":"Complete","map.showAll":"Show all","map.clear":"Clear all","cov.partial":"Incomplete (lower bound)","an.densTitle":"Stores per 10,000 residents","an.table":"District table",
     "an.noPoints":"Store locations will appear here once the store lists with addresses arrive.","an.noMap":"The map could not load (no internet connection).",
     "an.pointsNote":"Each dot is one store. Coordinates come from the members' lists or OpenStreetMap address lookup; stores without a match are counted in the density but not drawn.",
+    "an.boundaryNote":"Click a district on the map or grid to highlight its boundary. District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">Township boundary (TWD97 lat/lon), MOI Land Surveying and Mapping Center (data.gov.tw #7441)</a> · License: <a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">Open Government Data License, version 1.0</a>.",
+    "an.boundaryAttr":"District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">MOI NLSC (data.gov.tw #7441)</a> · <a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">OGDL v1.0</a>",
+    "footer.credit":"© 2026 CDPS G1 · Map data © OpenStreetMap contributors · District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">MOI NLSC (data.gov.tw #7441)</a> (<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">Open Government Data License, v1.0</a>)",
     "an.approx":"approximate location (lane)","agent.idle":"The answer will appear here."
   },
   zh: {
@@ -50,19 +53,22 @@ const UI = {
     "rep.note":"每次執行都另存新報告，舊報告不會被覆蓋。","rep.period":"報告期間","rep.run":"執行日期",
     "rep.backfill":"回溯補跑","rep.scheduled":"排程執行","rep.none":"尚無報告。","rep.qb":"對 Q Burger 的意義","rep.events":"事件",
     "ap.ai":"A. AI 使用揭露","ap.src":"B. 資料來源與版權致謝","ap.learn":"C. 學習歷程",
-    "tbl.district":"行政區","tbl.pop":"人口","tbl.brand":"品牌","tbl.stores":"店數","tbl.density":"每萬人","tbl.cov":"覆蓋",
+    "tbl.district":"行政區","tbl.pop":"人口（人）","tbl.brand":"品牌","tbl.stores":"店數（家）","tbl.density":"每萬人門市數（家）","tbl.cov":"資料完整度",
     "ph":"暫置內容",
     "home.track":"Track 1 · 競合動態","home.title":"誰是<span class=\"hl\">台北早餐</span>之王？",
     "home.s1":"個品牌","home.s2":"個行政區","home.s3":"家門市","home.s4":"期週報","home.cta1":"看地圖","home.cta2":"問 Agent",
     "home.cardTitle":"各品牌台北門市數","home.focal":"主角",
-    "an.storeMap":"門市分布","an.low":"少","an.high":"多","an.na":"無資料","an.table":"行政區明細表",
+    "an.storeMap":"門市分布","an.low":"少","an.high":"多","an.na":"無資料","an.leadTitle":"各區領先品牌","an.leadLegend":"顏色＝門市最多的品牌・越深＝領先越多","an.leadInsight":"Q Burger 在 12 區中有 {n} 區門市數領先。","an.leadOthers":"其他品牌領先：{list}。","an.tie":"平手","cov.complete":"完整","map.showAll":"全部顯示","map.clear":"全部清除","cov.partial":"不完整（下限）","an.densTitle":"每萬人門市數","an.table":"行政區明細表",
     "an.noPoints":"收到含地址的門市清單後，門市位置會顯示在這裡。","an.noMap":"地圖無法載入（沒有網路連線）。",
     "an.pointsNote":"每個點代表一家門市。座標來自組員清單或 OpenStreetMap 地址查詢；查不到的門市會算進密度，但不畫在地圖上。",
+    "an.boundaryNote":"點選地圖或右側格子中的行政區可加粗標示區界。行政區界線來源：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心「鄉鎮市區界線(TWD97經緯度)」（data.gov.tw #7441）</a>・授權：<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>。",
+    "an.boundaryAttr":"行政區界線：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心（data.gov.tw #7441）</a>・<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>",
+    "footer.credit":"© 2026 CDPS G1 · 地圖底圖 © OpenStreetMap 貢獻者 · 行政區界線：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心（data.gov.tw #7441）</a>（<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>）",
     "an.approx":"約略位置（以巷定位）","agent.idle":"回答會顯示在這裡。"
   }
 };
 
-const state = { hidden: new Set(), lang: localStorage.getItem("lang") || "en", content: null, density: null, reports: [], current: null };
+const state = { hidden: new Set(), lang: localStorage.getItem("lang") || "en", content: null, density: null, districts: null, selectedDistrict: null, reports: [], current: null };
 const $ = (s) => document.querySelector(s);
 const t = (k) => UI[state.lang][k] ?? k;
 const L = (o) => (o && typeof o === "object" && ("en" in o || "zh" in o)) ? (o[state.lang] ?? o.en ?? "") : (o ?? "");
@@ -187,6 +193,26 @@ function densityFor(brand) {
   return out;
 }
 
+// Leading brand per district (store count). margin = (top - second) / total, 0..1.
+function leadersBy() {
+  const d = state.density, out = {};
+  for (const dist of Object.keys(d.population)) {
+    const c = d.brands.map((b) => ({ id: b.id, n: d.stores.filter((r) => r.district === dist && r.brand === b.id).reduce((a, r) => a + (r.count || 0), 0) })).sort((a, b) => b.n - a.n);
+    const total = c.reduce((a, x) => a + x.n, 0);
+    const tie = !total || c[0].n === c[1].n;
+    out[dist] = { brand: tie ? null : c[0].id, top: c[0].n, total, margin: tie ? 0 : (c[0].n - c[1].n) / total };
+  }
+  return out;
+}
+function renderMapInsight(lead) {
+  const d = state.density, box = $("#mapInsight");
+  if (!box || !lead) return;
+  const n = Object.values(lead).filter((x) => x.brand === "qburger").length;
+  const others = Object.entries(lead).filter(([, x]) => x.brand && x.brand !== "qburger")
+    .map(([dist, x]) => state.lang === "zh" ? `${dName(dist)}（${L(d.brands.find((b) => b.id === x.brand).name)}）` : `${dName(dist)} (${L(d.brands.find((b) => b.id === x.brand).name)})`);
+  box.innerHTML = `<b>${esc(t("an.leadInsight").replace("{n}", n))}</b> ${others.length ? esc(t("an.leadOthers").replace("{list}", others.join(state.lang === "zh" ? "、" : ", "))) : ""}`;
+}
+
 function renderMap() {
   const d = state.density;
   if (!d) return;
@@ -194,20 +220,37 @@ function renderMap() {
   const cur = sel.value || "ALL";
   sel.innerHTML = `<option value="ALL">${t("an.all")}</option>` + d.brands.map((b) => `<option value="${esc(b.id)}">${esc(L(b.name))}</option>`).join("");
   sel.value = cur;
+  const lead = cur === "ALL" ? leadersBy() : null;
+  renderMapInsight(lead || leadersBy());
+  $("#mapTitle").textContent = t(lead ? "an.leadTitle" : "an.densTitle");
+  $("#densLegend").hidden = !!lead;
+  $("#leadLegend").hidden = !lead;
+  if (lead) $("#leadLegend").innerHTML = d.brands.map((b) => `<span><i style="background:${brandColor(b.id)}"></i>${esc(L(b.name))}</span>`).join("") + `<span class="note">${esc(t("an.leadLegend"))}</span>`;
   const vals = densityFor(cur);
   const nums = Object.values(vals).map((v) => v.per10k).filter((x) => x != null);
   const max = Math.max(...nums, 0.0001);
   $("#districtMap").innerHTML = LAYOUT.flat().map((dist) => {
     if (!dist) return `<div class="dcell empty"></div>`;
     const v = vals[dist];
+    if (lead) {
+      const x = lead[dist];
+      const selCls = state.selectedDistrict === dist ? " selected" : "";
+      const bg = x.brand ? `color-mix(in srgb, ${brandColor(x.brand)} ${Math.round(35 + x.margin * 65)}%, var(--surface))` : "var(--c0)";
+      const strong = x.brand && x.margin >= 0.25;
+      const SHORT = { qburger: "Q Burger", mwd: state.lang === "zh" ? "麥味登" : "MWD", laya: state.lang === "zh" ? "拉亞" : "Laya", macc: state.lang === "zh" ? "美芝城" : "MACC" };
+      const bn = x.brand ? SHORT[x.brand] || x.brand : t("an.tie");
+      return `<div class="dcell${selCls}" data-district="${esc(dist)}" role="button" tabindex="0" aria-pressed="${state.selectedDistrict === dist ? "true" : "false"}" style="background:${bg};color:${strong ? "#fff" : "var(--text)"}" title="${esc(dName(dist))}: ${esc(bn)} ${x.top} / ${x.total}">
+      ${esc(dName(dist))}<small>${esc(bn)} ${x.top}/${x.total}</small></div>`;
+    }
     const step = v.per10k == null ? 0 : Math.min(5, 1 + Math.floor((v.per10k / max) * 4.999));
     const dark = step >= 4;
-    return `<div class="dcell" style="background:var(--c${step});color:${dark ? "#fff" : "var(--text)"}" title="${esc(dName(dist))}: ${v.per10k == null ? "—" : v.per10k.toFixed(2)}">
+    const selCls = state.selectedDistrict === dist ? " selected" : "";
+    return `<div class="dcell${selCls}" data-district="${esc(dist)}" role="button" tabindex="0" aria-pressed="${state.selectedDistrict === dist ? "true" : "false"}" style="background:var(--c${step});color:${dark ? "#fff" : "var(--text)"}" title="${esc(dName(dist))}: ${v.per10k == null ? "—" : v.per10k.toFixed(2)}">
       ${esc(dName(dist))}<small>${v.per10k == null ? "—" : (v.complete ? "" : "≥") + v.per10k.toFixed(2)}</small></div>`;
   }).join("");
   const rows = Object.keys(d.population).map((dist) => {
     const v = vals[dist];
-    return `<tr><td>${esc(dName(dist))}</td><td>${d.population[dist].toLocaleString()}</td><td>${v.n}</td><td>${v.per10k == null ? "—" : v.per10k.toFixed(2)}</td><td>${v.complete ? "complete" : "partial"}</td></tr>`;
+    return `<tr><td>${esc(dName(dist))}</td><td>${d.population[dist].toLocaleString()}</td><td>${v.n.toLocaleString()}</td><td>${v.per10k == null ? "—" : v.per10k.toFixed(2)}</td><td>${esc(t(v.complete ? "cov.complete" : "cov.partial"))}</td></tr>`;
   }).join("");
   $("#densityTable").innerHTML = `<caption class="note">${d.placeholder ? `<span class="ph-tag">${t("ph")}</span>` : ""}${esc(L(d.source))}</caption>
     <tr><th>${t("tbl.district")}</th><th>${t("tbl.pop")}</th><th>${t("tbl.stores")}</th><th>${t("tbl.density")}</th><th>${t("tbl.cov")}</th></tr>${rows}`;
@@ -423,23 +466,93 @@ function renderHero() {
     <span class="bar"><i data-w="${(counts[b.id] / max) * 100}%" style="width:0;background:${brandColor(b.id)}"></i></span><span class="cnt">${counts[b.id]}</span></div>`).join("");
   setTimeout(() => document.querySelectorAll("#brandBars .bar i").forEach((i) => (i.style.width = i.dataset.w)), 60);
   $("#brandBarsNote").innerHTML = d.placeholder ? `<span class="ph-tag">${t("ph")}</span>` : esc(t("an.lowerBound")) + " " + esc(L(d.source));
-  $("#brandChips").innerHTML = d.brands.map((b) => {
+  $("#brandChips").innerHTML = `<button class="chip" data-chipall="1">${t("map.showAll")}</button><button class="chip" data-chipall="0">${t("map.clear")}</button>` + d.brands.map((b) => {
     const n = (d.store_points || []).filter((p) => p.brand === b.id).length;
     const total = (d.stores || []).filter((s) => s.brand === b.id).reduce((x, s) => x + (s.count || 0), 0);
-    const label = n === total ? `${total}` : t("map.pins").replace("{t}", total).replace("{n}", n);
+    const label = n === total ? `${total}${state.lang === "zh" ? " 家" : " stores"}` : t("map.pins").replace("{t}", total).replace("{n}", n);
     return `<button class="chip" data-chip="${esc(b.id)}" aria-pressed="${state.hidden.has(b.id) ? "false" : "true"}"><span class="dot" style="background:${brandColor(b.id)}"></span>${esc(L(b.name))} <small>${label}</small></button>`;
   }).join("");
 }
-let lmap = null, layers = {};
+let lmap = null, layers = {}, districtLayer = null, districtLayers = {};
+function districtStyle(dist, hovered = false) {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  const selected = state.selectedDistrict === dist;
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || (isDark ? "#f0997b" : "#d85a30");
+  if (selected) {
+    return {
+      color: isDark ? "#f5e6d3" : "#2b2118",
+      weight: 3.5,
+      opacity: 0.95,
+      dashArray: null,
+      fillColor: accent,
+      fillOpacity: isDark ? 0.2 : 0.14,
+    };
+  }
+  return {
+    color: isDark ? "#d4c7b8" : "#5b4f45",
+    weight: hovered ? 2.2 : 1.4,
+    opacity: hovered ? 0.9 : 0.72,
+    dashArray: "5 5",
+    fillColor: isDark ? "#f1e9df" : "#2b2118",
+    fillOpacity: hovered ? (isDark ? 0.09 : 0.07) : (isDark ? 0.03 : 0.02),
+  };
+}
+function updateDistrictStyles() {
+  for (const [dist, layer] of Object.entries(districtLayers)) {
+    layer.setStyle(districtStyle(dist));
+  }
+  if (state.selectedDistrict && districtLayers[state.selectedDistrict]) {
+    districtLayers[state.selectedDistrict].bringToFront();
+  }
+}
+function updateDistrictCells() {
+  document.querySelectorAll("#districtMap .dcell[data-district]").forEach((el) => {
+    const active = el.dataset.district === state.selectedDistrict;
+    el.classList.toggle("selected", active);
+    el.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+function selectDistrict(dist) {
+  state.selectedDistrict = state.selectedDistrict === dist ? null : dist;
+  updateDistrictStyles();
+  updateDistrictCells();
+}
+function renderDistrictBoundaries() {
+  const LF = window.L;
+  if (!lmap || !LF) return;
+  if (districtLayer) { districtLayer.remove(); districtLayer = null; }
+  districtLayers = {};
+  if (!state.districts?.features?.length) return;
+  if (!lmap.getPane("districtPane")) {
+    const pane = lmap.createPane("districtPane");
+    pane.style.zIndex = 390; // above tiles (200), below store markers (400)
+  }
+  districtLayer = LF.geoJSON(state.districts, {
+    pane: "districtPane",
+    attribution: t("an.boundaryAttr"),
+    style: (feat) => districtStyle(feat?.properties?.district),
+    onEachFeature: (feat, layer) => {
+      const dist = feat?.properties?.district;
+      if (!dist) return;
+      districtLayers[dist] = layer;
+      layer.bindTooltip(dName(dist), { sticky: true, direction: "top", offset: [0, -6], className: "district-tooltip" });
+      layer.on("mouseover", () => { if (state.selectedDistrict !== dist) layer.setStyle(districtStyle(dist, true)); });
+      layer.on("mouseout", () => { if (state.selectedDistrict !== dist) layer.setStyle(districtStyle(dist, false)); });
+      layer.on("click", (ev) => { LF.DomEvent.stopPropagation(ev); selectDistrict(dist); });
+    },
+  }).addTo(lmap);
+  updateDistrictStyles();
+}
 function renderStoreMap() {
   const box = $("#storeMap"), d = state.density;
-  $("#storeMapNote").textContent = t("an.pointsNote");
+  $("#storeMapNote").innerHTML = `${esc(t("an.pointsNote"))} ${t("an.boundaryNote")}`;
   const LF = window.L;  // Leaflet (our own L() helper is for translations)
   if (!LF || !LF.map) { box.innerHTML = `<div class="map-empty">${t("an.noMap")}</div>`; return; }
   if (!lmap) {
     lmap = LF.map(box, { scrollWheelZoom: false, zoomControl: true }).setView([25.06, 121.55], 12);
     LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap contributors" }).addTo(lmap);
   }
+  renderDistrictBoundaries();
   Object.values(layers).forEach((g) => g.remove()); layers = {};
   const pts = d?.store_points || [];
   box.querySelector(".map-empty")?.remove();
@@ -470,19 +583,33 @@ function renderStoreMap() {
 function renderAll() { renderStatic(); renderContent(); renderHero(); renderMap(); renderStoreMap(); renderReportList(); renderReport(); }
 
 document.addEventListener("click", (e) => {
+  const cell = e.target.closest("#districtMap .dcell[data-district]");
+  if (cell) { selectDistrict(cell.dataset.district); return; }
   const b = e.target.closest("button");
   if (!b) return;
   if (b.id === "langBtn") { state.lang = state.lang === "en" ? "zh" : "en"; localStorage.setItem("lang", state.lang); speechSynthesis?.cancel(); renderAll(); }
   else if (b.id === "themeBtn") { const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; localStorage.setItem("theme", n); renderHero(); renderStoreMap(); }
+  else if (b.dataset.chipall) { state.hidden = b.dataset.chipall === "1" ? new Set() : new Set(state.density.brands.map((x) => x.id)); renderHero(); renderStoreMap(); }
+  else if (b.id === "toTop") window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
   else if (b.dataset.chip) { const id = b.dataset.chip; state.hidden.has(id) ? state.hidden.delete(id) : state.hidden.add(id); renderHero(); renderStoreMap(); }
   else if (b.id === "menuBtn") { const open = $("#nav").classList.toggle("open"); b.setAttribute("aria-expanded", open); }
   else if (b.dataset.rep) openReport(b.dataset.rep);
   else if (b.dataset.brand) askAgent({ type: "brand", brand: b.dataset.brand });
   else if (b.classList.contains("speak")) speak(b);
 });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const cell = e.target.closest("#districtMap .dcell[data-district]");
+  if (cell) { e.preventDefault(); selectDistrict(cell.dataset.district); }
+});
 $("#nav").addEventListener("click", (e) => { if (e.target.tagName === "A") $("#nav").classList.remove("open"); });
 $("#brandSel").addEventListener("change", renderMap);
-$("#districtSel").addEventListener("change", (e) => { if (e.target.value) askAgent({ type: "district", district: e.target.value }); });
+$("#districtSel").addEventListener("change", (e) => {
+  state.selectedDistrict = e.target.value || null;
+  updateDistrictStyles();
+  updateDistrictCells();
+  if (e.target.value) askAgent({ type: "district", district: e.target.value });
+});
 
 (async function init() {
   const saved = localStorage.getItem("theme");
@@ -490,10 +617,11 @@ $("#districtSel").addEventListener("change", (e) => { if (e.target.value) askAge
   else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
   renderStatic();
   setupReveal();
-  const [content, density, index, cfg] = await Promise.allSettled([getJSON("data/content.json"), getJSON("data/density.json"), getJSON("data/reports/index.json"), getJSON("data/config.json")]);
+  const [content, density, districts, index, cfg] = await Promise.allSettled([getJSON("data/content.json"), getJSON("data/density.json"), getJSON("data/taipei_districts.geojson"), getJSON("data/reports/index.json"), getJSON("data/config.json")]);
   if (cfg.status === "fulfilled" && cfg.value.AGENT_URL) CONFIG.AGENT_URL = cfg.value.AGENT_URL;
   if (content.status === "fulfilled") state.content = content.value; else console.error(content.reason);
   if (density.status === "fulfilled") state.density = density.value; else console.error(density.reason);
+  if (districts.status === "fulfilled") state.districts = districts.value; else console.error(districts.reason);
   if (index.status === "fulfilled") {
     const all = [...index.value.reports].sort((a, b) => (a.period < b.period ? 1 : -1));
     // Hide placeholder reports: keep a report only if it has at least one real event.
@@ -517,3 +645,5 @@ function clampLong(el) {
   btn.hidden = false;
   btn.onclick = () => { const open = el.classList.toggle("open"); btn.setAttribute("aria-expanded", open); btn.textContent = t(open ? "ui.less" : "ui.more"); };
 }
+
+addEventListener("scroll", () => { const b = document.getElementById("toTop"); if (b) b.hidden = scrollY < 600; }, { passive: true });
