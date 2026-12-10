@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Breakfast Atlas · G1</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -12,14 +13,13 @@
   <a class="brand" href="#home"><span class="logo" aria-hidden="true">B</span><span class="name">Breakfast Atlas</span></a>
   <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
   <nav id="nav">
-    <a href="#team" data-i18n="nav.team">Team</a>
-    <a href="#summary" data-i18n="nav.summary">Summary</a>
     <a href="#video" data-i18n="nav.video">Video</a>
     <a href="#analysis" data-i18n="nav.analysis">Analysis</a>
-    <a href="#insights" data-i18n="nav.insights">Insights</a>
     <a href="#agent" data-i18n="nav.agent">Agent</a>
     <a href="#reports" data-i18n="nav.reports">Reports</a>
+    <a href="#insights" data-i18n="nav.insights">Insights</a>
     <a href="#conclusion" data-i18n="nav.conclusion">Conclusion</a>
+    <a href="#team" data-i18n="nav.team">Team</a>
     <a href="#appendix" data-i18n="nav.appendix">Appendix</a>
     <a href="#glossary" data-i18n="nav.glossary">Glossary</a>
   </nav>
@@ -34,49 +34,34 @@
     <div>
       <p class="eyebrow"><b>CDPS-EMI · G1</b> <span data-i18n="home.track">Track 1 · Competitive dynamics</span></p>
       <h1 data-i18n-html="home.title">Who rules <span class="hl">Taipei's breakfast</span>?</h1>
+      <p class="q-label" data-i18n="home.q">Research question</p>
       <p class="lead" data-i18n="home.lead">How does Q Burger compete with My Warm Day, Laya Burger and Good Morning MACC across Taipei's 12 districts?</p>
-      <div class="stats">
-        <div class="stat"><b>4</b><span data-i18n="home.s1">brands</span></div>
-        <div class="stat"><b>12</b><span data-i18n="home.s2">districts</span></div>
-        <div class="stat"><b id="statStores">—</b><span data-i18n="home.s3">stores</span></div>
-        <div class="stat"><b id="statReports">—</b><span data-i18n="home.s4">weekly reports</span></div>
-      </div>
+      <p class="answer" id="homeAnswer"></p>
+      <ul class="key" id="homeKey"></ul>
       <div class="cta">
         <a class="btn primary" href="#analysis" data-i18n="home.cta1">Explore the map</a>
+        <a class="btn" href="#video" data-i18n="home.cta3">Watch the 2-min video</a>
         <a class="btn" href="#agent" data-i18n="home.cta2">Ask the Agent</a>
       </div>
     </div>
     <div class="hero-card">
-      <h3 data-i18n="home.cardTitle">Stores in Taipei by brand</h3>
-      <div id="brandBars"></div>
-      <p class="note" id="brandBarsNote"></p>
+      <h3 data-i18n="home.mapTitle">Which brand leads each district</h3>
+      <div id="homeMap" class="dmap"></div>
+      <div class="legend lead-legend" id="homeLegend"></div>
     </div>
   </section>
 
-  <section id="team">
-    <div class="sec-head"><div><span class="kicker">01</span><h2 data-i18n="nav.team">Team</h2></div>
-      <button class="speak" data-speak="team" data-i18n="ui.listen">🔊 Listen</button></div>
-    <div id="teamGrid" class="cards team"></div>
-    <h3 data-i18n="team.collab">How we worked together</h3>
-    <div id="collabText" class="panel"></div>
-  </section>
-
-  <section id="summary">
-    <div class="sec-head"><div><span class="kicker">02</span><h2 data-i18n="nav.summary">Executive summary</h2></div>
-      <button class="speak" data-speak="summary" data-i18n="ui.listen">🔊 Listen</button></div>
-    <div id="summaryText" class="panel"></div>
-  </section>
-
   <section id="video">
-    <div class="sec-head"><div><span class="kicker">03</span><h2 data-i18n="nav.video">Project video</h2></div></div>
+    <div class="sec-head"><div><span class="kicker">01</span><h2 data-i18n="nav.video">Project video</h2></div></div>
     <video id="mainVideo" controls preload="metadata" playsinline></video>
     <p id="videoNote" class="note"></p>
   </section>
 
   <section id="analysis">
-    <div class="sec-head"><div><span class="kicker">04</span><h2 data-i18n="nav.analysis">Analysis</h2></div>
+    <div class="sec-head"><div><span class="kicker">02</span><h2 data-i18n="nav.analysis">Analysis</h2></div>
       <button class="speak" data-speak="analysis" data-i18n="ui.listen">🔊 Listen</button></div>
     <p class="map-insight" id="mapInsight"></p>
+    <div class="panel brand-panel"><h3 style="margin-top:0" data-i18n="home.cardTitle">Stores in Taipei by brand</h3><div id="brandBars"></div><p class="note" id="brandBarsNote"></p><span hidden id="statStores"></span><span hidden id="statReports"></span></div>
     <h3 data-i18n="an.storeMap">Where the stores are</h3>
     <div id="brandChips" class="chips" role="group" aria-label="Brands"></div>
     <div class="map-grid">
@@ -107,14 +92,8 @@
     <div id="valuenetText" class="panel"></div>
   </section>
 
-  <section id="insights">
-    <div class="sec-head"><div><span class="kicker">05</span><h2 data-i18n="nav.insights">Business insights</h2></div>
-      <button class="speak" data-speak="insights" data-i18n="ui.listen">🔊 Listen</button></div>
-    <ul id="insightList" class="panel"></ul>
-  </section>
-
   <section id="agent">
-    <div class="sec-head"><div><span class="kicker">06</span><h2 data-i18n="nav.agent">Ask the Agent</h2></div></div>
+    <div class="sec-head"><div><span class="kicker">03</span><h2 data-i18n="nav.agent">Ask the Agent</h2></div></div>
     <div class="agent-box">
       <div class="panel">
         <p style="margin-top:0" data-i18n="agent.intro">Pick a brand. The Agent searches the latest news, analyses it for Q Burger, and shows the answer here. Answers are not saved.</p>
@@ -129,28 +108,42 @@
   </section>
 
   <section id="reports">
-    <div class="sec-head"><div><span class="kicker">07</span><h2 data-i18n="nav.reports">Weekly reports</h2></div></div>
+    <div class="sec-head"><div><span class="kicker">04</span><h2 data-i18n="nav.reports">Weekly reports</h2></div></div>
     <p><span class="schedule" id="scheduleText"></span></p>
     <p class="note" data-i18n="rep.note">Each run is saved as a new report. Older reports are never overwritten.</p>
     <div id="reportList" class="report-list"></div>
     <article id="reportView" class="panel"></article>
   </section>
 
+  <section id="insights">
+    <div class="sec-head"><div><span class="kicker">05</span><h2 data-i18n="nav.insights">Business insights</h2></div>
+      <button class="speak" data-speak="insights" data-i18n="ui.listen">🔊 Listen</button></div>
+    <ul id="insightList" class="panel"></ul>
+  </section>
+
   <section id="conclusion">
-    <div class="sec-head"><div><span class="kicker">08</span><h2 data-i18n="nav.conclusion">Conclusion</h2></div>
+    <div class="sec-head"><div><span class="kicker">06</span><h2 data-i18n="nav.conclusion">Conclusion</h2></div>
       <button class="speak" data-speak="conclusion" data-i18n="ui.listen">🔊 Listen</button></div>
     <div id="conclusionText" class="panel"></div>
   </section>
 
+  <section id="team">
+    <div class="sec-head"><div><span class="kicker">07</span><h2 data-i18n="nav.team">Team</h2></div>
+      <button class="speak" data-speak="team" data-i18n="ui.listen">🔊 Listen</button></div>
+    <div id="teamGrid" class="cards team"></div>
+    <h3 data-i18n="team.collab">How we worked together</h3>
+    <div id="collabText" class="panel"></div>
+  </section>
+
   <section id="appendix">
-    <div class="sec-head"><div><span class="kicker">09</span><h2 data-i18n="nav.appendix">Appendices</h2></div></div>
+    <div class="sec-head"><div><span class="kicker">08</span><h2 data-i18n="nav.appendix">Appendices</h2></div></div>
     <details><summary data-i18n="ap.ai">A. AI-use disclosure</summary><div id="apAI"></div></details>
     <details><summary data-i18n="ap.src">B. Data sources and credits</summary><div id="apSrc"></div><div id="evidenceBox"></div></details>
     <details><summary data-i18n="ap.learn">C. Learning journey</summary><div id="apLearn"></div></details>
   </section>
 
   <section id="glossary">
-    <div class="sec-head"><div><span class="kicker">10</span><h2 data-i18n="nav.glossary">Glossary</h2></div></div>
+    <div class="sec-head"><div><span class="kicker">09</span><h2 data-i18n="nav.glossary">Glossary</h2></div></div>
     <dl id="glossaryList"></dl>
   </section>
 </main>
@@ -161,6 +154,7 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
 <script src="assets/app.js"></script>
 <script src="assets/visuals.js"></script>
 <button id="toTop" class="to-top" hidden aria-label="Back to top">↑</button>
