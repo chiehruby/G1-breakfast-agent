@@ -35,9 +35,8 @@
       <p class="eyebrow"><b>CDPS-EMI · G1</b> <span data-i18n="home.track">Track 1 · Competitive dynamics</span></p>
       <h1 data-i18n-html="home.title">Who rules <span class="hl">Taipei's breakfast</span>?</h1>
       <p class="q-label" data-i18n="home.q">Research question</p>
-      <p class="lead" data-i18n="home.lead">How does Q Burger compete with My Warm Day, Laya Burger and Good Morning MACC across Taipei's 12 districts?</p>
+      <p class="lead" data-i18n="home.lead">Where does Q Burger lead, and where is it under threat, against three rival chains across Taipei's 12 districts?</p>
       <p class="answer" id="homeAnswer"></p>
-      <ul class="key" id="homeKey"></ul>
       <div class="cta">
         <a class="btn primary" href="#analysis" data-i18n="home.cta1">Explore the map</a>
         <a class="btn" href="#video" data-i18n="home.cta3">Watch the 2-min video</a>
@@ -46,7 +45,7 @@
     </div>
     <div class="hero-card">
       <h3 data-i18n="home.mapTitle">Which brand leads each district</h3>
-      <div id="homeMap" class="dmap"></div>
+      <div id="homeMap" class="home-map"></div>
       <div class="legend lead-legend" id="homeLegend"></div>
     </div>
   </section>
@@ -60,6 +59,7 @@
   <section id="analysis">
     <div class="sec-head"><div><span class="kicker">02</span><h2 data-i18n="nav.analysis">Analysis</h2></div>
       <button class="speak" data-speak="analysis" data-i18n="ui.listen">🔊 Listen</button></div>
+    <details class="theory"><summary data-i18n="th.label">Theory behind this section</summary><p data-i18n-html="th.analysis"></p></details>
     <p class="map-insight" id="mapInsight"></p>
     <div class="panel brand-panel"><h3 style="margin-top:0" data-i18n="home.cardTitle">Stores in Taipei by brand</h3><div id="brandBars"></div><p class="note" id="brandBarsNote"></p><span hidden id="statStores"></span><span hidden id="statReports"></span></div>
     <h3 data-i18n="an.storeMap">Where the stores are</h3>
@@ -72,6 +72,7 @@
           <label for="brandSel" data-i18n="an.metric">Show</label>
           <select id="brandSel"></select>
         </div>
+        <p class="note" data-i18n="an.densNote"></p>
         <div id="districtMap" class="dmap" role="img" aria-label="Taipei districts"></div>
         <div class="legend lead-legend" id="leadLegend"></div>
         <div class="legend" id="densLegend"><span data-i18n="an.low">low</span><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i><span data-i18n="an.high">high</span><i style="background:var(--c0);margin-left:8px"></i><span data-i18n="an.na">no data</span></div>
@@ -89,6 +90,7 @@
     <h3 data-i18n="an.platform">Platform strategy</h3>
     <div id="platformText" class="panel"></div>
     <h3>Value Net</h3>
+    <details class="theory"><summary data-i18n="th.label">Theory behind this section</summary><p data-i18n-html="th.valuenet"></p></details>
     <div id="valuenetText" class="panel"></div>
   </section>
 
@@ -98,10 +100,6 @@
       <div class="panel">
         <p style="margin-top:0" data-i18n="agent.intro">Pick a brand. The Agent searches the latest news, analyses it for Q Burger, and shows the answer here. Answers are not saved.</p>
         <div id="agentBrands" class="chips"></div>
-        <div class="controls">
-          <label for="districtSel" data-i18n="agent.district">Or pick a district:</label>
-          <select id="districtSel"></select>
-        </div>
       </div>
       <div id="agentOut" class="panel agent-out" aria-live="polite"><p class="note" data-i18n="agent.idle">The answer will appear here.</p></div>
     </div>
@@ -118,12 +116,14 @@
   <section id="insights">
     <div class="sec-head"><div><span class="kicker">05</span><h2 data-i18n="nav.insights">Business insights</h2></div>
       <button class="speak" data-speak="insights" data-i18n="ui.listen">🔊 Listen</button></div>
+    <details class="theory"><summary data-i18n="th.label">Theory behind this section</summary><p data-i18n-html="th.insights"></p></details>
     <ul id="insightList" class="panel"></ul>
   </section>
 
   <section id="conclusion">
     <div class="sec-head"><div><span class="kicker">06</span><h2 data-i18n="nav.conclusion">Conclusion</h2></div>
       <button class="speak" data-speak="conclusion" data-i18n="ui.listen">🔊 Listen</button></div>
+    <details class="theory"><summary data-i18n="th.label">Theory behind this section</summary><p data-i18n-html="th.conclusion"></p></details>
     <div id="conclusionText" class="panel"></div>
   </section>
 
