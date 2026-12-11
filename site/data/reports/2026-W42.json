@@ -1,22 +1,12 @@
 {
- "placeholder": true,
- "period": "2026-10-12–2026-10-18",
- "run_date": "TBD",
- "run_source": "backfill",
- "q_burger_implication": {
-  "en": "[Placeholder] Gemini output from Ruby's pipeline.",
-  "zh": "［暫置］Gemini output from Ruby's pipeline."
- },
- "events": [
-  {
-   "event_id": "E-TBD",
-   "brand": "TBD",
-   "date": "TBD",
-   "summary": {
-    "en": "[Placeholder] event",
-    "zh": "［暫置］event"
-   },
-   "url": ""
-  }
- ]
+  "approved": true,
+  "placeholder": true,
+  "period": "2026-10-12–2026-10-18",
+  "run_date": "TBD",
+  "run_source": "backfill",
+  "q_burger_implication": {
+    "en": "No candidate events were found in the W12 records reviewed for this period. This week is retained as a placeholder.",
+    "zh": "已檢視的 W12 紀錄未見本期候選事件。本期保留佔位。"
+  },
+  "events": []
 }
