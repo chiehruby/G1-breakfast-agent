@@ -1,0 +1,53 @@
+{
+  "approved": true,
+  "placeholder": false,
+  "period": "2026-12-07–2026-12-13",
+  "run_date": "TBD",
+  "run_source": "backfill",
+  "q_burger_implication": {
+    "en": "This interim report covers announcements through December 11. Q Burger announced Parmesan meal plates and three store openings outside Taipei City. The announcements document menu and store activity.",
+    "zh": "本期為截至 12 月 11 日的暫行週報。Q Burger 公告帕瑪森營養餐及三則臺北市以外的門市開幕消息，呈現菜單與展店動態。"
+  },
+  "events": [
+    {
+      "event_id": "W50-QB-01",
+      "brand": "Q Burger",
+      "date": "2026-12-07",
+      "url": "https://www.qburger.com.tw/article/134-%E3%80%90%E8%A5%BF%E5%B1%AF%E7%83%88%E7%BE%8E%E5%BA%97-1",
+      "summary": {
+        "en": "Q Burger announced that its Xitun Liemei store in Taichung opened on December 6.",
+        "zh": "Q Burger 公告台中西屯烈美店於 12 月 6 日開幕。"
+      }
+    },
+    {
+      "event_id": "W50-QB-02",
+      "brand": "Q Burger",
+      "date": "2026-12-07",
+      "url": "https://www.qburger.com.tw/article/137-re-franchise-202612",
+      "summary": {
+        "en": "Q Burger announced the opening of its Luzhou Minzu store in New Taipei.",
+        "zh": "Q Burger 公告新北蘆洲民族店開幕。"
+      }
+    },
+    {
+      "event_id": "W50-QB-03",
+      "brand": "Q Burger",
+      "date": "2026-12-09",
+      "url": "https://www.qburger.com.tw/article/136-202612-parmesan-plates",
+      "summary": {
+        "en": "On December 9, Q Burger announced its Parmesan meal plate series and noted that the three avocado options were available at selected stores.",
+        "zh": "Q Burger 於 12 月 9 日公告帕瑪森營養餐系列開賣，並註明三款酪梨餐限指定門市販售。"
+      }
+    },
+    {
+      "event_id": "W50-QB-04",
+      "brand": "Q Burger",
+      "date": "2026-12-11",
+      "url": "https://www.qburger.com.tw/article/138-re-franchise-202612",
+      "summary": {
+        "en": "Q Burger announced the opening of its Wugu Chengzhou store in New Taipei.",
+        "zh": "Q Burger 公告新北五股成洲店開幕。"
+      }
+    }
+  ]
+}

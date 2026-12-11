@@ -1,22 +1,23 @@
 {
- "placeholder": true,
- "period": "2026-11-16–2026-11-22",
- "run_date": "TBD",
- "run_source": "backfill",
- "q_burger_implication": {
-  "en": "[Placeholder] Gemini output from Ruby's pipeline.",
-  "zh": "［暫置］Gemini output from Ruby's pipeline."
- },
- "events": [
-  {
-   "event_id": "E-TBD",
-   "brand": "TBD",
-   "date": "TBD",
-   "summary": {
-    "en": "[Placeholder] event",
-    "zh": "［暫置］event"
-   },
-   "url": ""
-  }
- ]
+  "approved": true,
+  "placeholder": false,
+  "period": "2026-11-16–2026-11-22",
+  "run_date": "TBD",
+  "run_source": "backfill",
+  "q_burger_implication": {
+    "en": "Laya Burger announced a new store in Chiayi City and advertised opening offers. This records brand activity outside Taipei City.",
+    "zh": "拉亞漢堡公告嘉義世賢店開幕及開幕優惠。本期將此事列為臺北市以外的品牌動態。"
+  },
+  "events": [
+    {
+      "event_id": "W47-LAYA-01",
+      "brand": "Laya Burger",
+      "date": "2026-11-17",
+      "summary": {
+        "en": "On November 17, Laya Burger announced the opening of its Chiayi Shixian store and a buy-one-get-one offer on Americanos or lattes from November 17 to 19.",
+        "zh": "拉亞漢堡於 11 月 17 日公告嘉義世賢店開幕，並推出 11 月 17–19 日美式咖啡或拿鐵買一送一優惠。"
+      },
+      "url": "https://www.facebook.com/1619854313513007/posts/1666113698887068"
+    }
+  ]
 }

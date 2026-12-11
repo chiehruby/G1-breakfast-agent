@@ -1,22 +1,33 @@
 {
- "placeholder": true,
- "period": "2026-11-23–2026-11-29",
- "run_date": "TBD",
- "run_source": "backfill",
- "q_burger_implication": {
-  "en": "[Placeholder] Gemini output from Ruby's pipeline.",
-  "zh": "［暫置］Gemini output from Ruby's pipeline."
- },
- "events": [
-  {
-   "event_id": "E-TBD",
-   "brand": "TBD",
-   "date": "TBD",
-   "summary": {
-    "en": "[Placeholder] event",
-    "zh": "［暫置］event"
-   },
-   "url": ""
-  }
- ]
+  "approved": true,
+  "placeholder": false,
+  "period": "2026-11-23–2026-11-29",
+  "run_date": "TBD",
+  "run_source": "backfill",
+  "q_burger_implication": {
+    "en": "Q Burger used a co-branded menu announcement to promote its upcoming campaign and issued a separate response to a store-level customer concern.",
+    "zh": "Q Burger 以聯名菜單公告為後續活動預熱，並另行公開回應單一門市的顧客反映。"
+  },
+  "events": [
+    {
+      "event_id": "W48-QB-01",
+      "brand": "Q Burger",
+      "date": "2026-11-25",
+      "url": "https://www.qburger.com.tw/article/132-q-burger",
+      "summary": {
+        "en": "On November 25, Q Burger announced three wraps and one meal plate in a Doritos collaboration scheduled to launch on December 9.",
+        "zh": "Q Burger 於 11 月 25 日公告與多力多滋合作，推出三款聯名捲餅與一款盤餐，預定 12 月 9 日登場。"
+      }
+    },
+    {
+      "event_id": "W48-QB-02",
+      "brand": "Q Burger",
+      "date": "2026-11-26",
+      "url": "https://www.qburger.com.tw/article/133-q-burger",
+      "summary": {
+        "en": "On November 26, Q Burger published its findings after reviewing a customer report about music played at its Banqiao Longquan store in New Taipei City.",
+        "zh": "Q Burger 於 11 月 26 日發布聲明，說明對新北市板橋龍泉門市公播音樂顧客反映的查核結果。"
+      }
+    }
+  ]
 }

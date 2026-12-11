@@ -1,22 +1,23 @@
 {
- "placeholder": true,
- "period": "2026-11-30–2026-12-06",
- "run_date": "TBD",
- "run_source": "scheduled",
- "q_burger_implication": {
-  "en": "[Placeholder] Gemini output from Ruby's pipeline.",
-  "zh": "［暫置］Gemini output from Ruby's pipeline."
- },
- "events": [
-  {
-   "event_id": "E-TBD",
-   "brand": "TBD",
-   "date": "TBD",
-   "summary": {
-    "en": "[Placeholder] event",
-    "zh": "［暫置］event"
-   },
-   "url": ""
-  }
- ]
+  "approved": true,
+  "placeholder": false,
+  "period": "2026-11-30–2026-12-06",
+  "run_date": "TBD",
+  "run_source": "backfill",
+  "q_burger_implication": {
+    "en": "Laya Burger used a beverage-brand partnership to broaden its breakfast menu. The announcement does not establish customer response or a Q Burger response.",
+    "zh": "拉亞漢堡透過飲品品牌聯名拓展早餐品項。顧客反應及 Q Burger 是否回應仍待查證。"
+  },
+  "events": [
+    {
+      "event_id": "W49-LAYA-01",
+      "brand": "Laya Burger",
+      "date": "2026-12-03",
+      "url": "https://www.laya.com.tw/news-detail/ChaTraMue/",
+      "summary": {
+        "en": "On December 3, Laya Burger announced eight Taiwan-exclusive products developed with Thai tea brand ChaTraMue.",
+        "zh": "拉亞漢堡於 12 月 3 日公告與泰國手標泰茶聯名，推出八款台灣限定新品。"
+      }
+    }
+  ]
 }
