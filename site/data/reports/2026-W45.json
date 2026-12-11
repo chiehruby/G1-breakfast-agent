@@ -1,22 +1,23 @@
 {
- "placeholder": true,
- "period": "2026-11-02–2026-11-08",
- "run_date": "TBD",
- "run_source": "backfill",
- "q_burger_implication": {
-  "en": "[Placeholder] Gemini output from Ruby's pipeline.",
-  "zh": "［暫置］Gemini output from Ruby's pipeline."
- },
- "events": [
-  {
-   "event_id": "E-TBD",
-   "brand": "TBD",
-   "date": "TBD",
-   "summary": {
-    "en": "[Placeholder] event",
-    "zh": "［暫置］event"
-   },
-   "url": ""
-  }
- ]
+  "approved": false,
+  "placeholder": false,
+  "period": "2026-11-02–2026-11-08",
+  "run_date": "TBD",
+  "run_source": "backfill",
+  "q_burger_implication": {
+    "en": "Q Burger introduced a seasonal hot dish for colder weather. The announcement provides no evidence about sales, customer response or competitor reactions.",
+    "zh": "Q Burger 為冬季推出限定熱食。這則公告未提供銷量、顧客反應或競爭對手回應的證據。"
+  },
+  "events": [
+    {
+      "event_id": "W45-QB-01",
+      "brand": "Q Burger",
+      "date": "2026-11-03",
+      "summary": {
+        "en": "On November 3, Q Burger announced a winter-only spicy noodle soup with two options, vegetables or pork loin.",
+        "zh": "Q Burger 於 11 月 3 日公告推出冬季限定椒麻鍋燒麵，提供椒麻鮮蔬與椒麻里肌豬排兩款。"
+      },
+      "url": "https://www.qburger.com.tw/article/130-%E5%86%AC%E5%AD%A3%E9%99%90%E5%AE%9A%EF%BD%9C%E6%A4%92%E9%BA%BB%E9%8D%8B"
+    }
+  ]
 }
