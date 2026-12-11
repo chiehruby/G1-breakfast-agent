@@ -1,22 +1,53 @@
 {
- "placeholder": true,
- "period": "2026-10-26–2026-11-01",
- "run_date": "TBD",
- "run_source": "backfill",
- "q_burger_implication": {
-  "en": "[Placeholder] Gemini output from Ruby's pipeline.",
-  "zh": "［暫置］Gemini output from Ruby's pipeline."
- },
- "events": [
-  {
-   "event_id": "E-TBD",
-   "brand": "TBD",
-   "date": "TBD",
-   "summary": {
-    "en": "[Placeholder] event",
-    "zh": "［暫置］event"
-   },
-   "url": ""
-  }
- ]
+  "approved": false,
+  "placeholder": false,
+  "period": "2026-10-26–2026-11-01",
+  "run_date": "TBD",
+  "run_source": "backfill",
+  "q_burger_implication": {
+    "en": "This week’s announcements covered ingredient sourcing, a seasonal product, a planned store opening with app-member promotions, and a planned community event. They document brand activity, while sales effects and competitor reactions remain unverified.",
+    "zh": "本週公告涵蓋食材採購、季節新品、搭配 App 會員優惠的展店規劃，以及公益活動預告。公告可用來追蹤品牌動態，銷售影響與競爭對手反應仍待查證。"
+  },
+  "events": [
+    {
+      "event_id": "W44-QB-01",
+      "brand": "Q Burger",
+      "date": "2026-10-27",
+      "summary": {
+        "en": "Q Burger described how it sources lettuce by season and outlined its washing and inspection procedures.",
+        "zh": "Q Burger 說明依季節調整美生菜採購來源，並介紹清洗與檢驗程序。"
+      },
+      "url": "https://www.qburger.com.tw/article/126-%F0%9F%A5%AC-%E4%B8%80%E7%89%87%E7%BE%8E%E7%94%9F%E8%8F%9C%EF%BC%8C"
+    },
+    {
+      "event_id": "W44-QB-02",
+      "brand": "Q Burger",
+      "date": "2026-10-28",
+      "summary": {
+        "en": "Q Burger announced a November 2 opening for its Xinyi Linkou store, with app-member promotions and a prize-wheel activity.",
+        "zh": "Q Burger 公告信義林口店預定於 11 月 2 日開幕，並公布 App 會員優惠及轉轉樂活動。"
+      },
+      "url": "https://www.qburger.com.tw/article/127-%E3%80%90%E4%BF%A1%E7%BE%A9%E6%9E%97%E5%8F%A3%E5%BA%97-1"
+    },
+    {
+      "event_id": "W44-QB-03",
+      "brand": "Q Burger",
+      "date": "2026-10-29",
+      "summary": {
+        "en": "Q Burger announced a winter-only corn chowder.",
+        "zh": "Q Burger 公告推出冬季限定巧達玉米濃湯。"
+      },
+      "url": "https://www.qburger.com.tw/article/128-%E3%80%90%E5%B7%A7%E9%81%94%E7%8E%89%E7%B1%B3%E6%BF%83%E6%B9%AF%E3%80%91"
+    },
+    {
+      "event_id": "W44-QB-04",
+      "brand": "Q Burger",
+      "date": "2026-10-30",
+      "summary": {
+        "en": "Q Burger announced a Thanksgiving blood drive scheduled for November 26–27 at blood donation sites in Sanchong and Banqiao.",
+        "zh": "Q Burger 公告預定於 11 月 26 至 27 日在三重捐血室與板橋捐血站舉辦感恩節捐血活動。"
+      },
+      "url": "https://www.qburger.com.tw/article/129-%F0%9F%A7%A1-%E6%84%9F%E6%81%A9%E7%AF%80%EF%BC%8C%E8%AE%93%E6%84%9B"
+    }
+  ]
 }
