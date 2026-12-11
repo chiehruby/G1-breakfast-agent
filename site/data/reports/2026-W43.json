@@ -1,22 +1,23 @@
 {
- "placeholder": true,
- "period": "2026-10-19–2026-10-25",
- "run_date": "TBD",
- "run_source": "backfill",
- "q_burger_implication": {
-  "en": "[Placeholder] Gemini output from Ruby's pipeline.",
-  "zh": "［暫置］Gemini output from Ruby's pipeline."
- },
- "events": [
-  {
-   "event_id": "E-TBD",
-   "brand": "TBD",
-   "date": "TBD",
-   "summary": {
-    "en": "[Placeholder] event",
-    "zh": "［暫置］event"
-   },
-   "url": ""
-  }
- ]
+  "approved": true,
+  "placeholder": false,
+  "period": "2026-10-19–2026-10-25",
+  "run_date": "TBD",
+  "run_source": "backfill",
+  "q_burger_implication": {
+    "en": "The announcement documents a planned store opening and app-member promotions in Kaohsiung. It is included as brand activity outside Taipei.",
+    "zh": "這則公告記錄高雄展店規劃與 App 會員優惠，本期列為臺北市以外的品牌動態。"
+  },
+  "events": [
+    {
+      "event_id": "W43-QB-01",
+      "brand": "Q Burger",
+      "date": "2026-10-22",
+      "summary": {
+        "en": "Q Burger announced that its Kaohsiung Binshan store was scheduled to open on October 23, with opening promotions including app-member offers.",
+        "zh": "Q Burger 公告高雄濱山店預定於 10 月 23 日開幕，並公布開幕優惠，包括 App 會員優惠。"
+      },
+      "url": "https://www.qburger.com.tw/article/125-%E3%80%90%E9%AB%98%E9%9B%84%E6%BF%B1%E5%B1%B1%E5%BA%97-1"
+    }
+  ]
 }
