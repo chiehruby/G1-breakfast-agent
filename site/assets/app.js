@@ -366,7 +366,7 @@ function renderReport() { const c = state.current; $("#reportView").innerHTML = 
       const response = await fetch(CONFIG.AGENT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ topic: "brand_news", brand: payload.brand }),
+        body: JSON.stringify({ topic: "brand_news", brand: payload.brand, lang: state.lang }),
         signal: controller.signal,
       });
 
