@@ -21,13 +21,13 @@ const UI = {
     "agent.fallback":"The live Agent is not available right now. Showing the latest weekly report instead.",
     "agent.live":"AI live analysis, not checked by the team.","agent.sources":"Sources",
     "rep.note":"Each run is saved as a new report. Older reports are never overwritten.","rep.period":"Reporting period","rep.run":"Run date",
-    "rep.backfill":"Backfill","rep.scheduled":"Scheduled","rep.none":"No reports yet.","rep.qb":"What it means for Q Burger","rep.events":"Events",
+    "rep.pick":"Choose a week","rep.src":"Source","rep.runTbd":"to be confirmed","rep.backfill":"Backfill","rep.scheduled":"Scheduled","rep.none":"No reports yet.","rep.qb":"What it means for Q Burger","rep.events":"Events",
     "ap.ai":"A. AI-use disclosure","ap.src":"B. Data sources and credits","ap.learn":"C. Learning journey",
     "tbl.district":"District","tbl.pop":"Population (people)","tbl.brand":"Brand","tbl.stores":"Stores (count)","tbl.density":"Stores per 10,000 people","tbl.cov":"Data completeness",
     "ph":"Placeholder",
     "home.track":"Track 1 · Competitive dynamics","home.title":"Who rules <span class=\"hl\">Taipei's breakfast</span>?",
     "home.s1":"brands","home.s2":"districts","home.s3":"stores","home.s4":"weekly reports","home.cta1":"Explore the map","home.cta2":"Ask the Agent",
-    "home.cardTitle":"Stores in Taipei by brand","home.cta3":"Watch the 2-min video","home.mapTitle":"Which brand leads each district","home.k1":"Scope: 12 Taipei districts, 4 chains, {t} stores.","home.k2":"Threat: in {n} districts another chain has more stores than Q Burger.","home.k3":"Limit: My Warm Day and Good Morning MACC lists are incomplete, so their counts are lower bounds.","home.q":"Research question","home.focal":"Focal brand","home.mapNote":"Colour = brand with the most stores · darker = bigger lead · click a district for counts","an.densNote":"Each number is stores per 10,000 registered residents. For Q Burger, 0.34 means 0.34 stores per 10,000 people in that district. ≥ = lower bound.","th.label":"Theory behind this section","th.analysis":"<b>AMC</b> and <b>market commonality (MC)</b>: Chen (1996), p. 118 · <b>PARTS</b>: Co-opetition (1996) · <b>Platform strategy</b>: Platform Revolution (2016). Page numbers being checked.","th.valuenet":"<b>Value Net</b>: Co-opetition (1996), ch. 2. Customers, suppliers, competitors and complementors around Q Burger.","th.insights":"Each insight links a store-map fact to <b>AMC / MC</b> (Chen 1996) or the <b>Value Net</b> (Co-opetition). Facts and inferences are marked separately.","th.conclusion":"The answer uses verified store counts; the explanation uses <b>MC / RS</b> (Chen 1996) and the <b>Value Net</b> (Co-opetition).",
+    "home.cardTitle":"Stores in Taipei by brand","home.cta3":"Watch the 2-min video","home.mapTitle":"Which brand leads each district","home.k1":"Scope: 12 Taipei districts, 4 chains, {t} stores.","home.k2":"Threat: in {n} districts another chain has more stores than Q Burger.","home.k3":"Limit: My Warm Day and Good Morning MACC lists are incomplete, so their counts are lower bounds.","home.q":"Research question","home.focal":"Focal brand","home.mapNote":"Colour = brand with the most stores · darker = bigger lead · click a district for counts","an.densNote":"Each number is stores per 10,000 registered residents. For Q Burger, 0.34 means 0.34 stores per 10,000 people in that district. ≥ = lower bound.","home.exec":"Executive summary","th.label":"Theory behind this section","th.analysis":"<b>Market commonality (MC)</b>: Chen (1996), p. 118, Eq. (1) · <b>AMC</b> and <b>RS</b>: Chen (1996) · <b>PARTS</b>: Co-opetition (1996), added value on p. 45 · <b>Platform strategy</b>: Platform Revolution (2016).","th.valuenet":"<b>Value Net</b>: Co-opetition (1996), pp. 17–20. Customers, suppliers, competitors and complementors around Q Burger.","th.insights":"Each insight links a store-map fact to <b>AMC / MC</b> (Chen 1996) or the <b>Value Net</b> (Co-opetition). Facts and inferences are marked separately.","th.conclusion":"The answer uses verified store counts; the explanation uses <b>MC / RS</b> (Chen 1996) and the <b>Value Net</b> (Co-opetition).",
     "an.storeMap":"Where the stores are","an.low":"low","an.high":"high","an.na":"no data","an.leadTitle":"Which brand leads each district","an.leadLegend":"Colour = brand with the most stores · darker = bigger lead","an.leadInsight":"Q Burger leads {n} of 12 districts by store count.","an.leadOthers":"Others lead in: {list}.","an.tie":"tie","cov.complete":"Complete","tbl.dash":"— = no data yet (not zero). 0 = confirmed no stores.","map.showAll":"Show all","map.clear":"Clear all","cov.partial":"Incomplete (lower bound)","an.densTitle":"Stores per 10,000 residents","an.table":"District table",
     "an.noPoints":"Store locations will appear here once the store lists with addresses arrive.","an.noMap":"The map could not load (no internet connection).",
     "an.pointsNote":"Each dot is one store. Coordinates come from the members' lists or OpenStreetMap address lookup; stores without a match are counted in the density but not drawn.",
@@ -51,13 +51,13 @@ const UI = {
     "agent.fallback":"即時 Agent 目前無法使用，改顯示最新一期週報。",
     "agent.live":"AI 即時分析，未經組員查核。","agent.sources":"來源",
     "rep.note":"每次執行都另存新報告，舊報告不會被覆蓋。","rep.period":"報告期間","rep.run":"執行日期",
-    "rep.backfill":"回溯補跑","rep.scheduled":"排程執行","rep.none":"尚無報告。","rep.qb":"對 Q Burger 的意義","rep.events":"事件",
+    "rep.pick":"選擇週次","rep.src":"來源","rep.runTbd":"待確認","rep.backfill":"回溯補跑","rep.scheduled":"排程執行","rep.none":"尚無報告。","rep.qb":"對 Q Burger 的意義","rep.events":"事件",
     "ap.ai":"A. AI 使用揭露","ap.src":"B. 資料來源與版權致謝","ap.learn":"C. 學習歷程",
     "tbl.district":"行政區","tbl.pop":"人口（人）","tbl.brand":"品牌","tbl.stores":"店數（家）","tbl.density":"每萬人門市數（家）","tbl.cov":"資料完整度",
     "ph":"暫置內容",
     "home.track":"Track 1 · 競合動態","home.title":"誰是<span class=\"hl\">台北早餐</span>之王？",
     "home.s1":"個品牌","home.s2":"個行政區","home.s3":"家門市","home.s4":"期週報","home.cta1":"看地圖","home.cta2":"問 Agent",
-    "home.cardTitle":"各品牌台北門市數","home.cta3":"看 2 分鐘影片","home.mapTitle":"各區領先品牌","home.k1":"範圍：臺北 12 區、4 個連鎖品牌、{t} 家門市。","home.k2":"威脅：有 {n} 區是其他品牌門市比 Q Burger 多。","home.k3":"限制：麥味登、早安美芝城的清單不完整，門市數是下限。","home.q":"研究問題","home.focal":"焦點品牌","home.mapNote":"顏色＝門市最多的品牌・越深＝領先越多・點行政區看各品牌家數","an.densNote":"格子上的數字是每萬名戶籍人口的門市數。以 Q Burger 為例，0.34 表示該區每 1 萬人有 0.34 家 Q Burger。≥ 表示下限。","th.label":"本區用到的理論","th.analysis":"<b>AMC</b> 與<b>市場共同性（MC）</b>：Chen（1996）p.118・<b>PARTS</b>：《Co-opetition》（1996）・<b>平台策略</b>：《Platform Revolution》（2016）。頁碼核對中。","th.valuenet":"<b>價值網（Value Net）</b>：《Co-opetition》（1996）第 2 章。以 Q Burger 為中心的顧客、供應商、競爭者與互補者。","th.insights":"每則洞察把門市地圖上的事實連到 <b>AMC／MC</b>（Chen 1996）或<b>價值網</b>（Co-opetition），並分開標示事實與推論。","th.conclusion":"答案用核對過的門市數；解釋用 <b>MC／RS</b>（Chen 1996）與<b>價值網</b>（Co-opetition）。",
+    "home.cardTitle":"各品牌台北門市數","home.cta3":"看 2 分鐘影片","home.mapTitle":"各區領先品牌","home.k1":"範圍：臺北 12 區、4 個連鎖品牌、{t} 家門市。","home.k2":"威脅：有 {n} 區是其他品牌門市比 Q Burger 多。","home.k3":"限制：麥味登、早安美芝城的清單不完整，門市數是下限。","home.q":"研究問題","home.focal":"焦點品牌","home.mapNote":"顏色＝門市最多的品牌・越深＝領先越多・點行政區看各品牌家數","an.densNote":"格子上的數字是每萬名戶籍人口的門市數。以 Q Burger 為例，0.34 表示該區每 1 萬人有 0.34 家 Q Burger。≥ 表示下限。","home.exec":"執行摘要","th.label":"本區用到的理論","th.analysis":"<b>市場共同性（MC）</b>：Chen（1996）p.118 公式 (1)・<b>AMC</b> 與 <b>RS</b>：Chen（1996）・<b>PARTS</b>：《Co-opetition》（1996），附加價值見 p.45・<b>平台策略</b>：《Platform Revolution》（2016）。","th.valuenet":"<b>價值網（Value Net）</b>：《Co-opetition》（1996）pp.17–20。以 Q Burger 為中心的顧客、供應商、競爭者與互補者。","th.insights":"每則洞察把門市地圖上的事實連到 <b>AMC／MC</b>（Chen 1996）或<b>價值網</b>（Co-opetition），並分開標示事實與推論。","th.conclusion":"答案用核對過的門市數；解釋用 <b>MC／RS</b>（Chen 1996）與<b>價值網</b>（Co-opetition）。",
     "an.storeMap":"門市分布","an.low":"少","an.high":"多","an.na":"無資料","an.leadTitle":"各區領先品牌","an.leadLegend":"顏色＝門市最多的品牌・越深＝領先越多","an.leadInsight":"Q Burger 在 12 區中有 {n} 區門市數領先。","an.leadOthers":"其他品牌領先：{list}。","an.tie":"平手","cov.complete":"完整","tbl.dash":"— ＝尚無資料（不是 0 家）；0 ＝確認沒有門市。","map.showAll":"全部顯示","map.clear":"全部清除","cov.partial":"不完整（下限）","an.densTitle":"每萬人門市數","an.table":"行政區明細表",
     "an.noPoints":"收到含地址的門市清單後，門市位置會顯示在這裡。","an.noMap":"地圖無法載入（沒有網路連線）。",
     "an.pointsNote":"每個點代表一家門市。座標來自組員清單或 OpenStreetMap 地址查詢；查不到的門市會算進密度，但不畫在地圖上。",
@@ -144,9 +144,8 @@ function renderContent() {
     $("#insightList").innerHTML = (ph ? `<span class="ph-tag">${t("ph")}</span>` : "") + c.insights.map((i) => `<li>${esc(loc(i))}</li>`).join("");
     $("#insightList").classList.toggle("ph", ph);
   }
-  $("#comparisonBox").innerHTML = c.comparison_html
-    ? `<details><summary>${t("an.fullTable")}</summary><div class="table-wrap">${c.comparison_html}</div></details>` : "";
-  $("#evidenceBox").innerHTML = c.evidence_html || "";
+  $("#evidenceBox").innerHTML = typeof evidenceTable === "function" ? evidenceTable() : "";
+  $("#execText").textContent = loc(c.exec);
   ["apAI:appendix_ai", "apSrc:appendix_sources", "apLearn:appendix_learning"].forEach((p) => {
     const [id, key] = p.split(":");
     setText(id, c[key], ph);
@@ -157,7 +156,7 @@ function renderContent() {
       <b>${esc(m.name)}</b><span class="role">${esc(loc(m.role))}</span><div class="bio">${rich(m.bio)}</div>
       <button class="more" type="button" aria-expanded="false">${t("ui.more")}</button>
     </div>`).join("");
-  setTimeout(() => ["summaryText", "collabText"].forEach((id) => clampLong(document.getElementById(id))), 0);
+  setTimeout(() => ["summaryText"].forEach((id) => clampLong(document.getElementById(id))), 0);
   if (typeof applyVisuals === "function") setTimeout(applyVisuals, 0);
   // Long profiles: show a short preview; the button opens the rest.
   document.querySelectorAll("#teamGrid .card").forEach((card) => {
@@ -165,7 +164,7 @@ function renderContent() {
     if (bio.scrollHeight <= bio.clientHeight + 4) { btn.hidden = true; bio.classList.add("open"); return; }
     btn.onclick = () => { const open = bio.classList.toggle("open"); btn.setAttribute("aria-expanded", open); btn.textContent = t(open ? "ui.less" : "ui.more"); };
   });
-  $("#glossaryList").innerHTML = c.glossary.map((g) => `<div><dt>${esc(loc(g.term))}</dt><dd>${esc(loc(g.def)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</dd></div>`).join("");
+  $("#glossaryList").innerHTML = c.glossary.filter((g) => !/^Term/.test(loc(g.term))).map((g) => `<div><dt>${esc(loc(g.term))}</dt><dd>${esc(loc(g.def)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</dd></div>`).join("");
   const v = $("#mainVideo");
   if (c.video?.src && v.getAttribute("data-src") !== c.video.src) {
     v.setAttribute("data-src", c.video.src);
@@ -308,10 +307,13 @@ function renderMap() {
 }
 
 // ---------- reports ----------
+const repName = (r) => { const w = (r.file || "").match(/W(\d+)/); return (w ? `W${w[1]} · ` : "") + (r.period || "").replace(/\d{4}-(\d\d)-(\d\d)/g, "$1/$2"); };
+const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
 function renderReportList() {
   const box = $("#reportList");
   if (!state.reports.length) { box.innerHTML = `<p class="note">${t("rep.none")}</p>`; $("#reportView").innerHTML = ""; return; }
-  box.innerHTML = state.reports.map((r) => `<button data-rep="${esc(r.file)}" class="${state.current?.file === r.file ? "active" : ""}">${esc(r.period)}${r.run_source === "backfill" ? " ·" + t("rep.backfill") : ""}</button>`).join("");
+  const cur = state.current?.file;
+  box.innerHTML = `<label for="repSel">${t("rep.pick")}</label><select id="repSel">${state.reports.map((r) => `<option value="${esc(r.file)}"${cur === r.file ? " selected" : ""}>${esc(repName(r))}</option>`).join("")}</select>`;
 }
 
 async function openReport(file) {
@@ -329,10 +331,10 @@ async function openReport(file) {
 function reportHTML(rep, meta) {
   if (!rep) return `<p class="note">Report file missing.</p>`;
   const src = rep.run_source === "backfill" ? t("rep.backfill") : t("rep.scheduled");
-  return `<p><span class="tag">${esc(src)}</span> ${t("rep.period")}: <b>${esc(rep.period)}</b> · ${t("rep.run")}: ${esc(rep.run_date)}</p>
+  return `<p><span class="tag">${esc(src)}</span> ${t("rep.period")}: <b>${esc(rep.period)}</b> · ${t("rep.run")}: ${isDate(rep.run_date) ? esc(rep.run_date) : t("rep.runTbd")}</p>
     ${rep.placeholder ? `<p><span class="ph-tag">${t("ph")}</span></p>` : ""}
     <h3>${t("rep.qb")}</h3><p>${esc(loc(rep.q_burger_implication))}</p>
-    <h3>${t("rep.events")}</h3><ul>${(rep.events || []).map((e) => `<li>[${esc(e.event_id)}] ${esc(e.brand)} · ${esc(e.date)} · ${esc(loc(e.summary))} ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">↗</a>` : ""}</li>`).join("") || "<li>—</li>"}</ul>`;
+    <h3>${t("rep.events")}</h3><ul class="ev-list">${(rep.events || []).map((e) => `<li><span class="ev-date">${esc((e.date || "").slice(5).replace("-", "/"))}</span><div><b>${esc(e.brand)}</b><br>${esc(loc(e.summary))} ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${t("rep.src")} ↗</a>` : ""}</div></li>`).join("") || "<li>—</li>"}</ul>`;
 }
 function renderReport() { const c = state.current; $("#reportView").innerHTML = c ? reportHTML(c.rep, c.meta) : ""; }
 
@@ -342,8 +344,8 @@ function renderReport() { const c = state.current; $("#reportView").innerHTML = 
   out.innerHTML = `<p><span class="spinner"></span>${t("agent.searching")}</p>`;
 
   const unavailable = state.lang === "zh"
-    ? "即時 Agent 尚未上線（等待 Ruby 部署），週報也還在核准中，所以目前沒有可顯示的答案。"
-    : "The live Agent is not online yet (waiting for Ruby's deployment), and the weekly reports are still being approved, so there is no answer to show yet.";
+    ? "即時 Agent 與週報目前都無法讀取，請稍後再試。"
+    : "The live Agent and the weekly reports cannot be loaded right now. Please try again later.";
 
   const safeLink = (value, label) => {
     try {
@@ -426,7 +428,7 @@ function renderReport() { const c = state.current; $("#reportView").innerHTML = 
       if (
         report.approved === true &&
         report.placeholder === false &&
-        /^\d{4}-\d{2}-\d{2}$/.test(report.run_date || "")
+        (report.events || []).length > 0
       ) {
         out.innerHTML =
           `<p class="note">${t("agent.fallback")}</p>` + reportHTML(report, meta);
@@ -445,14 +447,14 @@ let speaking = null;
 function pickVoice(lang) {
   const vs = speechSynthesis.getVoices();
   if (lang === "zh") return vs.find((v) => /Yating/i.test(v.name)) || vs.find((v) => /zh[-_]TW/i.test(v.lang)) || vs.find((v) => /^zh/i.test(v.lang));
-  return vs.find((v) => /en[-_]GB/i.test(v.lang) && /male|george|ryan|daniel|thomas/i.test(v.name)) || vs.find((v) => /en[-_]GB/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang));
+  return vs.find((v) => /en[-_]GB/i.test(v.lang) && /\b(male|george|ryan|daniel|thomas)\b/i.test(v.name)) || vs.find((v) => /en[-_]GB/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang));
 }
 function speak(btn) {
   if (!("speechSynthesis" in window)) return;
   if (speaking === btn) { speechSynthesis.cancel(); return; }
   speechSynthesis.cancel();
   const sec = document.getElementById(btn.dataset.speak);
-  const text = [...sec.querySelectorAll("h2,h3,p,li,.card b,.card span")].map((e) => e.textContent.replace(t("ph"), "")).join(". ");
+  const text = [...sec.querySelectorAll("h2,h3,p,li,.card b,.card span")].filter((e) => !e.closest(".srcs") && !e.parentElement.closest("p,li") && !e.querySelector(":scope > p")).map((e) => e.textContent.replace(t("ph"), "")).join(". ");
   const u = new SpeechSynthesisUtterance(text);
   const v = pickVoice(state.lang);
   if (v) u.voice = v;
@@ -656,9 +658,23 @@ document.addEventListener("keydown", (e) => {
   const cell = e.target.closest("#districtMap .dcell[data-district]");
   if (cell) { e.preventDefault(); selectDistrict(cell.dataset.district); }
 });
+document.addEventListener("change", (e) => { if (e.target.id === "repSel") openReport(e.target.value); });
 $("#nav").addEventListener("click", (e) => { if (e.target.tagName === "A") $("#nav").classList.remove("open"); });
 $("#brandSel").addEventListener("change", () => { renderMap(); updateDistrictStyles(); });
 
+
+// W15 edits sit in their own file so a rebuild of content.json does not overwrite them.
+function withW15(base, w) {
+  if (!w) return base;
+  const c = { ...base, ...w };
+  if (w.insight_cards && base.insights_html) {
+    c.insights_html = {};
+    for (const l of ["en", "zh"]) { const h = base.insights_html[l] || "", i = h.indexOf("<h4>"); c.insights_html[l] = w.insight_cards[l] + (i >= 0 ? h.slice(i) : ""); }
+  }
+  c.team = base.team.map((m) => (w.team_bio?.[m.name] ? { ...m, bio: w.team_bio[m.name] } : m));
+  return c;
+}
+window.speechSynthesis?.getVoices();  // start loading voices early so the preferred ones are ready
 
 (async function init() {
   const saved = localStorage.getItem("theme");
@@ -666,9 +682,9 @@ $("#brandSel").addEventListener("change", () => { renderMap(); updateDistrictSty
   else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
   renderStatic();
   setupReveal();
-  const [content, density, districts, index, cfg] = await Promise.allSettled([getJSON("data/content.json"), getJSON("data/density.json"), getJSON("data/taipei_districts.geojson"), getJSON("data/reports/index.json"), getJSON("data/config.json")]);
+  const [content, density, districts, index, cfg, w15] = await Promise.allSettled([getJSON("data/content.json"), getJSON("data/density.json"), getJSON("data/taipei_districts.geojson"), getJSON("data/reports/index.json"), getJSON("data/config.json"), getJSON("data/w15_content.json")]);
   if (cfg.status === "fulfilled" && cfg.value.AGENT_URL) CONFIG.AGENT_URL = cfg.value.AGENT_URL;
-  if (content.status === "fulfilled") state.content = content.value; else console.error(content.reason);
+  if (content.status === "fulfilled") state.content = withW15(content.value, w15.value); else console.error(content.reason);
   if (density.status === "fulfilled") state.density = density.value; else console.error(density.reason);
   if (districts.status === "fulfilled") state.districts = districts.value; else console.error(districts.reason);
   if (index.status === "fulfilled") {

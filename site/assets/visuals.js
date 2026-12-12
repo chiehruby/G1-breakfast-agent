@@ -17,9 +17,55 @@ const bName = (id) => { const b = BRANDS.find((x) => x[0] === id); return state.
 const ICONS = [
   [/players|參與者/i, "👥"], [/added value|附加價值/i, "➕"], [/rules|規則/i, "📏"], [/tactics|戰術/i, "🎯"], [/scope|範疇/i, "🔭"],
   [/customer|顧客/i, "🛒"], [/competitor|競爭者/i, "⚔️"], [/supplier|供應商/i, "🚚"], [/complement|互補者/i, "🤝"],
-  [/means|意涵/i, "💡"], [/channel|通路|control|控制/i, "🔗"], [/app|LINE/i, "📱"], [/overlap|重疊/i, "🗺️"], [/density|密度/i, "📊"], [/digital|數位/i, "📱"],
+  [/means|意涵/i, "💡"], [/channel|通路|control|控制/i, "🔗"], [/app|LINE/i, "📱"], [/overlap|重疊/i, "🗺️"], [/density|密度|strong in|區強/i, "📊"], [/digital|數位/i, "📱"],
 ];
 const iconFor = (s) => (ICONS.find(([re]) => re.test(s)) || [0, "•"])[1];
+
+// ---------- sources: evidence IDs move out of the text into a list under each card ----------
+const openCards = new Set();
+const ID_RE = "<code>(?:QB\\d\\d|MWD\\d\\d|MACC\\d\\d|LAYA\\d\\d|P\\d\\d|W15-VN\\d\\d|STORES)</code>";
+let evidence = null;
+function evidenceMap() {
+  if (evidence) return evidence;
+  evidence = {};
+  const doc = new DOMParser().parseFromString(state.content?.evidence_html || "", "text/html");
+  doc.querySelectorAll("tr").forEach((tr) => {
+    const c = [...tr.querySelectorAll("td")]; if (c.length < 10) return;
+    const x = (i) => c[i].textContent.trim();
+    evidence[x(0)] = { title: x(7), note: { en: x(5), zh: x(6) }, url: c[9].querySelector("a")?.getAttribute("href") || "" };
+  });
+  return Object.assign(evidence, state.content?.extra_sources || {});
+}
+function pullSources(html) {
+  const ids = [];
+  const add = (s) => {
+    const r = s.match(/([A-Z]+)(\d\d)<\/code>\s*[–-]\s*<code>\1(\d\d)/);
+    if (r) for (let i = +r[2]; i <= +r[3]; i++) ids.push(r[1] + String(i).padStart(2, "0"));
+    (s.match(/<code>(.*?)<\/code>/g) || []).forEach((m) => ids.push(m.slice(6, -7)));
+    return "";
+  };
+  let h = html.replace(new RegExp(`\\s*[(（]\\s*${ID_RE}(?:\\s*[,、–-]\\s*${ID_RE})*\\s*[)）]`, "g"), add);
+  h = h.replace(/<code>(.*?)<\/code>/g, "$1");
+  return { html: h, ids: [...new Set(ids)] };
+}
+function sourceBox(ids) {
+  if (!ids.length) return "";
+  const ev = evidenceMap(), zh = state.lang === "zh";
+  const li = (id) => {
+    const e = ev[id]; if (!e) return `<li><code>${esc(id)}</code></li>`;
+    const gap = /^P\d/.test(id), local = (e.url || "").startsWith("#");
+    const head = gap ? `<b>${zh ? "資料缺口" : "Data gap"}</b>` : e.url ? `<a href="${esc(e.url)}"${local ? "" : ' target="_blank" rel="noopener"'}>${esc(loc(e.title))}</a>` : esc(loc(e.title));
+    return `<li>${head}${id === "STORES" ? "" : ` <code>${esc(id)}</code>`}<br>${esc(loc(e.note))}</li>`;
+  };
+  return `<details class="srcs"><summary>${zh ? "來源" : "Sources"} (${ids.length})</summary><ul>${ids.map(li).join("")}</ul></details>`;
+}
+
+// Appendix: the raw tables, reduced to the columns a reader needs, in the current language.
+function evidenceTable() {
+  const ev = evidenceMap(), zh = state.lang === "zh", H = zh ? ["編號", "來源", "支持什麼"] : ["ID", "Source", "What it supports"];
+  const rows = Object.entries(ev).filter(([id]) => !/^(P\d|STORES)/.test(id));
+  return `<div class="table-wrap"><table><tr>${H.map((x) => `<th>${x}</th>`).join("")}</tr>${rows.map(([id, e]) => `<tr><td>${esc(id)}</td><td><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(loc(e.title))}</a></td><td>${esc(loc(e.note))}</td></tr>`).join("")}</table></div>`;
+}
 
 // <ul><li><b>Title</b>: body</li></ul>  →  a grid of cards. Clicking a card shows its full text.
 function cardify(box, cls = "") {
@@ -34,15 +80,15 @@ function cardify(box, cls = "") {
     const title = li.firstElementChild.innerHTML;
     const body = li.innerHTML.replace(li.firstElementChild.outerHTML, "").replace(/^\s*[:：]\s*/, "");
     const [head, tail] = title.split(/\s*→\s*/);
-    const card = document.createElement("button");
-    card.type = "button";
+    const { html, ids } = pullSources(body);
+    const card = document.createElement("div");
     card.className = "fw-card";
     card.innerHTML = `<span class="fw-ic" aria-hidden="true">${iconFor(title)}</span><b>${head}</b>` +
-      (tail ? `<span class="fw-arrow">→ ${tail}</span>` : "") + `<div class="fw-body">${body}</div><span class="fw-toggle"></span>`;
-    const zh = document.documentElement.lang.startsWith("zh");
-    const lab = () => { const o = card.classList.contains("open"); card.querySelector(".fw-toggle").textContent = o ? (zh ? "− 收合" : "− Collapse") : (zh ? "＋ 展開" : "+ Expand"); card.setAttribute("aria-expanded", o); };
+      (tail ? `<span class="fw-arrow">→ ${tail}</span>` : "") + `<div class="fw-body">${html}</div><button type="button" class="fw-toggle"></button>${sourceBox(ids)}`;
+    const zh = state.lang === "zh", key = box.id + "#" + grid.children.length, btn = card.querySelector(".fw-toggle");
+    const lab = () => { const o = openCards.has(key); card.classList.toggle("open", o); btn.textContent = o ? (zh ? "− 收合" : "− Collapse") : (zh ? "＋ 展開" : "+ Expand"); btn.setAttribute("aria-expanded", o); };
     lab();
-    card.addEventListener("click", () => { card.classList.toggle("open"); lab(); });
+    btn.addEventListener("click", () => { openCards.has(key) ? openCards.delete(key) : openCards.add(key); lab(); });
     grid.appendChild(card);
   }
   list.replaceWith(grid);
@@ -98,43 +144,45 @@ function chartOverlap() {
   return `<figure class="vz-fig"><figcaption>${vz("overlap")}</figcaption>${hbars(rows, 12)}<p class="note">${vz("overlapNote")}</p></figure>`;
 }
 
-// Value Net: Q Burger in the middle, customers above, suppliers below, competitors left, complementors right.
+// Value Net (Co-opetition, p. 17): customers above, suppliers below, competitors left, complementors right.
 function valueNet(box) {
-  if (!box || box.querySelector("svg.vn")) return;
-  const lis = [...box.querySelectorAll(":scope > ul > li")];
-  if (lis.length < 4) return;
-  const find = (re) => lis.find((li) => re.test(li.firstElementChild?.textContent || ""));
-  const isTbd = (li) => li && /^\s*[:：]?\s*TBD/.test(li.textContent.replace(li.firstElementChild.textContent, ""));
+  const p = state.content?.valuenet_players;
+  if (!box || !p) return;
+  const zh = state.lang === "zh", ev = evidenceMap();
+  const roles = [["customers", "Customers", "顧客"], ["competitors", "Competitors", "競爭者"], ["complementors", "Complementors", "互補者"], ["suppliers", "Suppliers", "供應商"]];
+  const player = (x) => `<li><b>${esc(loc(x.name))}</b>${x.tag ? ` <span class="vn-tag">${esc(loc(x.tag))}</span>` : ""}<p>${esc(loc(x.why))}</p><span class="vn-ids">${x.ids.map((i) => `<a href="${esc(ev[i]?.url || "#appendix")}" target="_blank" rel="noopener" title="${esc(loc(ev[i]?.title))}">${esc(i)}</a>`).join(" ")}</span></li>`;
+  const cell = ([k, en, tw]) => `<div class="vn-role vn-${k}"><h4>${iconFor(en)} ${zh ? tw : en}</h4><ul>${p[k].map(player).join("")}</ul></div>`;
+  const ids = [...new Set(Object.values(p).flat().flatMap((x) => x.ids))];
+  box.innerHTML = `<div class="vn-grid"><div class="vn-center">Q Burger</div>${roles.map(cell).join("")}</div><p class="note">${esc(loc(state.content.valuenet_limit))}</p>${sourceBox(ids)}`;
+}
+
+// Conclusion: three expandable questions once conclusion_panels is filled; until then the current text with a Sources list.
+function conclusionView(box) {
+  if (!box) return;
+  const panels = state.content.conclusion_panels;
+  if (!panels) { const { html, ids } = pullSources(box.innerHTML); if (ids.length) box.innerHTML = html + sourceBox(ids); return; }
+  box.classList.remove("panel");
+  box.innerHTML = panels.map((x, i) => { const { html, ids } = pullSources(loc(x.a)); return `<details class="qa"${i ? "" : " open"}><summary>${esc(loc(x.q))}</summary>${html}${sourceBox(ids)}</details>`; }).join("");
+}
+
+// Learning journey as a short timeline.
+function timeline(box) {
+  const rows = state.content.timeline; if (!box || !rows) return;
   const zh = state.lang === "zh";
-  const node = (re, label, short) => { const li = find(re); return { label, short: isTbd(li) ? vz("tbd") : short, tbd: isTbd(li) }; };
-  const n = {
-    top: node(/customer|顧客/i, zh ? "顧客" : "Customers", zh ? "臺北早餐客群・62 家門市＋自有 App" : "Taipei breakfast customers · 62 stores + own app"),
-    left: node(/competitor|競爭者/i, zh ? "競爭者" : "Competitors", zh ? "拉亞 11/12・美芝城 ≥9/12・麥味登 ≥5/12 區重疊" : "Laya 11/12 · MACC ≥9/12 · My Warm Day ≥5/12 districts"),
-    right: node(/complement|互補者/i, zh ? "互補者" : "Complementors", zh ? "Uber Eats・foodpanda・聯名（Zespri、胡同燒肉）" : "Uber Eats · foodpanda · co-brands (Zespri, Hutong)"),
-    bottom: node(/supplier|供應商/i, zh ? "供應商" : "Suppliers", zh ? "食材、包材、耗材（只有類別）" : "Ingredients, packaging, consumables (categories only)"),
-  };
-  const W = 640, H = 330, cx = W / 2, cy = H / 2;
-  const pos = { top: [cx, 48], bottom: [cx, H - 48], left: [118, cy], right: [W - 118, cy] };
-  const box2 = (k) => {
-    const [x, y] = pos[k], v = n[k], bw = 210, bh = 64;
-    return `<g class="vn-node ${v.tbd ? "tbd" : ""}"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="10"></rect>` +
-      `<text x="${x}" y="${y - 10}" text-anchor="middle" class="vn-title">${iconFor(v.label)} ${esc(v.label)}</text>` +
-      `<foreignObject x="${x - bw / 2 + 8}" y="${y - 2}" width="${bw - 16}" height="${bh / 2}"><div xmlns="http://www.w3.org/1999/xhtml" class="vn-short">${esc(v.short)}</div></foreignObject></g>`;
-  };
-  const line = (k) => { const [x, y] = pos[k]; return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" class="vn-line ${n[k].tbd ? "tbd" : ""}"></line>`; };
-  const svg = `<svg viewBox="0 0 ${W} ${H}" class="vn" role="img" aria-label="Value Net">` +
-    ["top", "bottom", "left", "right"].map(line).join("") +
-    `<g class="vn-focal"><rect x="${cx - 70}" y="${cy - 26}" width="140" height="52" rx="26"></rect><text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle">Q Burger</text></g>` +
-    ["top", "bottom", "left", "right"].map(box2).join("") + "</svg>";
-  const wrap = document.createElement("div");
-  wrap.innerHTML = svg;
-  box.insertBefore(wrap.firstChild, box.querySelector(":scope > ul"));
-  cardify(box, "fw-cards-4");
+  box.innerHTML = `<ol class="tl">${rows.map((r) => `<li><span class="tl-when">${esc(r.when)}</span><div><b>${esc(loc(r.title))}</b><p>${esc(loc(r.did))}</p><p><span class="tag-i">${zh ? "學到" : "Learned"}</span>${esc(loc(r.learned))}</p></div></li>`).join("")}</ol>`;
+}
+
+// Short definition under a heading, taken from the glossary.
+function addDef(h, re) {
+  if (!h) return;
+  const g = (state.content.glossary || []).find((x) => re.test(loc(x.term))); if (!g) return;
+  h.insertAdjacentHTML("afterend", `<details class="def"><summary>${state.lang === "zh" ? "這是什麼？" : "What does this mean?"}</summary><p>${esc(loc(g.def)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p></details>`);
 }
 
 // Long text that is not the main point: fold it away behind a summary line.
 function fold(el, label) {
-  if (!el || el.dataset.vz || !el.textContent.trim()) return;
+  if (!el || !el.textContent.trim()) return;
+  if (el.dataset.vz) { el.parentElement.querySelector("summary").textContent = label; return; }
   const d = document.createElement("details");
   d.className = "vz-fold";
   d.innerHTML = `<summary>${label}</summary>`;
@@ -156,9 +204,9 @@ function insightsVisual() {
   cardify(box, "fw-cards-3");
   const charts = document.createElement("div");
   charts.className = "vz-grid";
-  charts.innerHTML = chartQbLaya() + chartOverlap();
-  box.insertBefore(charts, box.querySelector(".fw-cards"));
-  if (rest) { box.appendChild(rest); fold(rest, vz("findings")); }
+  charts.innerHTML = chartQbLaya();
+  box.querySelector(".fw-cards").after(charts);
+  if (rest) { rest.innerHTML = pullSources(rest.innerHTML).html.replace(/outlets_per_10000/g, state.lang === "zh" ? "每萬人門市數" : "stores per 10,000 residents"); box.appendChild(rest); fold(rest, vz("findings")); }
 }
 
 function applyVisuals() {
@@ -167,15 +215,26 @@ function applyVisuals() {
   cardify(document.getElementById("platformText"), "fw-cards-3");
   valueNet(document.getElementById("valuenetText"));
   insightsVisual();
+  conclusionView(document.getElementById("conclusionText"));
+  timeline(document.getElementById("apLearn"));
   const fw = document.getElementById("fwTables");
   if (fw && !fw.querySelector(".vz-fig") && fw.innerHTML.trim()) {
     const h = fw.querySelector("h4");
     if (h) h.insertAdjacentHTML("afterend", chartOverlap());
+    const used = [];
     fw.querySelectorAll("td").forEach((td) => {
       const s = td.textContent.trim();
-      if (s.startsWith("✓")) td.innerHTML = `<span class="chip ok">${esc(s)}</span>`;
-      else if (/^(no evidence found|未見證據)$/.test(s)) td.innerHTML = `<span class="chip no">${esc(s)}</span>`;
+      if (s.startsWith("✓")) { used.push(...(s.match(/[A-Z]+\d\d/g) || [])); td.innerHTML = `<span class="chip ok">✓</span>`; }
+      if (/^(no evidence found|未見證據)$/.test(s)) td.innerHTML = `<span class="chip no">${esc(s)}</span>`;
     });
+    fw.insertAdjacentHTML("beforeend", sourceBox([...new Set(used)]));
+    const hs = [...fw.querySelectorAll("h4")];
+    addDef(hs.find((x) => /^MC/.test(x.textContent)), /^MC/); addDef(hs.find((x) => /^RS/.test(x.textContent)), /^RS/);
+  }
+  for (const [id, re] of [["partsText", /^PARTS/], ["platformText", /^Platform strategy/]]) {
+    let h = document.getElementById(id)?.previousElementSibling;
+    if (h?.classList.contains("def")) { const old = h; h = h.previousElementSibling; old.remove(); }
+    addDef(h, re);
   }
   fold(document.getElementById("mcText"), vz("notes"));
 }
