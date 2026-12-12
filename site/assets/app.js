@@ -339,7 +339,12 @@ function reportHTML(rep, meta) {
 function renderReport() { const c = state.current; $("#reportView").innerHTML = c ? reportHTML(c.rep, c.meta) : ""; }
 
 // ---------- agent ----------
- async function askAgent(payload) {
+let lastAgentPayload = null;
+let agentRequestId = 0;
+
+async function askAgent(payload) {
+  lastAgentPayload = { ...payload };
+  const requestId = ++agentRequestId;
   const out = $("#agentOut");
   out.innerHTML = `<p><span class="spinner"></span>${t("agent.searching")}</p>`;
 
@@ -372,6 +377,7 @@ function renderReport() { const c = state.current; $("#reportView").innerHTML = 
 
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const result = await response.json();
+if (requestId !== agentRequestId) return;
       const summary = typeof result.summary === "string" ? result.summary.trim() : "";
 
       if (result.ok === true && result.mode === "live" && summary) {
@@ -643,7 +649,16 @@ document.addEventListener("click", (e) => {
   if (cell) { selectDistrict(cell.dataset.district); return; }
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.id === "langBtn") { state.lang = state.lang === "en" ? "zh" : "en"; localStorage.setItem("lang", state.lang); speechSynthesis?.cancel(); renderAll(); }
+  if (b.id === "langBtn") {
+  state.lang = state.lang === "en" ? "zh" : "en";
+  localStorage.setItem("lang", state.lang);
+  speechSynthesis?.cancel();
+  renderAll();
+
+  if (lastAgentPayload) {
+    askAgent(lastAgentPayload);
+  }
+}
   else if (b.id === "themeBtn") { const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; localStorage.setItem("theme", n); renderHero(); renderStoreMap(); }
   else if (b.dataset.chipall) { state.hidden = b.dataset.chipall === "1" ? new Set() : new Set(state.density.brands.map((x) => x.id)); renderHero(); renderStoreMap(); }
   else if (b.id === "toTop") window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
