@@ -2,7 +2,7 @@
   "approved": true,
   "placeholder": true,
   "period": "2026-10-12–2026-10-18",
-  "run_date": "TBD",
+  "run_date": "2026-12-10",
   "run_source": "backfill",
   "q_burger_implication": {
     "en": "No candidate events were found in the W12 records reviewed for this period. This week is retained as a placeholder.",
