@@ -557,3 +557,10 @@ dialog#bioBox::backdrop{background:rgba(30,22,16,.5);backdrop-filter:blur(3px)}
 .pm-call .pm-bt{font-size:14px}
 .vid-head{margin-bottom:22px}.vid-head h2{margin:4px 0 8px;font-size:clamp(26px,3.4vw,38px);line-height:1.3}.vid-head p{margin:0;font-size:18px;color:var(--muted)}.vid-txt ul{margin-top:0}
 .vid{display:block;max-width:960px;margin:0 auto}.vid video{display:block}
+/* Maps keep their light paper look in dark mode, slightly dimmed */
+[data-theme=dark] .home-map,[data-theme=dark] #storeMap{background:#e4dacb;color:#2b2118;filter:brightness(.9)}
+[data-theme="dark"] .soft-tiles{filter:grayscale(1) sepia(.35) brightness(1.1) contrast(.75);opacity:.5}
+[data-theme=dark] .leaflet-tooltip.map-label,[data-theme=dark] .leaflet-tooltip.store-label{color:#2b2118;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+[data-theme=dark] .leaflet-control-attribution a{color:#0b6a8f}
+[data-theme=dark] .chip .dot,[data-theme=dark] #homeLegend i{box-shadow:0 0 0 1.5px #f1e9df}
+:root{--on5:#fff}[data-theme=dark]{--on5:#1c1713}

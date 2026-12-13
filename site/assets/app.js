@@ -27,8 +27,8 @@ const UI = {
     "ph":"Placeholder",
     "home.track":"Track 1 · Competitive dynamics","home.title":"Who rules <span class=\"hl\">Taipei's breakfast</span>?",
     "home.s1":"brands","home.s2":"districts","home.s3":"stores","home.s4":"weekly reports","home.cta1":"Explore the map","home.cta2":"Ask the Agent",
-    "home.cardTitle":"Stores in Taipei by brand","home.cta3":"Watch the 2-min video","home.mapTitle":"Which brand leads each district","home.q":"Research question","home.focal":"Focal brand","home.mapNote":"Colour = brand with the most stores · darker = bigger lead · click a district for counts · the Good Morning MACC list is incomplete","an.densNote":"Each number is stores per 10,000 registered residents. For Q Burger, 0.34 means 0.34 stores per 10,000 people in that district. ≥ = lower bound.","home.exec":"Executive summary","th.label":"Theory behind this section","th.analysis":"<b>Market commonality (MC)</b>: Chen (1996), p. 118, Eq. (1) · <b>AMC</b> and <b>RS</b>: Chen (1996) · <b>PARTS</b>: Co-opetition (1996), added value on p. 45 · <b>Platform strategy</b>: Platform Revolution (2016).","th.valuenet":"<b>Value Net</b>: Co-opetition (1996), pp. 17–20. Customers, suppliers, competitors and complementors around Q Burger.","th.insights":"Each insight links a store-map fact to <b>AMC / MC</b> (Chen 1996) or the <b>Value Net</b> (Co-opetition). Facts and inferences are marked separately.","th.conclusion":"The answer uses verified store counts; the explanation uses <b>MC / RS</b> (Chen 1996) and the <b>Value Net</b> (Co-opetition).",
-    "an.storeMap":"Where the stores are","an.low":"low","an.high":"high","an.na":"no data","an.noListing":"no listings found","an.leadTitle":"Which brand leads each district","an.leadLegend":"Colour = brand with the most stores · darker = bigger lead","an.leadInsight":"Q Burger leads {n} of 12 districts by store count.","an.leadBy":"{b} leads {n}: {list}.","an.tied":"Tied: {list}.","an.tie":"tie","cov.complete":"Complete","tbl.dash":"— = no listings found, or no data yet. It does not mean zero stores.","map.showAll":"Show all","map.clear":"Clear all","cov.partial":"Incomplete (lower bound)","an.densTitle":"Stores per 10,000 residents","an.table":"District table",
+    "home.cardTitle":"Stores in Taipei by brand","home.cta3":"Watch the 2-min video","home.mapTitle":"Which brand leads each district","home.q":"Research question","home.focal":"Focal brand","home.mapNote":"Colour = brand with the most stores · stronger colour = bigger lead · click a district for counts · the Good Morning MACC list is incomplete","an.densNote":"Each number is stores per 10,000 registered residents. For Q Burger, 0.34 means 0.34 stores per 10,000 people in that district. ≥ = lower bound.","home.exec":"Executive summary","th.label":"Theory behind this section","th.analysis":"<b>Market commonality (MC)</b>: Chen (1996), p. 118, Eq. (1) · <b>AMC</b> and <b>RS</b>: Chen (1996) · <b>PARTS</b>: Co-opetition (1996), added value on p. 45 · <b>Platform strategy</b>: Platform Revolution (2016).","th.valuenet":"<b>Value Net</b>: Co-opetition (1996), pp. 17–20. Customers, suppliers, competitors and complementors around Q Burger.","th.insights":"Each insight links a store-map fact to <b>AMC / MC</b> (Chen 1996) or the <b>Value Net</b> (Co-opetition). Facts and inferences are marked separately.","th.conclusion":"The answer uses verified store counts; the explanation uses <b>MC / RS</b> (Chen 1996) and the <b>Value Net</b> (Co-opetition).",
+    "an.storeMap":"Where the stores are","an.low":"low","an.high":"high","an.na":"no data","an.noListing":"no listings found","an.leadTitle":"Which brand leads each district","an.leadLegend":"Colour = brand with the most stores · stronger colour = bigger lead","an.leadInsight":"Q Burger leads {n} of 12 districts by store count.","an.leadBy":"{b} leads {n}: {list}.","an.tied":"Tied: {list}.","an.tie":"tie","cov.complete":"Complete","tbl.dash":"— = no listings found, or no data yet. It does not mean zero stores.","map.showAll":"Show all","map.clear":"Clear all","cov.partial":"Incomplete (lower bound)","an.densTitle":"Stores per 10,000 residents","an.table":"District table",
     "an.noPoints":"Store locations will appear here once the store lists with addresses arrive.","an.noMap":"The map could not load (no internet connection).",
     "an.pointsNote":"Each dot is one store. Coordinates come from the members' lists or OpenStreetMap address lookup; stores without a match are counted in the density but not drawn.",
     "an.boundaryNote":"District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">Township boundary (TWD97 lat/lon), MOI Land Surveying and Mapping Center (data.gov.tw #7441)</a> · License: <a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">Open Government Data License, version 1.0</a>.",
@@ -57,8 +57,8 @@ const UI = {
     "ph":"暫置內容",
     "home.track":"Track 1 · 競合動態","home.title":"誰是<span class=\"hl\">台北早餐</span>之王？",
     "home.s1":"個品牌","home.s2":"個行政區","home.s3":"家門市","home.s4":"期週報","home.cta1":"看地圖","home.cta2":"問 Agent",
-    "home.cardTitle":"各品牌台北門市數","home.cta3":"看 2 分鐘影片","home.mapTitle":"各區領先品牌","home.q":"研究問題","home.focal":"焦點品牌","home.mapNote":"顏色＝門市最多的品牌・越深＝領先越多・點行政區看各品牌家數・早安美芝城的清單不完整","an.densNote":"格子上的數字是每萬名戶籍人口的門市數。以 Q Burger 為例，0.34 表示該區每 1 萬人有 0.34 家 Q Burger。≥ 表示下限。","home.exec":"執行摘要","th.label":"本區用到的理論","th.analysis":"<b>市場共同性（MC）</b>：Chen（1996）p.118 公式 (1)・<b>AMC</b> 與 <b>RS</b>：Chen（1996）・<b>PARTS</b>：《Co-opetition》（1996），附加價值見 p.45・<b>平台策略</b>：《Platform Revolution》（2016）。","th.valuenet":"<b>價值網（Value Net）</b>：《Co-opetition》（1996）pp.17–20。以 Q Burger 為中心的顧客、供應商、競爭者與互補者。","th.insights":"每則洞察把門市地圖上的事實連到 <b>AMC／MC</b>（Chen 1996）或<b>價值網</b>（Co-opetition），並分開標示事實與推論。","th.conclusion":"答案用核對過的門市數；解釋用 <b>MC／RS</b>（Chen 1996）與<b>價值網</b>（Co-opetition）。",
-    "an.storeMap":"門市分布","an.low":"少","an.high":"多","an.na":"無資料","an.noListing":"未查到門市","an.leadTitle":"各區領先品牌","an.leadLegend":"顏色＝門市最多的品牌・越深＝領先越多","an.leadInsight":"Q Burger 在 12 區中有 {n} 區門市數領先。","an.leadBy":"{b}領先 {n} 區：{list}。","an.tied":"平手：{list}。","an.tie":"平手","cov.complete":"完整","tbl.dash":"— ＝未查到門市或尚無資料，不代表 0 家。","map.showAll":"全部顯示","map.clear":"全部清除","cov.partial":"不完整（下限）","an.densTitle":"每萬人門市數","an.table":"行政區明細表",
+    "home.cardTitle":"各品牌台北門市數","home.cta3":"看 2 分鐘影片","home.mapTitle":"各區領先品牌","home.q":"研究問題","home.focal":"焦點品牌","home.mapNote":"顏色＝門市最多的品牌・顏色越濃＝領先越多・點行政區看各品牌家數・早安美芝城的清單不完整","an.densNote":"格子上的數字是每萬名戶籍人口的門市數。以 Q Burger 為例，0.34 表示該區每 1 萬人有 0.34 家 Q Burger。≥ 表示下限。","home.exec":"執行摘要","th.label":"本區用到的理論","th.analysis":"<b>市場共同性（MC）</b>：Chen（1996）p.118 公式 (1)・<b>AMC</b> 與 <b>RS</b>：Chen（1996）・<b>PARTS</b>：《Co-opetition》（1996），附加價值見 p.45・<b>平台策略</b>：《Platform Revolution》（2016）。","th.valuenet":"<b>價值網（Value Net）</b>：《Co-opetition》（1996）pp.17–20。以 Q Burger 為中心的顧客、供應商、競爭者與互補者。","th.insights":"每則洞察把門市地圖上的事實連到 <b>AMC／MC</b>（Chen 1996）或<b>價值網</b>（Co-opetition），並分開標示事實與推論。","th.conclusion":"答案用核對過的門市數；解釋用 <b>MC／RS</b>（Chen 1996）與<b>價值網</b>（Co-opetition）。",
+    "an.storeMap":"門市分布","an.low":"少","an.high":"多","an.na":"無資料","an.noListing":"未查到門市","an.leadTitle":"各區領先品牌","an.leadLegend":"顏色＝門市最多的品牌・顏色越濃＝領先越多","an.leadInsight":"Q Burger 在 12 區中有 {n} 區門市數領先。","an.leadBy":"{b}領先 {n} 區：{list}。","an.tied":"平手：{list}。","an.tie":"平手","cov.complete":"完整","tbl.dash":"— ＝未查到門市或尚無資料，不代表 0 家。","map.showAll":"全部顯示","map.clear":"全部清除","cov.partial":"不完整（下限）","an.densTitle":"每萬人門市數","an.table":"行政區明細表",
     "an.noPoints":"收到含地址的門市清單後，門市位置會顯示在這裡。","an.noMap":"地圖無法載入（沒有網路連線）。",
     "an.pointsNote":"每個點代表一家門市。座標來自組員清單或 OpenStreetMap 地址查詢；查不到的門市會算進密度，但不畫在地圖上。",
     "an.boundaryNote":"行政區界線來源：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心「鄉鎮市區界線(TWD97經緯度)」（data.gov.tw #7441）</a>・授權：<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>。",
@@ -242,7 +242,7 @@ function renderHomeMap(lead) {
     return `${esc(loc(b.name))}: ${full || n ? (full ? "" : "≥") + n : t("an.noListing")}`;
   }).join("<br>");
   const gj = LF.geoJSON(state.districts, {
-    style: (f) => { const x = lead[f.properties.district] || {}; return { color: "#fff", weight: 2, fillColor: x.brand ? brandColor(x.brand) : "#9a918a", fillOpacity: x.brand ? Math.min(0.9, 0.38 + x.margin * 1.1) : 0.3 }; },
+    style: (f) => { const x = lead[f.properties.district] || {}; return { color: "#fff", weight: 2, fillColor: x.brand ? mapColor(x.brand) : "#9a918a", fillOpacity: x.brand ? Math.min(0.9, 0.38 + x.margin * 1.1) : 0.3 }; },
     onEachFeature: (f, layer) => { const dist = f.properties.district; layer.bindPopup(`<b>${esc(dName(dist))}</b><br>${counts(dist)}`); },
   }).addTo(hlayers);
   gj.eachLayer((layer) => {
@@ -255,7 +255,7 @@ function renderHomeMap(lead) {
   setTimeout(() => hmap.invalidateSize(), 50);
   const hl = $("#homeLegend");
   const leaders = [...new Set(Object.values(lead).map((x) => x.brand).filter(Boolean))];
-  if (hl) hl.innerHTML = d.brands.filter((b) => leaders.includes(b.id)).map((b) => `<span><i style="background:${brandColor(b.id)}"></i>${esc(loc(b.name))}${b.id === "mwd" && state.lang === "en" ? " (MWD)" : ""}</span>`).join("") + `<span class="note">${esc(t("home.mapNote"))}</span>`;
+  if (hl) hl.innerHTML = d.brands.filter((b) => leaders.includes(b.id)).map((b) => `<span><i style="background:${mapColor(b.id)}"></i>${esc(loc(b.name))}${b.id === "mwd" && state.lang === "en" ? " (MWD)" : ""}</span>`).join("") + `<span class="note">${esc(t("home.mapNote"))}</span>`;
 }
 function leadCell(dist, x, interactive) {
   const bg = x.brand ? `color-mix(in srgb, ${brandColor(x.brand)} ${Math.round(35 + x.margin * 65)}%, var(--surface))` : "var(--c0)";
@@ -291,7 +291,7 @@ function renderMap() {
     const step = v.per10k == null ? 0 : Math.min(5, 1 + Math.floor((v.per10k / max) * 4.999));
     const dark = step >= 4;
     const selCls = state.selectedDistrict === dist ? " selected" : "";
-    return `<div class="dcell${selCls}" data-district="${esc(dist)}" role="button" tabindex="0" aria-pressed="${state.selectedDistrict === dist ? "true" : "false"}" style="background:var(--c${step});color:${dark ? "#fff" : "var(--text)"}" title="${esc(dName(dist))}: ${v.per10k == null ? "—" : v.per10k.toFixed(2)}">
+    return `<div class="dcell${selCls}" data-district="${esc(dist)}" role="button" tabindex="0" aria-pressed="${state.selectedDistrict === dist ? "true" : "false"}" style="background:var(--c${step});color:${step === 5 ? "var(--on5)" : dark ? "#fff" : "var(--text)"}" title="${esc(dName(dist))}: ${v.per10k == null ? "—" : v.per10k.toFixed(2)}">
       ${esc(dName(dist))}<small>${v.per10k == null ? "—" : (v.complete ? "" : "≥") + v.per10k.toFixed(2)}</small>${v.per10k == null ? "" : `<small class="dn">${(v.complete ? "" : "≥") + v.n}${state.lang === "zh" ? " 家" : " stores"}</small>`}</div>`;
   }).join("");
   const ranked = Object.entries(vals).filter(([, v]) => v.per10k != null), byN = [...ranked].sort((a, b) => b[1].n - a[1].n)[0], byD = [...ranked].sort((a, b) => b[1].per10k - a[1].per10k)[0];
@@ -501,6 +501,9 @@ function setupReveal() {
 
 // ---------- wiring ----------
 // ---------- brand colours, hero bars, store map ----------
+// The maps stay light in both themes, so their colours do not change with the theme.
+const MAP_COLORS = { qburger: "#d85a30", mwd: "#185fa5", laya: "#534ab7", macc: "#0f6e56" };
+const mapColor = (id) => MAP_COLORS[id] || "#888";
 const brandColor = (id) => getComputedStyle(document.documentElement).getPropertyValue("--" + id).trim() || "#888";
 function brandCounts() {
   const d = state.density; const out = {};
@@ -525,28 +528,27 @@ function renderHero() {
     const n = (d.store_points || []).filter((p) => p.brand === b.id).length;
     const total = (d.stores || []).filter((s) => s.brand === b.id).reduce((x, s) => x + (s.count || 0), 0);
     const label = n === total ? `${total}${state.lang === "zh" ? " 家" : " stores"}` : t("map.pins").replace("{t}", total).replace("{n}", n);
-    return `<button class="chip" data-chip="${esc(b.id)}" aria-pressed="${state.hidden.has(b.id) ? "false" : "true"}"><span class="dot" style="background:${brandColor(b.id)}"></span>${esc(loc(b.name))} <small>${label}</small></button>`;
+    return `<button class="chip" data-chip="${esc(b.id)}" aria-pressed="${state.hidden.has(b.id) ? "false" : "true"}"><span class="dot" style="background:${mapColor(b.id)}"></span>${esc(loc(b.name))} <small>${label}</small></button>`;
   }).join("");
 }
 let lmap = null, layers = {}, districtLayer = null, districtLayers = {}, districtNames = [];
 function districtStyle(dist, hovered = false) {
-  const isDark = document.documentElement.dataset.theme === "dark";
   const selected = state.selectedDistrict === dist;
-  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || (isDark ? "#f0997b" : "#d85a30");
+  const accent = MAP_COLORS.qburger;
   if (selected) {
     return {
-      color: isDark ? "#f5e6d3" : "#2b2118",
+      color: "#2b2118",
       weight: 3.5,
       opacity: 0.95,
       dashArray: null,
       fillColor: accent,
-      fillOpacity: isDark ? 0.2 : 0.14,
+      fillOpacity: 0.14,
     };
   }
   // No fill on the big map: store dots already carry the four brand colours.
-  const fillColor = isDark ? "#f1e9df" : "#2b2118", fillOpacity = isDark ? 0.03 : 0.02;
+  const fillColor = "#2b2118", fillOpacity = 0.02;
   return {
-    color: isDark ? "#d4c7b8" : "#5b4f45",
+    color: "#5b4f45",
     weight: hovered ? 3.2 : 2.2,
     opacity: hovered ? 0.95 : 0.8,
     dashArray: null,
@@ -636,7 +638,7 @@ function renderStoreMap() {
     const g = LF.layerGroup();
     for (const p of pts.filter((x) => x.brand === id)) {
       const focal = id === "qburger";
-      LF.circleMarker([p.lat, p.lng], { brand: id, radius: focal ? 7 : 5, color: "#fff", weight: focal ? 2 : 1.5, fillColor: brandColor(id), fillOpacity: 0.95 })
+      LF.circleMarker([p.lat, p.lng], { brand: id, radius: focal ? 7 : 5, color: "#fff", weight: focal ? 2 : 1.5, fillColor: mapColor(id), fillOpacity: 0.95 })
         .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.address || "")}${p.coord_source === "nominatim_lane" ? `<br><small>${t("an.approx")}</small>` : ""}`)
         .addTo(g);
       const m = g.getLayers().at(-1);
