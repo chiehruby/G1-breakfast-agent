@@ -244,7 +244,7 @@
   {
    "brand": "mwd",
    "district": "中正",
-   "count": 5,
+   "count": 6,
    "coverage": "complete"
   },
   {
@@ -2110,6 +2110,15 @@
    "district": "文山",
    "lat": 25.000483,
    "lng": 121.554542,
+   "coord_source": "nominatim_house"
+  },
+  {
+   "brand": "mwd",
+   "name": "東門杭倫",
+   "address": "台北市中正區杭州南路一段14-9號",
+   "district": "中正",
+   "lat": 25.039183,
+   "lng": 121.525375,
    "coord_source": "nominatim_house"
   },
   {

@@ -17,6 +17,8 @@ import build_w14_site as b
 ZH = {k: v[1] for k, v in b.BRANDS.items()}
 EN = {k: v[0] for k, v in b.BRANDS.items()}
 COMPLETE = {"qburger", "laya", "mwd"}
+# On the official My Warm Day list (Taipei page 1, rechecked 2026-12-13) but missing from the hand-in file.
+EXTRA = {"mwd": [{"district": "中正區", "store_name": "東門杭倫*", "address": "台北市中正區杭州南路一段14-9號", "confirmed": "yes"}]}
 EN_D = {"北投": "Beitou", "士林": "Shilin", "內湖": "Neihu", "大同": "Datong", "中山": "Zhongshan", "松山": "Songshan",
         "南港": "Nangang", "萬華": "Wanhua", "中正": "Zhongzheng", "大安": "Da'an", "信義": "Xinyi", "文山": "Wenshan"}
 
@@ -42,6 +44,7 @@ def main():
 
     for bid, tag in (("mwd", "MWD"), ("macc", "MACC")):
         rows = [r for r in b.read_csv(args.lists / f"W15_Role1_Stores_{tag}.csv") if r["confirmed"].lower() == "yes"]
+        rows += [x for x in EXTRA.get(bid, []) if norm(x["address"]) not in {norm(r["address"]) for r in rows}]
         count = {d: 0 for d in b.DISTRICTS}
         points, failed = [], []
         for r in rows:
