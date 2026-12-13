@@ -5,8 +5,10 @@ on:
       period_end:
         description: Optional Sunday date for preview (YYYY-MM-DD)
         type: string
-  schedule:
-    - cron: "0 2 * * 0" # Sunday 10:00 Asia/Taipei
+    schedule:
+    - cron: "0 2 * * 0"  # Sunday 10:00 Asia/Taipei
+    - cron: "30 7 * * 0" # Sunday 15:30 Asia/Taipei
+    - cron: "0 11 * * 0" # Sunday 19:00 Asia/Taipei
 permissions:
   contents: write
   actions: write
