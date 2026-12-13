@@ -282,3 +282,5 @@ details.def summary{color:var(--accent);font-size:13px}details.def p{margin:4px 
 #insightList .vz-fig{max-width:680px;width:100%;margin:8px auto}
 #appendix td,#appendix th,#insightList td,#fwTables td{white-space:normal;vertical-align:top}
 #appendix td:first-child{min-width:84px}
+
+details.qa>summary{cursor:pointer;font-weight:600}

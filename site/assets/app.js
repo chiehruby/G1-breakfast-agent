@@ -7,7 +7,7 @@ const CONFIG = {
 
 const UI = {
   en: {
-    "ui.more":"Read more","an.lowerBound":"My Warm Day and Good Morning MACC lists are incomplete (lower bounds), so store counts cannot be compared directly. ≥ on the map = lower bound.","map.pins":"{t} stores ({n} on map)","an.frameworks":"Strategy frameworks: PARTS · AMC · MC/RS · Platform","an.fullTable":"Full comparison table (48 rows)","ui.less":"Show less",
+    "ui.more":"Read more","an.lowerBound":"The Good Morning MACC list is incomplete, so its count is a lower bound (≥).","map.pins":"{t} stores ({n} on map)","an.frameworks":"Strategy frameworks: PARTS · AMC · MC/RS · Platform","an.fullTable":"Full comparison table (48 rows)","ui.less":"Show less",
     "draft":"DRAFT — Some parts still wait for team files: the live Agent, weekly reports and some videos and profiles.",
     "nav.home":"Home","nav.team":"Team","nav.summary":"Summary","nav.video":"Video","nav.analysis":"Analysis","nav.insights":"Insights",
     "nav.agent":"Agent","nav.reports":"Reports","nav.conclusion":"Conclusion","nav.appendix":"Appendix","nav.glossary":"Glossary",
@@ -27,17 +27,17 @@ const UI = {
     "ph":"Placeholder",
     "home.track":"Track 1 · Competitive dynamics","home.title":"Who rules <span class=\"hl\">Taipei's breakfast</span>?",
     "home.s1":"brands","home.s2":"districts","home.s3":"stores","home.s4":"weekly reports","home.cta1":"Explore the map","home.cta2":"Ask the Agent",
-    "home.cardTitle":"Stores in Taipei by brand","home.cta3":"Watch the 2-min video","home.mapTitle":"Which brand leads each district","home.k1":"Scope: 12 Taipei districts, 4 chains, {t} stores.","home.k2":"Threat: in {n} districts another chain has more stores than Q Burger.","home.k3":"Limit: My Warm Day and Good Morning MACC lists are incomplete, so their counts are lower bounds.","home.q":"Research question","home.focal":"Focal brand","home.mapNote":"Colour = brand with the most stores · darker = bigger lead · click a district for counts","an.densNote":"Each number is stores per 10,000 registered residents. For Q Burger, 0.34 means 0.34 stores per 10,000 people in that district. ≥ = lower bound.","home.exec":"Executive summary","th.label":"Theory behind this section","th.analysis":"<b>Market commonality (MC)</b>: Chen (1996), p. 118, Eq. (1) · <b>AMC</b> and <b>RS</b>: Chen (1996) · <b>PARTS</b>: Co-opetition (1996), added value on p. 45 · <b>Platform strategy</b>: Platform Revolution (2016).","th.valuenet":"<b>Value Net</b>: Co-opetition (1996), pp. 17–20. Customers, suppliers, competitors and complementors around Q Burger.","th.insights":"Each insight links a store-map fact to <b>AMC / MC</b> (Chen 1996) or the <b>Value Net</b> (Co-opetition). Facts and inferences are marked separately.","th.conclusion":"The answer uses verified store counts; the explanation uses <b>MC / RS</b> (Chen 1996) and the <b>Value Net</b> (Co-opetition).",
-    "an.storeMap":"Where the stores are","an.low":"low","an.high":"high","an.na":"no data","an.leadTitle":"Which brand leads each district","an.leadLegend":"Colour = brand with the most stores · darker = bigger lead","an.leadInsight":"Q Burger leads {n} of 12 districts by store count.","an.leadOthers":"Others lead in: {list}.","an.tie":"tie","cov.complete":"Complete","tbl.dash":"— = no data yet (not zero). 0 = confirmed no stores.","map.showAll":"Show all","map.clear":"Clear all","cov.partial":"Incomplete (lower bound)","an.densTitle":"Stores per 10,000 residents","an.table":"District table",
+    "home.cardTitle":"Stores in Taipei by brand","home.cta3":"Watch the 2-min video","home.mapTitle":"Which brand leads each district","home.q":"Research question","home.focal":"Focal brand","home.mapNote":"Colour = brand with the most stores · darker = bigger lead · click a district for counts · the Good Morning MACC list is incomplete","an.densNote":"Each number is stores per 10,000 registered residents. For Q Burger, 0.34 means 0.34 stores per 10,000 people in that district. ≥ = lower bound.","home.exec":"Executive summary","th.label":"Theory behind this section","th.analysis":"<b>Market commonality (MC)</b>: Chen (1996), p. 118, Eq. (1) · <b>AMC</b> and <b>RS</b>: Chen (1996) · <b>PARTS</b>: Co-opetition (1996), added value on p. 45 · <b>Platform strategy</b>: Platform Revolution (2016).","th.valuenet":"<b>Value Net</b>: Co-opetition (1996), pp. 17–20. Customers, suppliers, competitors and complementors around Q Burger.","th.insights":"Each insight links a store-map fact to <b>AMC / MC</b> (Chen 1996) or the <b>Value Net</b> (Co-opetition). Facts and inferences are marked separately.","th.conclusion":"The answer uses verified store counts; the explanation uses <b>MC / RS</b> (Chen 1996) and the <b>Value Net</b> (Co-opetition).",
+    "an.storeMap":"Where the stores are","an.low":"low","an.high":"high","an.na":"no data","an.noListing":"no listings found","an.leadTitle":"Which brand leads each district","an.leadLegend":"Colour = brand with the most stores · darker = bigger lead","an.leadInsight":"Q Burger leads {n} of 12 districts by store count.","an.leadBy":"{b} leads {n}: {list}.","an.tied":"Tied: {list}.","an.tie":"tie","cov.complete":"Complete","tbl.dash":"— = no listings found, or no data yet. It does not mean zero stores.","map.showAll":"Show all","map.clear":"Clear all","cov.partial":"Incomplete (lower bound)","an.densTitle":"Stores per 10,000 residents","an.table":"District table",
     "an.noPoints":"Store locations will appear here once the store lists with addresses arrive.","an.noMap":"The map could not load (no internet connection).",
     "an.pointsNote":"Each dot is one store. Coordinates come from the members' lists or OpenStreetMap address lookup; stores without a match are counted in the density but not drawn.",
     "an.boundaryNote":"District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">Township boundary (TWD97 lat/lon), MOI Land Surveying and Mapping Center (data.gov.tw #7441)</a> · License: <a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">Open Government Data License, version 1.0</a>.",
     "an.boundaryAttr":"District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">MOI NLSC (data.gov.tw #7441)</a> · <a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">OGDL v1.0</a>",
     "footer.credit":"© 2026 CDPS G1 · Map data © OpenStreetMap contributors · District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">MOI NLSC (data.gov.tw #7441)</a> (<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">Open Government Data License, v1.0</a>)",
-    "an.approx":"approximate location (lane)","agent.idle":"The answer will appear here."
+    "an.approx":"approximate location (lane)","agent.idle":"The answer will appear here.","agent.faq":"Frequently asked questions"
   },
   zh: {
-    "ui.more":"看更多","an.lowerBound":"麥味登與早安美芝城的清單不完整（下限值），門市數不能直接比較。地圖上的 ≥ 代表下限。","map.pins":"{t} 家（地圖 {n} 點）","an.frameworks":"策略框架：PARTS · AMC · MC/RS · 平台策略","an.fullTable":"完整比較表（48 列）","ui.less":"收起",
+    "ui.more":"看更多","an.lowerBound":"早安美芝城的清單不完整，家數是下限（≥）。","map.pins":"{t} 家（地圖 {n} 點）","an.frameworks":"策略框架：PARTS · AMC · MC/RS · 平台策略","an.fullTable":"完整比較表（48 列）","ui.less":"收起",
     "draft":"草稿：部分內容仍待組員交件（即時 Agent、週報、部分影片與簡介）。",
     "nav.home":"首頁","nav.team":"團隊","nav.summary":"執行摘要","nav.video":"影片","nav.analysis":"分析","nav.insights":"洞察",
     "nav.agent":"Agent","nav.reports":"週報","nav.conclusion":"結論","nav.appendix":"附錄","nav.glossary":"名詞表",
@@ -57,14 +57,14 @@ const UI = {
     "ph":"暫置內容",
     "home.track":"Track 1 · 競合動態","home.title":"誰是<span class=\"hl\">台北早餐</span>之王？",
     "home.s1":"個品牌","home.s2":"個行政區","home.s3":"家門市","home.s4":"期週報","home.cta1":"看地圖","home.cta2":"問 Agent",
-    "home.cardTitle":"各品牌台北門市數","home.cta3":"看 2 分鐘影片","home.mapTitle":"各區領先品牌","home.k1":"範圍：臺北 12 區、4 個連鎖品牌、{t} 家門市。","home.k2":"威脅：有 {n} 區是其他品牌門市比 Q Burger 多。","home.k3":"限制：麥味登、早安美芝城的清單不完整，門市數是下限。","home.q":"研究問題","home.focal":"焦點品牌","home.mapNote":"顏色＝門市最多的品牌・越深＝領先越多・點行政區看各品牌家數","an.densNote":"格子上的數字是每萬名戶籍人口的門市數。以 Q Burger 為例，0.34 表示該區每 1 萬人有 0.34 家 Q Burger。≥ 表示下限。","home.exec":"執行摘要","th.label":"本區用到的理論","th.analysis":"<b>市場共同性（MC）</b>：Chen（1996）p.118 公式 (1)・<b>AMC</b> 與 <b>RS</b>：Chen（1996）・<b>PARTS</b>：《Co-opetition》（1996），附加價值見 p.45・<b>平台策略</b>：《Platform Revolution》（2016）。","th.valuenet":"<b>價值網（Value Net）</b>：《Co-opetition》（1996）pp.17–20。以 Q Burger 為中心的顧客、供應商、競爭者與互補者。","th.insights":"每則洞察把門市地圖上的事實連到 <b>AMC／MC</b>（Chen 1996）或<b>價值網</b>（Co-opetition），並分開標示事實與推論。","th.conclusion":"答案用核對過的門市數；解釋用 <b>MC／RS</b>（Chen 1996）與<b>價值網</b>（Co-opetition）。",
-    "an.storeMap":"門市分布","an.low":"少","an.high":"多","an.na":"無資料","an.leadTitle":"各區領先品牌","an.leadLegend":"顏色＝門市最多的品牌・越深＝領先越多","an.leadInsight":"Q Burger 在 12 區中有 {n} 區門市數領先。","an.leadOthers":"其他品牌領先：{list}。","an.tie":"平手","cov.complete":"完整","tbl.dash":"— ＝尚無資料（不是 0 家）；0 ＝確認沒有門市。","map.showAll":"全部顯示","map.clear":"全部清除","cov.partial":"不完整（下限）","an.densTitle":"每萬人門市數","an.table":"行政區明細表",
+    "home.cardTitle":"各品牌台北門市數","home.cta3":"看 2 分鐘影片","home.mapTitle":"各區領先品牌","home.q":"研究問題","home.focal":"焦點品牌","home.mapNote":"顏色＝門市最多的品牌・越深＝領先越多・點行政區看各品牌家數・早安美芝城的清單不完整","an.densNote":"格子上的數字是每萬名戶籍人口的門市數。以 Q Burger 為例，0.34 表示該區每 1 萬人有 0.34 家 Q Burger。≥ 表示下限。","home.exec":"執行摘要","th.label":"本區用到的理論","th.analysis":"<b>市場共同性（MC）</b>：Chen（1996）p.118 公式 (1)・<b>AMC</b> 與 <b>RS</b>：Chen（1996）・<b>PARTS</b>：《Co-opetition》（1996），附加價值見 p.45・<b>平台策略</b>：《Platform Revolution》（2016）。","th.valuenet":"<b>價值網（Value Net）</b>：《Co-opetition》（1996）pp.17–20。以 Q Burger 為中心的顧客、供應商、競爭者與互補者。","th.insights":"每則洞察把門市地圖上的事實連到 <b>AMC／MC</b>（Chen 1996）或<b>價值網</b>（Co-opetition），並分開標示事實與推論。","th.conclusion":"答案用核對過的門市數；解釋用 <b>MC／RS</b>（Chen 1996）與<b>價值網</b>（Co-opetition）。",
+    "an.storeMap":"門市分布","an.low":"少","an.high":"多","an.na":"無資料","an.noListing":"未查到門市","an.leadTitle":"各區領先品牌","an.leadLegend":"顏色＝門市最多的品牌・越深＝領先越多","an.leadInsight":"Q Burger 在 12 區中有 {n} 區門市數領先。","an.leadBy":"{b}領先 {n} 區：{list}。","an.tied":"平手：{list}。","an.tie":"平手","cov.complete":"完整","tbl.dash":"— ＝未查到門市或尚無資料，不代表 0 家。","map.showAll":"全部顯示","map.clear":"全部清除","cov.partial":"不完整（下限）","an.densTitle":"每萬人門市數","an.table":"行政區明細表",
     "an.noPoints":"收到含地址的門市清單後，門市位置會顯示在這裡。","an.noMap":"地圖無法載入（沒有網路連線）。",
     "an.pointsNote":"每個點代表一家門市。座標來自組員清單或 OpenStreetMap 地址查詢；查不到的門市會算進密度，但不畫在地圖上。",
     "an.boundaryNote":"行政區界線來源：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心「鄉鎮市區界線(TWD97經緯度)」（data.gov.tw #7441）</a>・授權：<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>。",
     "an.boundaryAttr":"行政區界線：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心（data.gov.tw #7441）</a>・<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>",
     "footer.credit":"© 2026 CDPS G1 · 地圖底圖 © OpenStreetMap 貢獻者 · 行政區界線：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心（data.gov.tw #7441）</a>（<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>）",
-    "an.approx":"約略位置（以巷定位）","agent.idle":"回答會顯示在這裡。"
+    "an.approx":"約略位置（以巷定位）","agent.idle":"回答會顯示在這裡。","agent.faq":"常見問題"
   }
 };
 
@@ -96,7 +96,7 @@ async function getJSON(path) {
 // ---------- render ----------
 // Values from build_w14_site.py carry html:true (already escaped by the script); others are plain text.
 // Data source line without member credits (credits live in Team / appendix).
-const srcLine = (o) => state.lang === "zh" ? "人口：臺北市 2026 年 10 月戶籍人口（data.gov.tw #128370）。門市：各品牌官網與公開資料。" : "Population: Taipei registered population, Oct 2026 (data.gov.tw #128370). Stores: brand websites and public listings.";
+const srcLine = (o) => state.lang === "zh" ? "人口：臺北市 2026 年 10 月戶籍人口（data.gov.tw #128370）。門市：各品牌官網與公開資料，麥味登與早安美芝城為 2026 年 12 月 12 日查核。" : "Population: Taipei registered population, Oct 2026 (data.gov.tw #128370). Stores: brand websites and public listings; My Warm Day and Good Morning MACC checked on 12 December 2026.";
 const isHTML = (v) => v && typeof v === "object" && v.html;
 const rich = (v) => (isHTML(v) ? loc(v) : esc(loc(v)));
 // Remove who-did-what notes from section content (attribution belongs in Team and the AI disclosure only).
@@ -146,6 +146,7 @@ function renderContent() {
   }
   $("#evidenceBox").innerHTML = typeof evidenceTable === "function" ? evidenceTable() : "";
   $("#execText").textContent = loc(c.exec);
+  $("#agentFaq").innerHTML = (c.agent_faq || []).map((x) => `<details class="qa"><summary>${esc(loc(x.q))}</summary>${loc(x.a)}</details>`).join("");
   ["apAI:appendix_ai", "apSrc:appendix_sources", "apLearn:appendix_learning"].forEach((p) => {
     const [id, key] = p.split(":");
     setText(id, c[key], ph);
@@ -209,7 +210,7 @@ function leadersBy() {
     const c = d.brands.map((b) => ({ id: b.id, n: d.stores.filter((r) => r.district === dist && r.brand === b.id).reduce((a, r) => a + (r.count || 0), 0) })).sort((a, b) => b.n - a.n);
     const total = c.reduce((a, x) => a + x.n, 0);
     const tie = !total || c[0].n === c[1].n;
-    out[dist] = { brand: tie ? null : c[0].id, top: c[0].n, total, margin: tie ? 0 : (c[0].n - c[1].n) / total };
+    out[dist] = { brand: tie ? null : c[0].id, top: c[0].n, total, margin: tie ? 0 : (c[0].n - c[1].n) / total, tied: c.filter((x) => x.n === c[0].n).map((x) => x.id) };
   }
   return out;
 }
@@ -217,9 +218,10 @@ function renderMapInsight(lead) {
   const d = state.density, box = $("#mapInsight");
   if (!box || !lead) return;
   const n = Object.values(lead).filter((x) => x.brand === "qburger").length;
-  const others = Object.entries(lead).filter(([, x]) => x.brand && x.brand !== "qburger")
-    .map(([dist, x]) => state.lang === "zh" ? `${dName(dist)}（${loc(d.brands.find((b) => b.id === x.brand).name)}）` : `${dName(dist)} (${loc(d.brands.find((b) => b.id === x.brand).name)})`);
-  box.innerHTML = `<b>${esc(t("an.leadInsight").replace("{n}", n))}</b> ${others.length ? esc(t("an.leadOthers").replace("{list}", others.join(state.lang === "zh" ? "、" : ", "))) : ""}`;
+  const sep = state.lang === "zh" ? "、" : ", ", names = (f) => Object.entries(lead).filter(([, x]) => f(x)).map(([dist]) => dName(dist));
+  const byBrand = d.brands.filter((b) => b.id !== "qburger").map((b) => ({ b, list: names((x) => x.brand === b.id) })).filter((x) => x.list.length).sort((a, b) => b.list.length - a.list.length);
+  const ties = Object.entries(lead).filter(([, x]) => !x.brand && x.total).map(([dist, x]) => `${dName(dist)}${state.lang === "zh" ? "（" : " ("}${x.tied.map(SHORTN).join(state.lang === "zh" ? "、" : " and ")}${state.lang === "zh" ? "）" : ")"}`);
+  box.innerHTML = `<b>${esc(t("an.leadInsight").replace("{n}", n))}</b> ` + [...byBrand.map((x) => t("an.leadBy").replace("{b}", loc(x.b.name)).replace("{n}", x.list.length).replace("{list}", x.list.join(sep))), ...(ties.length ? [t("an.tied").replace("{list}", ties.join(sep))] : [])].map(esc).join(" ");
   const ans = $("#homeAnswer"); if (ans) ans.innerHTML = box.innerHTML;
   renderHomeMap(lead);
 }
@@ -237,7 +239,10 @@ function renderHomeMap(lead) {
   }
   if (hlayers) hlayers.remove();
   hlayers = LF.layerGroup().addTo(hmap);
-  const counts = (dist) => d.brands.map((b) => `${esc(loc(b.name))}: ${d.stores.filter((r) => r.district === dist && r.brand === b.id).reduce((a, r) => a + (r.count || 0), 0)}${d.stores.some((r) => r.district === dist && r.brand === b.id && r.coverage !== "complete") ? " ≥" : ""}`).join("<br>");
+  const counts = (dist) => d.brands.map((b) => {
+    const r = d.stores.find((x) => x.district === dist && x.brand === b.id), n = r?.count || 0, full = r?.coverage === "complete";
+    return `${esc(loc(b.name))}: ${full || n ? (full ? "" : "≥") + n : t("an.noListing")}`;
+  }).join("<br>");
   const gj = LF.geoJSON(state.districts, {
     style: (f) => { const x = lead[f.properties.district] || {}; return { color: "#fff", weight: 2, fillColor: x.brand ? brandColor(x.brand) : "#9a918a", fillOpacity: x.brand ? Math.min(0.9, 0.38 + x.margin * 1.1) : 0.3 }; },
     onEachFeature: (f, layer) => { const dist = f.properties.district; layer.bindPopup(`<b>${esc(dName(dist))}</b><br>${counts(dist)}`); },
@@ -246,13 +251,13 @@ function renderHomeMap(lead) {
     const dist = layer.feature.properties.district, x = lead[dist] || {};
     let c = layer.getBounds().getCenter(); const nd = LABEL_NUDGE[dist]; if (nd) c = LF.latLng(c.lat + nd[0], c.lng + nd[1]);
     LF.tooltip({ permanent: true, direction: "center", className: "map-label", interactive: false }).setLatLng(c)
-      .setContent(`${esc(state.lang === "zh" ? dist : dName(dist))}<small>${esc(x.brand ? SHORTN(x.brand) : t("an.tie"))}</small>`).addTo(hlayers);
+      .setContent(`${esc(state.lang === "zh" ? dist : dName(dist))}<small>${esc(!x.brand ? t("an.tie") : x.brand === "mwd" && state.lang === "en" ? "MWD" : SHORTN(x.brand))}</small>`).addTo(hlayers);
   });
   hmap.fitBounds(gj.getBounds(), { padding: [6, 6] });
   setTimeout(() => hmap.invalidateSize(), 50);
   const hl = $("#homeLegend");
   const leaders = [...new Set(Object.values(lead).map((x) => x.brand).filter(Boolean))];
-  if (hl) hl.innerHTML = d.brands.filter((b) => leaders.includes(b.id)).map((b) => `<span><i style="background:${brandColor(b.id)}"></i>${esc(loc(b.name))}</span>`).join("") + `<span class="note">${esc(t("home.mapNote"))}</span>`;
+  if (hl) hl.innerHTML = d.brands.filter((b) => leaders.includes(b.id)).map((b) => `<span><i style="background:${brandColor(b.id)}"></i>${esc(loc(b.name))}${b.id === "mwd" && state.lang === "en" ? " (MWD)" : ""}</span>`).join("") + `<span class="note">${esc(t("home.mapNote"))}</span>`;
 }
 function leadCell(dist, x, interactive) {
   const bg = x.brand ? `color-mix(in srgb, ${brandColor(x.brand)} ${Math.round(35 + x.margin * 65)}%, var(--surface))` : "var(--c0)";
@@ -682,9 +687,14 @@ $("#brandSel").addEventListener("change", () => { renderMap(); updateDistrictSty
 function withW15(base, w) {
   if (!w) return base;
   const c = { ...base, ...w };
-  if (w.insight_cards && base.insights_html) {
+  if (w.findings_table) c.insights_html = { en: w.insight_cards.en + "<h4>Comparison findings</h4>" + w.findings_table.en, zh: w.insight_cards.zh + "<h4>比較發現</h4>" + w.findings_table.zh };
+  else if (w.insight_cards && base.insights_html) {
     c.insights_html = {};
     for (const l of ["en", "zh"]) { const h = base.insights_html[l] || "", i = h.indexOf("<h4>"); c.insights_html[l] = w.insight_cards[l] + (i >= 0 ? h.slice(i) : ""); }
+  }
+  if (w.mc_table && base.framework_tables) {
+    c.framework_tables = {};
+    for (const l of ["en", "zh"]) c.framework_tables[l] = base.framework_tables[l].replace(/(<h4>MC[\s\S]*?<\/h4>)<div[\s\S]*?<\/div>/, (m, h) => h + w.mc_table[l]).replace("<th>App ordering</th>", "<th>Own app ordering</th>").replace("<th>App 點餐</th>", "<th>自有 App 點餐</th>");
   }
   c.team = base.team.map((m) => (w.team_bio?.[m.name] ? { ...m, bio: w.team_bio[m.name] } : m));
   return c;

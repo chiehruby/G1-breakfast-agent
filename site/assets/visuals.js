@@ -3,11 +3,11 @@
 "use strict";
 
 const VZ = {
-  en: { full: "Full text", qbVsLaya: "Stores by district: Q Burger vs Laya Burger", qbVsLayaNote: "Both store lists are complete, so these two brands can be compared directly.",
-        overlap: "Districts where each rival has stores alongside Q Burger (of 12)", overlapNote: "≥ = lower bound: the My Warm Day and Good Morning MACC lists are incomplete.",
+  en: { full: "Full text", qbVsLaya: "Stores by district: the three brands with complete lists", qbVsLayaNote: "Good Morning MACC is left out because its list is incomplete.",
+        overlap: "Districts where each rival has stores alongside Q Burger (of 12)", overlapNote: "≥ = lower bound: the Good Morning MACC list is incomplete.",
         focal: "Q Burger", stores: "stores", notes: "Framework notes (full text)", findings: "Comparison findings (full text)", tbd: "TBD" },
-  zh: { full: "完整文字", qbVsLaya: "各區門市數：Q Burger vs 拉亞漢堡", qbVsLayaNote: "兩家的門市清單都完整，可以直接比較。",
-        overlap: "各對手與 Q Burger 同時有門市的行政區數（共 12 區）", overlapNote: "≥ 代表下限：麥味登與早安美芝城的清單不完整。",
+  zh: { full: "完整文字", qbVsLaya: "各區門市數：三個清單完整的品牌", qbVsLayaNote: "早安美芝城的清單不完整，所以沒有列入。",
+        overlap: "各對手與 Q Burger 同時有門市的行政區數（共 12 區）", overlapNote: "≥ 代表下限：早安美芝城的清單不完整。",
         focal: "Q Burger", stores: "家", notes: "框架說明（完整文字）", findings: "比較發現（完整文字）", tbd: "TBD" },
 };
 const vz = (k) => VZ[state.lang][k];
@@ -17,13 +17,13 @@ const bName = (id) => { const b = BRANDS.find((x) => x[0] === id); return state.
 const ICONS = [
   [/players|參與者/i, "👥"], [/added value|附加價值/i, "➕"], [/rules|規則/i, "📏"], [/tactics|戰術/i, "🎯"], [/scope|範疇/i, "🔭"],
   [/customer|顧客/i, "🛒"], [/competitor|競爭者/i, "⚔️"], [/supplier|供應商/i, "🚚"], [/complement|互補者/i, "🤝"],
-  [/means|意涵/i, "💡"], [/channel|通路|control|控制/i, "🔗"], [/app|LINE/i, "📱"], [/overlap|重疊/i, "🗺️"], [/density|密度|strong in|區強/i, "📊"], [/digital|數位/i, "📱"],
+  [/means|意涵/i, "💡"], [/channel|通路|control|控制/i, "🔗"], [/app|LINE/i, "📱"], [/overlap|重疊|leads \d|領先/i, "🗺️"], [/holds|守住/i, "🛡️"], [/density|密度|strong in|區強/i, "📊"], [/digital|數位/i, "📱"],
 ];
 const iconFor = (s) => (ICONS.find(([re]) => re.test(s)) || [0, "•"])[1];
 
 // ---------- sources: evidence IDs move out of the text into a list under each card ----------
 const openCards = new Set();
-const ID_RE = "<code>(?:QB\\d\\d|MWD\\d\\d|MACC\\d\\d|LAYA\\d\\d|P\\d\\d|W15-VN\\d\\d|STORES)</code>";
+const ID_RE = "<code>(?:QB\\d\\d|MWD\\d\\d|MACC\\d\\d|LAYA\\d\\d|P\\d\\d|W15-[A-Z]+\\d\\d|STORES)</code>";
 let evidence = null;
 function evidenceMap() {
   if (evidence) return evidence;
@@ -96,7 +96,7 @@ function cardify(box, cls = "") {
 
 // Simple horizontal bar chart in SVG. rows: [{label, values:[{v, color, lower}]}]
 function hbars(rows, max, legend) {
-  const rowH = rows[0].values.length > 1 ? 30 : 26, barH = 10, w = 560,
+  const rowH = rows[0].values.length > 1 ? rows[0].values.length * 12 + 8 : 26, barH = 10, w = 560,
     labW = Math.min(220, Math.max(120, Math.max(...rows.map((r) => String(r.label).length)) * 8 + 16)), h = rows.length * rowH + 8;
   let svg = `<svg viewBox="0 0 ${w} ${h}" class="vz-chart" role="img">`;
   rows.forEach((r, i) => {
@@ -122,21 +122,20 @@ function storeCounts() {
 }
 
 function chartQbLaya() {
-  const s = storeCounts();
-  if (!s.qburger || !s.laya) return "";
-  const dists = Object.keys(s.qburger).sort((a, b) => (s.qburger[b].count + (s.laya[b]?.count || 0)) - (s.qburger[a].count + (s.laya[a]?.count || 0)));
-  const max = Math.max(...dists.map((d) => Math.max(s.qburger[d].count, s.laya[d]?.count || 0)));
-  const rows = dists.map((d) => ({ label: dName(d), values: [
-    { v: s.qburger[d].count, color: brandColor("qburger"), name: "Q Burger" },
-    { v: s.laya[d]?.count || 0, color: brandColor("laya"), name: bName("laya") }] }));
-  return `<figure class="vz-fig"><figcaption>${vz("qbVsLaya")}</figcaption>${hbars(rows, max, [[brandColor("qburger"), "Q Burger"], [brandColor("laya"), bName("laya")]])}<p class="note">${vz("qbVsLayaNote")}</p></figure>`;
+  const s = storeCounts(), ids = ["qburger", "mwd", "laya"];
+  if (ids.some((b) => !s[b])) return "";
+  const n = (b, d) => s[b][d]?.count || 0;
+  const dists = Object.keys(s.qburger).sort((a, b) => ids.reduce((x, i) => x + n(i, b) - n(i, a), 0));
+  const max = Math.max(...dists.flatMap((d) => ids.map((b) => n(b, d))));
+  const rows = dists.map((d) => ({ label: dName(d), values: ids.map((b) => ({ v: n(b, d), color: brandColor(b), name: bName(b) })) }));
+  return `<figure class="vz-fig"><figcaption>${vz("qbVsLaya")}</figcaption>${hbars(rows, max, ids.map((b) => [brandColor(b), bName(b)]))}<p class="note">${vz("qbVsLayaNote")}</p></figure>`;
 }
 
 function chartOverlap() {
   const s = storeCounts();
   if (!s.qburger) return "";
   const qb = Object.keys(s.qburger).filter((d) => s.qburger[d].count > 0);
-  const rows = ["laya", "macc", "mwd"].filter((b) => s[b]).map((b) => {
+  const rows = ["mwd", "laya", "macc"].filter((b) => s[b]).map((b) => {
     const shared = qb.filter((d) => (s[b][d]?.count || 0) > 0).length;
     const lower = Object.values(s[b]).some((r) => r.coverage !== "complete");
     return { label: bName(b), values: [{ v: shared, color: brandColor(b), lower, suffix: " / 12", name: bName(b) }] };
