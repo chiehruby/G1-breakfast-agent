@@ -166,7 +166,11 @@ function renderContent() {
       (c.video.en_vtt ? `<track kind="subtitles" srclang="en" label="English" src="${esc(c.video.en_vtt)}" ${state.lang === "en" ? "default" : ""}>` : "") +
       (c.video.zh_vtt ? `<track kind="subtitles" srclang="zh-Hant" label="中文" src="${esc(c.video.zh_vtt)}" ${state.lang === "zh" ? "default" : ""}>` : "");
     v.load();
+  } else if (v.dataset.lang !== state.lang) {
+    // The site language changed: show the matching subtitles.
+    for (const tr of v.textTracks) tr.mode = tr.language.slice(0, 2) === state.lang ? "showing" : "disabled";
   }
+  v.dataset.lang = state.lang;
   $("#videoNote").textContent = loc(c.video?.note) || "";
   $("#footerText").textContent = loc(c.footer);
   $("#scheduleText").textContent = "⏱ " + loc(c.schedule);
@@ -511,6 +515,8 @@ function brandCounts() {
   for (const b of d.brands) out[b.id] = d.stores.filter((r) => r.brand === b.id).reduce((a, r) => a + (r.count || 0), 0);
   return out;
 }
+// "≥" for a brand whose store list is incomplete (its count is a lower bound).
+const LB = (id) => ((state.density?.stores || []).some((s) => s.brand === id && s.coverage !== "complete") ? "≥" : "");
 function renderHero() {
   const d = state.density;
   if (!d) return;
@@ -521,13 +527,13 @@ function renderHero() {
   countUp($("#statReports"), state.reports.length || null);
   $("#brandBars").innerHTML = d.brands.map((b) => `<div class="brand-row"><span class="dot" style="background:${brandColor(b.id)}"></span>
     <span class="bn">${esc(loc(b.name))}${b.id === "qburger" ? `<span class="focal">${t("home.focal")}</span>` : ""}</span>
-    <span class="bar"><i data-w="${(counts[b.id] / max) * 100}%" style="width:0;background:${brandColor(b.id)}"></i></span><span class="cnt">${counts[b.id]}</span></div>`).join("");
+    <span class="bar"><i data-w="${(counts[b.id] / max) * 100}%" style="width:0;background:${brandColor(b.id)}"></i></span><span class="cnt">${LB(b.id)}${counts[b.id]}</span></div>`).join("");
   setTimeout(() => document.querySelectorAll("#brandBars .bar i").forEach((i) => (i.style.width = i.dataset.w)), 60);
   $("#brandBarsNote").innerHTML = d.placeholder ? `<span class="ph-tag">${t("ph")}</span>` : esc(t("an.lowerBound")) + " " + esc(srcLine());
   $("#brandChips").innerHTML = `<button class="chip" data-chipall="1">${t("map.showAll")}</button><button class="chip" data-chipall="0">${t("map.clear")}</button>` + d.brands.map((b) => {
     const n = (d.store_points || []).filter((p) => p.brand === b.id).length;
     const total = (d.stores || []).filter((s) => s.brand === b.id).reduce((x, s) => x + (s.count || 0), 0);
-    const label = n === total ? `${total}${state.lang === "zh" ? " 家" : " stores"}` : t("map.pins").replace("{t}", total).replace("{n}", n);
+    const label = n === total ? `${LB(b.id)}${total}${state.lang === "zh" ? " 家" : " stores"}` : t("map.pins").replace("{t}", LB(b.id) + total).replace("{n}", n);
     return `<button class="chip" data-chip="${esc(b.id)}" aria-pressed="${state.hidden.has(b.id) ? "false" : "true"}"><span class="dot" style="background:${mapColor(b.id)}"></span>${esc(loc(b.name))} <small>${label}</small></button>`;
   }).join("");
 }
