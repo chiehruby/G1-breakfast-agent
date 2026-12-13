@@ -43,7 +43,7 @@
     {
       "file": "2026-W50.json",
       "period": "2026-12-07–2026-12-13",
-      "run_source": "backfill"
+      "run_source": "manual"
     }
   ]
 }

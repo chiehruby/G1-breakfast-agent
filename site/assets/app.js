@@ -21,7 +21,7 @@ const UI = {
     "agent.fallback":"The live Agent is not available right now. Showing the latest weekly report instead.",
     "agent.live":"AI live analysis, not checked by the team.","agent.sources":"Sources",
     "rep.note":"Each run is saved as a new report. Older reports are never overwritten.","rep.period":"Reporting period","rep.run":"Run date",
-    "rep.pick":"Choose a week","rep.src":"Source","rep.runTbd":"to be confirmed","rep.backfill":"Backfill","rep.scheduled":"Scheduled","rep.none":"No reports yet.","rep.qb":"What it means for Q Burger","rep.adv":"Q Burger could consider (inference)","rep.events":"Events",
+    "rep.pick":"Choose a week","rep.src":"Source","rep.runTbd":"to be confirmed","rep.backfill":"Backfill","rep.scheduled":"Scheduled","rep.manual":"Published manually","rep.none":"No reports yet.","rep.qb":"What it means for Q Burger","rep.adv":"Q Burger could consider (inference)","rep.events":"Events",
     "ap.ai":"A. AI-use disclosure","ap.src":"B. Data sources and credits","ap.learn":"C. Learning journey",
     "tbl.district":"District","tbl.pop":"Population (people)","tbl.brand":"Brand","tbl.stores":"Stores (count)","tbl.density":"Stores per 10,000 people","tbl.cov":"Data completeness",
     "ph":"Placeholder",
@@ -51,7 +51,7 @@ const UI = {
     "agent.fallback":"即時 Agent 目前無法使用，改顯示最新一期週報。",
     "agent.live":"AI 即時分析，未經組員查核。","agent.sources":"來源",
     "rep.note":"每次執行都另存新報告，舊報告不會被覆蓋。","rep.period":"報告期間","rep.run":"執行日期",
-    "rep.pick":"選擇週次","rep.src":"來源","rep.runTbd":"待確認","rep.backfill":"回溯補跑","rep.scheduled":"排程執行","rep.none":"尚無報告。","rep.qb":"對 Q Burger 的意義","rep.adv":"Q Burger 可以考慮（推論）","rep.events":"事件",
+    "rep.pick":"選擇週次","rep.src":"來源","rep.runTbd":"待確認","rep.backfill":"回溯補跑","rep.scheduled":"排程執行","rep.manual":"手動發布","rep.none":"尚無報告。","rep.qb":"對 Q Burger 的意義","rep.adv":"Q Burger 可以考慮（推論）","rep.events":"事件",
     "ap.ai":"A. AI 使用揭露","ap.src":"B. 資料來源與版權致謝","ap.learn":"C. 學習歷程",
     "tbl.district":"行政區","tbl.pop":"人口（人）","tbl.brand":"品牌","tbl.stores":"店數（家）","tbl.density":"每萬人門市數（家）","tbl.cov":"資料完整度",
     "ph":"暫置內容",
@@ -337,7 +337,7 @@ async function openReport(file) {
 function reportHTML(rep, meta) {
   if (!rep) return `<p class="note">Report file missing.</p>`;
   const adv = state.content?.report_advice?.[meta?.file];
-  const src = rep.run_source === "backfill" ? t("rep.backfill") : t("rep.scheduled");
+  const src = rep.run_source === "backfill" ? t("rep.backfill") : rep.run_source === "manual" ? t("rep.manual") : t("rep.scheduled");
   return `<p><span class="tag">${esc(src)}</span> ${t("rep.period")}: <b>${esc(rep.period)}</b> · ${t("rep.run")}: ${isDate(rep.run_date) ? esc(rep.run_date) : t("rep.runTbd")}</p>
     ${rep.placeholder ? `<p><span class="ph-tag">${t("ph")}</span></p>` : ""}
     <h3>${t("rep.qb")}</h3><p>${esc(loc(rep.q_burger_implication))}</p>${adv ? `<div class="rep-adv"><b>💡 ${t("rep.adv")}</b><p>${esc(loc(adv))}</p></div>` : ""}
