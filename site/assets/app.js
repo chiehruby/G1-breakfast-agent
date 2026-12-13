@@ -34,7 +34,7 @@ const UI = {
     "an.boundaryNote":"District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">Township boundary (TWD97 lat/lon), MOI Land Surveying and Mapping Center (data.gov.tw #7441)</a> · License: <a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">Open Government Data License, version 1.0</a>.",
     "an.boundaryAttr":"District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">MOI NLSC (data.gov.tw #7441)</a> · <a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">OGDL v1.0</a>",
     "footer.credit":"© 2026 CDPS G1 · Map data © OpenStreetMap contributors · District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">MOI NLSC (data.gov.tw #7441)</a> (<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">Open Government Data License, v1.0</a>)",
-    "an.approx":"approximate location (lane)","agent.idle":"<p class=\"ag-hi\">👋 Hi! Press a brand button and I will look up its latest news.</p><p class=\"ag-how\">After you choose, I do three things for you:</p><ol class=\"ag-steps\"><li><span aria-hidden=\"true\">🔎</span><b>Search</b><small>I find recent news</small></li><li><span aria-hidden=\"true\">🧠</span><b>Analyse</b><small>I ask what it means for Q Burger</small></li><li><span aria-hidden=\"true\">💬</span><b>Answer</b><small>You read it here, with sources</small></li></ol>","agent.ask":"Which brand do you want to know about?","agent.role":"News seen from Q Burger's side","vid.hook":"Four breakfast chains, one city. Who leads where in Taipei?","vid.kick":"▶ 2-minute animation","vid.lead":"Does the chain with the most stores always win? Take 2 minutes to see how Taipei's breakfast map is divided.","vid.meta":"About 2 minutes · English narration · English and Chinese subtitles","agent.faq":"Frequently asked questions","nav.faq":"FAQ","an.hint":"Click a district on the map or in the grid to highlight it in both.","an.densTop":"Most stores across the four brands: {a} ({n}). Highest density: {b} ({x} per 10,000 residents).","an.leads":"leads {n}","an.leads0":"leads none","team.journey":"What we learned along the way","team.read":"Read my intro","team.close":"Close","team.moved":"The learning journey is now in the Team section."
+    "an.approx":"approximate location (lane)","agent.idle":"<p class=\"ag-hi\">👋 Hi! Press a brand button and I will look up its latest news.</p><p class=\"ag-how\">After you choose, I do three things for you:</p><ol class=\"ag-steps\"><li><span aria-hidden=\"true\">🔎</span><b>Search</b><small>I find recent news</small></li><li><span aria-hidden=\"true\">🧠</span><b>Analyse</b><small>I ask what it means for Q Burger</small></li><li><span aria-hidden=\"true\">💬</span><b>Answer</b><small>You read it here, with sources</small></li></ol>","agent.ask":"Which brand do you want to know about?","agent.role":"News seen from Q Burger's side","vid.hook":"Four breakfast chains, one city. Who leads where in Taipei?","vid.kick":"▶ 2-minute animation","vid.lead":"Does the chain with the most stores always win? Take 2 minutes to see how Taipei's breakfast map is divided.","vid.cap":"Press play. The subtitles appear here.","agent.faq":"Frequently asked questions","nav.faq":"FAQ","an.hint":"Click a district on the map or in the grid to highlight it in both.","an.densTop":"Most stores across the four brands: {a} ({n}). Highest density: {b} ({x} per 10,000 residents).","an.leads":"leads {n}","an.leads0":"leads none","team.journey":"What we learned along the way","team.read":"Read my intro","team.close":"Close","team.moved":"The learning journey is now in the Team section."
   },
   zh: {
     "ui.more":"看更多","an.lowerBound":"早安美芝城的清單不完整，家數是下限（≥）。","map.pins":"{t} 家（地圖 {n} 點）","an.frameworks":"策略框架：PARTS · AMC · MC/RS · 平台策略","an.fullTable":"完整比較表（48 列）","ui.less":"收起",
@@ -64,7 +64,7 @@ const UI = {
     "an.boundaryNote":"行政區界線來源：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心「鄉鎮市區界線(TWD97經緯度)」（data.gov.tw #7441）</a>・授權：<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>。",
     "an.boundaryAttr":"行政區界線：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心（data.gov.tw #7441）</a>・<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>",
     "footer.credit":"© 2026 CDPS G1 · 地圖底圖 © OpenStreetMap 貢獻者 · 行政區界線：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心（data.gov.tw #7441）</a>（<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>）",
-    "an.approx":"約略位置（以巷定位）","agent.idle":"<p class=\"ag-hi\">👋 嗨！點一個品牌按鈕，我幫你查最新消息。</p><p class=\"ag-how\">選好之後，我會自動做這三件事：</p><ol class=\"ag-steps\"><li><span aria-hidden=\"true\">🔎</span><b>搜尋</b><small>找出近期新聞</small></li><li><span aria-hidden=\"true\">🧠</span><b>分析</b><small>看看對 Q Burger 有什麼意義</small></li><li><span aria-hidden=\"true\">💬</span><b>回答</b><small>顯示在這裡，並附上來源</small></li></ol>","agent.ask":"想了解哪個品牌？","agent.role":"從 Q Burger 的角度看新聞","vid.hook":"四家早餐店搶臺北，誰在哪一區領先？","vid.kick":"▶ 2 分鐘動畫","vid.lead":"店開得最多，就一定贏嗎？花 2 分鐘，看懂臺北的早餐地盤戰。","vid.meta":"約 2 分鐘・英文旁白・中英文字幕","agent.faq":"常見問題","nav.faq":"常見問題","an.hint":"點地圖上的行政區或右邊的格子，兩邊會一起標出該區。","an.densTop":"四品牌合計：{a}門市最多（{n} 家）；{b}密度最高（每萬人 {x} 家）。","an.leads":"領先 {n} 區","an.leads0":"沒有領先","team.journey":"一路上學到什麼","team.read":"看自我介紹","team.close":"關閉","team.moved":"學習歷程已移到「團隊」區。"
+    "an.approx":"約略位置（以巷定位）","agent.idle":"<p class=\"ag-hi\">👋 嗨！點一個品牌按鈕，我幫你查最新消息。</p><p class=\"ag-how\">選好之後，我會自動做這三件事：</p><ol class=\"ag-steps\"><li><span aria-hidden=\"true\">🔎</span><b>搜尋</b><small>找出近期新聞</small></li><li><span aria-hidden=\"true\">🧠</span><b>分析</b><small>看看對 Q Burger 有什麼意義</small></li><li><span aria-hidden=\"true\">💬</span><b>回答</b><small>顯示在這裡，並附上來源</small></li></ol>","agent.ask":"想了解哪個品牌？","agent.role":"從 Q Burger 的角度看新聞","vid.hook":"四家早餐店搶臺北，誰在哪一區領先？","vid.kick":"▶ 2 分鐘動畫","vid.lead":"店開得最多，就一定贏嗎？花 2 分鐘，看懂臺北的早餐地盤戰。","vid.cap":"按播放後，字幕會顯示在這裡。","agent.faq":"常見問題","nav.faq":"常見問題","an.hint":"點地圖上的行政區或右邊的格子，兩邊會一起標出該區。","an.densTop":"四品牌合計：{a}門市最多（{n} 家）；{b}密度最高（每萬人 {x} 家）。","an.leads":"領先 {n} 區","an.leads0":"沒有領先","team.journey":"一路上學到什麼","team.read":"看自我介紹","team.close":"關閉","team.moved":"學習歷程已移到「團隊」區。"
   }
 };
 
@@ -163,18 +163,30 @@ function renderContent() {
   if (c.video?.src && v.getAttribute("data-src") !== c.video.src) {
     v.setAttribute("data-src", c.video.src);
     v.innerHTML = `<source src="${esc(c.video.src)}" type="video/mp4">` +
-      (c.video.en_vtt ? `<track kind="subtitles" srclang="en" label="English" src="${esc(c.video.en_vtt)}" ${state.lang === "en" ? "default" : ""}>` : "") +
-      (c.video.zh_vtt ? `<track kind="subtitles" srclang="zh-Hant" label="中文" src="${esc(c.video.zh_vtt)}" ${state.lang === "zh" ? "default" : ""}>` : "");
+      (c.video.en_vtt ? `<track kind="subtitles" srclang="en" label="English" src="${esc(c.video.en_vtt)}">` : "") +
+      (c.video.zh_vtt ? `<track kind="subtitles" srclang="zh-Hant" label="中文" src="${esc(c.video.zh_vtt)}">` : "");
+    for (const tr of v.textTracks) tr.addEventListener("cuechange", showCaption);
     v.load();
-  } else if (v.dataset.lang !== state.lang) {
-    // The site language changed: show the matching subtitles.
-    for (const tr of v.textTracks) tr.mode = tr.language.slice(0, 2) === state.lang ? "showing" : "disabled";
   }
+  if (v.dataset.lang !== state.lang) { $("#vidCap").textContent = t("vid.cap"); setCaptions(); }
   v.dataset.lang = state.lang;
-  $("#videoNote").textContent = loc(c.video?.note) || "";
   $("#footerText").textContent = loc(c.footer);
   $("#scheduleText").textContent = "⏱ " + loc(c.schedule);
 }
+
+// Subtitles sit in a line below the video so they never cover the picture; in full screen the player draws them itself.
+let vidFull = false;
+function setCaptions() {
+  for (const tr of $("#mainVideo").textTracks) tr.mode = tr.language.slice(0, 2) !== state.lang ? "disabled" : vidFull ? "showing" : "hidden";
+  showCaption();
+}
+function showCaption() {
+  const tr = [...$("#mainVideo").textTracks].find((x) => x.language.slice(0, 2) === state.lang), cue = tr?.activeCues?.[0];
+  if (cue) $("#vidCap").textContent = cue.text.replace(/-\n/g, "-").replace(/\s*\n\s*/g, " ");
+}
+document.addEventListener("fullscreenchange", () => { vidFull = document.fullscreenElement === $("#mainVideo"); setCaptions(); });
+$("#mainVideo").addEventListener("webkitbeginfullscreen", () => { vidFull = true; setCaptions(); });
+$("#mainVideo").addEventListener("webkitendfullscreen", () => { vidFull = false; setCaptions(); });
 
 // District tile map: approximate geographic layout of Taipei's 12 districts.
 const LAYOUT = [
