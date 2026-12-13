@@ -1113,5 +1113,159 @@
    "en": "IBS · Year 3",
    "zh": "IBS・三年級"
   }
+ },
+ "rs_similarity": {
+  "cols": [
+   {
+    "en": "App / online ordering",
+    "zh": "App／線上點餐"
+   },
+   {
+    "en": "Franchise / supply chain",
+    "zh": "加盟／供應鏈"
+   },
+   {
+    "en": "Menu / price",
+    "zh": "菜單／價格"
+   },
+   {
+    "en": "Store format",
+    "zh": "店型"
+   }
+  ],
+  "rows": {
+   "qburger": [
+    [
+     "b",
+     {
+      "en": "Own app: orders, points, coupons",
+      "zh": "自有 App：點餐、集點、優惠券"
+     }
+    ],
+    [
+     "b",
+     {
+      "en": "Online training, smart ordering of supplies, refrigerated delivery",
+      "zh": "線上培訓、智能訂貨、低溫配送"
+     }
+    ],
+    [
+     "p",
+     {
+      "en": "No comparable price data",
+      "zh": "沒有可比較的價格資料"
+     }
+    ],
+    [
+     "p",
+     {
+      "en": "No store-format source found",
+      "zh": "沒有找到店型來源"
+     }
+    ]
+   ],
+   "mwd": [
+    [
+     "s",
+     {
+      "en": "Own app with pickup and points",
+      "zh": "自有 App，可到店取餐與集點"
+     }
+    ],
+    [
+     "s",
+     {
+      "en": "Head office supplies and delivers; manager app covers supplies and training",
+      "zh": "總部供貨與配送；店長 App 可訂貨與看教育訓練"
+     }
+    ],
+    [
+     "p",
+     {
+      "en": "No comparable price data",
+      "zh": "沒有可比較的價格資料"
+     }
+    ],
+    [
+     "p",
+     {
+      "en": "Store formats not compared yet",
+      "zh": "店型還沒比較"
+     }
+    ]
+   ],
+   "laya": [
+    [
+     "s",
+     {
+      "en": "Laya NOW pre-order and LINE QR ordering",
+      "zh": "Laya NOW 預約與 LINE 掃碼點餐"
+     }
+    ],
+    [
+     "s",
+     {
+      "en": "Franchise planning and purchasing quality control",
+      "zh": "加盟規劃、品管與採購系統"
+     }
+    ],
+    [
+     "p",
+     {
+      "en": "No comparable price data",
+      "zh": "沒有可比較的價格資料"
+     }
+    ],
+    [
+     "p",
+     {
+      "en": "Two formats; Q Burger's are unknown, so we cannot compare",
+      "zh": "有兩種店型，但不清楚 Q Burger 的店型，無法比較"
+     }
+    ]
+   ],
+   "macc": [
+    [
+     "s",
+     {
+      "en": "LINE membership and online orders, not an own app",
+      "zh": "LINE 會員與線上點餐，不是自有 App"
+     }
+    ],
+    [
+     "s",
+     {
+      "en": "Central kitchen, own logistics, staff training",
+      "zh": "中央廚房、自有物流、教育訓練"
+     }
+    ],
+    [
+     "p",
+     {
+      "en": "No comparable price data",
+      "zh": "沒有可比較的價格資料"
+     }
+    ],
+    [
+     "p",
+     {
+      "en": "Store formats not compared yet",
+      "zh": "店型還沒比較"
+     }
+    ]
+   ]
+  },
+  "ids": [
+   "QB01",
+   "QB02",
+   "MWD01",
+   "LAYA01",
+   "MACC01",
+   "W15-RS01",
+   "W15-RS02",
+   "W15-RS03",
+   "W15-RS04",
+   "W15-RS05"
+  ]
  }
 }

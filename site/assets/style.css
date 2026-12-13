@@ -499,3 +499,7 @@ dialog#bioBox::backdrop{background:rgba(30,22,16,.5);backdrop-filter:blur(3px)}
   .wk>li::before,.wk>li::after{left:25px;width:4px}.wk-card{padding:14px}
   .st-cmp{grid-template-columns:58px repeat(var(--n),minmax(0,1fr));font-size:11px;gap:5px}
 }
+
+.rs-sim{min-width:720px}.rs-sim td{vertical-align:top;font-size:14px;line-height:1.5}
+.rs-tag{display:table;margin-bottom:4px;padding:1px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--surface-2);color:var(--muted)}
+.rs-tag.rs-b{background:var(--accent-soft);color:var(--accent)}.rs-tag.rs-s{background:color-mix(in srgb,var(--macc) 18%,var(--surface));color:var(--macc)}

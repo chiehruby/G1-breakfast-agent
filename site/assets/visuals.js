@@ -202,6 +202,13 @@ function rsTable() {
   return `<div class="table-wrap"><table class="rs-t"><tr><th>${zh ? "品牌" : "Brand"}</th>${M.cols.map((c) => `<th>${esc(loc(c))}</th>`).join("")}</tr>${["qburger", "mwd", "laya", "macc"].map((b) => `<tr><td><b>${esc(bName(b))}</b></td>${M.rows[b].map((x) => `<td>${x.length ? `<span class="chip ok">✓</span>` : `<span class="rs-na">–</span>`}</td>`).join("")}</tr>`).join("")}</table></div><p class="note">${zh ? "✓ ＝公開資料看得到。– ＝我們沒查到，不代表沒有。" : "✓ = seen in public sources. – = we did not find it, which does not mean it is not offered."}</p>${sourceBox([...new Set(Object.values(M.rows).flat(2))])}`;
 }
 
+// Angus's four-dimension resource similarity matrix, folded under the RS table.
+function rsSimilarity() {
+  const M = state.content.rs_similarity, zh = state.lang === "zh"; if (!M) return "";
+  const tag = { b: [zh ? "比較基準" : "Baseline", "rs-b"], s: [zh ? "部分相似" : "Partly similar", "rs-s"], p: [zh ? "待查" : "Pending", "rs-p"] };
+  return `<details><summary>${zh ? "四個面向和 Q Burger 有多像？" : "How similar are they to Q Burger on four dimensions?"}</summary><div class="table-wrap"><table class="rs-sim"><tr><th>${zh ? "品牌" : "Brand"}</th>${M.cols.map((c) => `<th>${esc(loc(c))}</th>`).join("")}</tr>${["qburger", "mwd", "laya", "macc"].map((b) => `<tr><td><b>${esc(bName(b))}</b></td>${M.rows[b].map(([k, x]) => `<td><span class="rs-tag ${tag[k][1]}">${tag[k][0]}</span>${esc(loc(x))}</td>`).join("")}</tr>`).join("")}</table></div><p class="note">${zh ? "三個對手在線上點餐與加盟支援上，都和 Q Burger 部分相似。菜單價格與店型的資料不足，所以不做總排名。" : "All three rivals are partly similar to Q Burger in online ordering and franchise support. We lack data on prices and store formats, so we give no overall ranking."}</p>${sourceBox(M.ids)}</details>`;
+}
+
 // Value Net (Co-opetition, p. 17): customers above, suppliers below, competitors left, complementors right,
 // each joined to Q Burger by a moving line. Picking a player shows why it has that role.
 let vnPick = null;
@@ -371,7 +378,7 @@ function applyVisuals() {
       d.innerHTML = `<summary>${state.lang === "zh" ? "看重疊了哪些行政區" : "See which districts overlap"}</summary>`;
       tw.before(d); d.appendChild(tw); heads[0].insertAdjacentHTML("afterend", chartOverlap());
     }
-    if (rs) { while (rs.nextSibling) rs.nextSibling.remove(); rs.insertAdjacentHTML("afterend", rsTable()); }
+    if (rs) { while (rs.nextSibling) rs.nextSibling.remove(); rs.insertAdjacentHTML("afterend", rsTable() + rsSimilarity()); }
     const hs = [...fw.querySelectorAll("h4")];
     addDef(hs.find((x) => /^MC/.test(x.textContent)), /^MC/); addDef(hs.find((x) => /^RS/.test(x.textContent)), /^RS/);
   }
