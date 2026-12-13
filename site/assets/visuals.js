@@ -162,6 +162,9 @@ function platformView(box) {
   box.innerHTML = `<p class="pl-big">${zh ? "Q Burger 的 App 是<b>銷售通路</b>，還不是<b>平台</b>" : "Q Burger's app is a <b>sales channel</b>, not a <b>platform</b>"}</p>
     ${lane("own", "📱", zh ? "自有 App" : "Own app", zh ? "點餐・集點・優惠券" : "Orders · points · coupons", zh ? "通路" : "Channel", zh ? "我們只看到它賣自己的餐點。好處是可能直接接觸會員。" : "We only see it selling Q Burger's own food. It may give direct contact with members.")}
     ${lane("out", "🛵", "Uber Eats · foodpanda", zh ? "連結很多店家與顧客" : "Link many sellers with customers", zh ? "平台" : "Platform", zh ? "連結外部店家與消費者，較符合平台的定義（Platform Revolution，第 1 章）。" : "They connect outside sellers and buyers, which fits the definition better (Platform Revolution, ch. 1).")}
+    <div class="pl-so"><h4><span class="tag-i">${zh ? "推論" : "Inference"}</span>${zh ? "Q Burger 可以讓兩條路接力" : "Q Burger could connect the two routes"}</h4>
+      <ol>${(zh ? [["🙋", "新顧客", "在外送平台看到 Q Burger"], ["🛵", "第一次點餐", "透過外送平台"], ["📱", "加入 App", "集點、領優惠券"], ["🧡", "變成熟客", "下次直接用 App 點"]] : [["🙋", "New customer", "finds Q Burger on a delivery platform"], ["🛵", "First order", "through the platform"], ["📱", "Joins the app", "for points and coupons"], ["🧡", "Regular", "orders in the app next time"]]).map((x) => `<li><span aria-hidden="true">${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></li>`).join("")}</ol>
+      <p>${zh ? "外送平台可能帶來新顧客，自有 App 適合留住熟客。試行前，要先確認平台規定。" : "Delivery platforms may bring new customers, while the app suits regulars. Check the platforms' rules before trying this."}</p></div>
     <h4 class="pl-h">${zh ? "四個品牌的數位通路" : "Digital channels of the four brands"}</h4>
     <div class="pl-brands">${ch.map(([b, x]) => `<div style="--b:${brandColor(b)}"><b>${esc(bName(b))}</b><span>${x}</span></div>`).join("")}</div>
     <p class="note">${zh ? "我們沒有 App 使用率、資料權利與平台抽成的資料。foodpanda 的來源只看到臺北以外的門市。" : "We have no data on app usage, data rights or platform commission. Our foodpanda sources show only stores outside Taipei."}</p>${sourceBox(ids)}`;
@@ -174,28 +177,29 @@ function positionMap() {
   const total = (b) => Object.values(s[b] || {}).reduce((a, r) => a + (r.count || 0), 0);
   const pts = ["mwd", "laya", "macc"].map((b) => ({ b, lower: Object.values(s[b]).some((r) => r.coverage !== "complete"), n: total(b),
     mc: Object.keys(s.qburger).filter((d) => s.qburger[d].count > 0 && (s[b][d]?.count || 0) > 0).length, rs: qb.filter((q, i) => q && M.rows[b][i].length).length }));
-  const W = 640, H = 400, L = 62, R = 24, T = 26, B = 58, X = (v) => L + (v / (nCap + 0.5)) * (W - L - R), Y = (v) => H - B - (v / 14.5) * (H - T - B);
-  const mx = X(nCap / 2), my = Y(6);
-  const q = (x, y, txt, a = "start") => `<text x="${x}" y="${y}" text-anchor="${a}" class="pm-q">${esc(txt)}</text>`;
-  let g = `<svg viewBox="0 0 ${W} ${H}" class="pm" role="img" aria-label="${esc(zh ? "MC 與 RS 座標圖" : "MC and RS position map")}"><rect x="${mx}" y="${T}" width="${W - R - mx}" height="${my - T}" class="pm-hot"></rect>
-    <line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" class="pm-ax"></line><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" class="pm-ax"></line>
-    <line x1="${mx}" y1="${T}" x2="${mx}" y2="${H - B}" class="pm-mid"></line><line x1="${L}" y1="${my}" x2="${W - R}" y2="${my}" class="pm-mid"></line>`;
-  for (let i = 0; i <= nCap; i++) g += `<text x="${X(i)}" y="${H - B + 18}" text-anchor="middle" class="vz-val">${i}</text>`;
-  for (const i of [0, 3, 6, 9, 12]) g += `<text x="${L - 8}" y="${Y(i) + 4}" text-anchor="end" class="vz-val">${i}</text>`;
-  g += `<text x="${(L + W - R) / 2}" y="${H - 12}" text-anchor="middle" class="pm-t">${esc(zh ? "RS 資源相似 → 和 Q Burger 相同的公開服務（項）" : "RS → public services shared with Q Burger")}</text>
-    <text transform="translate(16 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" class="pm-t">${esc(zh ? "MC 市場重疊 → 共同行政區（區）" : "MC → shared districts")}</text>`;
-  g += q(W - R - 8, my - 10, zh ? "市場和資源都相近：最直接的對手" : "Similar markets and resources: most direct rival", "end") + q(L + 10, my - 10, zh ? "市場相同、資源不同" : "Same markets, different resources") + q(L + 10, H - B - 10, zh ? "直接競爭較少" : "Less direct competition") + q(W - R - 8, H - B - 10, zh ? "資源相似、市場不同" : "Similar resources, different markets", "end");
+  // Four zones on full axes, with Q Burger as the target in the top right corner.
+  const W = 960, H = 570, L = 78, R = 14, T = 12, B = 66, y0 = H - B, cx = 884, cy = 76;
+  const X = (v) => L + v * 229, Y = (v) => y0 - v * 32.3, mx = X(nCap / 2), my = Y(6);
+  const zone = (x, y, w, h2, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h2}" class="pm-z ${c}"></rect>`;
+  const lab = (x, y, a, b, c = "") => `<text x="${x}" y="${y}" class="pm-zt ${c}">${esc(a)}</text><text x="${x}" y="${y + 19}" class="pm-zs">${esc(b)}</text>`;
+  let g = `<svg viewBox="0 0 ${W} ${H}" class="pm pm-wide" role="img" aria-label="${esc(zh ? "座標圖：對手離 Q Burger 越近，競爭越直接" : "Map: the closer a rival is to Q Burger, the more direct the competition")}"><defs><clipPath id="pmC"><circle r="31"></circle></clipPath></defs>
+    ${zone(L, T, mx - L - 3, my - T - 3, "a")}${zone(mx + 3, T, W - R - mx - 3, my - T - 3, "hot")}${zone(L, my + 3, mx - L - 3, y0 - my - 3, "c")}${zone(mx + 3, my + 3, W - R - mx - 3, y0 - my - 3, "a")}`;
+  g += zh ? lab(L + 18, my - 40, "市場相同、資源不同", "很多區都有對方的店，但服務不同") + lab(mx + 22, my - 40, "市場和資源都相近", "最直接的對手都在這一格", "on") + lab(L + 18, y0 - 36, "直接競爭較少", "很少在同一區開店，服務也不同") + lab(mx + 22, y0 - 36, "資源相似、市場不同", "服務很像，但很少在同一區開店")
+    : lab(L + 18, my - 40, "Same markets, different resources", "They meet often but offer different services") + lab(mx + 22, my - 40, "Similar markets and resources", "The most direct rivals are in this zone", "on") + lab(L + 18, y0 - 36, "Less direct competition", "They rarely meet and offer different services") + lab(mx + 22, y0 - 36, "Similar resources, different markets", "Alike, but they rarely meet");
+  for (let v = 0; v <= nCap; v++) g += `<text x="${X(v)}" y="${y0 + 22}" text-anchor="middle" class="pm-tick">${v}</text>`;
+  for (const v of [0, 3, 6, 9, 12]) g += `<text x="${L - 9}" y="${Y(v) + 5}" text-anchor="end" class="pm-tick">${v}</text>`;
+  g += `<text x="${(L + W - R) / 2}" y="${H - 10}" text-anchor="middle" class="pm-t">${zh ? "RS 資源相似：和 Q Burger 相同的服務項數 →" : "RS: services in common with Q Burger →"}</text><text transform="translate(18 ${(T + y0) / 2}) rotate(-90)" text-anchor="middle" class="pm-t">${zh ? "MC 市場重疊：和 Q Burger 都有門市的行政區數 →" : "MC: districts in common with Q Burger →"}</text>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="52" class="pm-qb"></circle><image href="assets/qburger-logo.svg" x="${cx - 34}" y="${cy - 27}" width="68" height="54"><title>Q Burger</title></image>`;
+  const art = { mwd: `<circle r="31" fill="#1f5fa8"></circle><svg x="-29" y="-21" width="58" height="42" viewBox="0 4 172 130" preserveAspectRatio="xMidYMid meet"><image href="assets/logo-mwd.png" width="385" height="138"></image></svg>`, laya: `<circle r="31" fill="#fff"></circle><image href="assets/logo-laya.png" x="-24" y="-24" width="48" height="48"></image>`, macc: `<circle r="31" fill="#e8430e"></circle><image href="assets/logo-macc.png" x="-33" y="-33" width="66" height="66" clip-path="url(#pmC)"></image>` };
   for (const p of pts) {
-    const r = 6 + Math.sqrt(p.n) * 1.15, top = p.rs === nCap, lx = top ? X(p.rs) : X(p.rs) - r - 7, dy = top ? -r - 14 : p.b === "macc" ? 14 : 2;
-    g += `<g class="pm-dot"><title>${esc(bName(p.b))}: MC ${p.lower ? "≥" : ""}${p.mc}, RS ${p.rs}</title><circle cx="${X(p.rs)}" cy="${Y(p.mc)}" r="${r}" fill="${brandColor(p.b)}"></circle><text x="${lx}" y="${Y(p.mc) + dy}" text-anchor="${top ? "middle" : "end"}" class="pm-n">${esc(bName(p.b))} <tspan class="vz-val">MC ${p.lower ? "≥" : ""}${p.mc} · RS ${p.rs}</tspan></text></g>`;
+    const near = p.rs === nCap, x = X(p.rs), y = Y(p.mc), low = p.b === "macc", col = brandColor(p.b);
+    const lx = near ? x : x - 56, ly = near ? y : y + (low ? 24 : -14), tx = near ? x : x + 18, ty = near ? y + 54 : y + (low ? 30 : -8);
+    const sub = zh ? `${p.lower ? "至少 " : ""}${p.mc} 區・${p.rs} 項服務相同` : `${p.lower ? "≥" : ""}${p.mc} districts · ${p.rs} services`;
+    g += `<g class="pm-dot"><title>${esc(bName(p.b))}: MC ${p.lower ? "≥" : ""}${p.mc}, RS ${p.rs}</title>${near ? "" : `<line x1="${lx}" y1="${ly}" x2="${x}" y2="${y}" style="stroke:${col};stroke-width:3"></line><circle cx="${x}" cy="${y}" r="9" fill="${col}"></circle>`}<g transform="translate(${lx} ${ly})">${art[p.b]}<circle r="32" style="fill:none;stroke:${col};stroke-width:4"></circle></g><text x="${tx}" y="${ty}" text-anchor="${near ? "middle" : "start"}" class="pm-n">${esc(bName(p.b))}</text><text x="${tx}" y="${ty + 18}" text-anchor="${near ? "middle" : "start"}" class="pm-s">${esc(sub)}</text>${near ? `<g class="pm-call" style="fill:${col}"><path d="M${x - 84} ${y - 46}L${x - 60} ${y - 62}L${x - 27} ${y - 19}Z"></path><rect x="${x - 190}" y="${y - 70}" width="134" height="30" rx="15"></rect><text x="${x - 123}" y="${y - 50}" text-anchor="middle" class="pm-bt">${zh ? "最直接的對手" : "Most direct rival"}</text></g>` : ""}</g>`;
   }
-  // Q Burger is the baseline: all 12 districts and all of its own services.
-  const qx = X(nCap), qy = Y(12), qr = 6 + Math.sqrt(total("mwd")) * 1.15 + 6;
-  g = g.replace('<g class="pm-dot">', () => pts.filter((p) => p.mc !== 12 || p.rs !== nCap).map((p) => `<line x1="${X(p.rs)}" y1="${Y(p.mc)}" x2="${qx - qr}" y2="${qy}" class="pm-link"></line>`).join("") + '<g class="pm-dot">');
-  g += `<g><title>Q Burger</title><circle cx="${qx}" cy="${qy}" r="${qr}" class="pm-qb"></circle><text x="${qx}" y="${qy + qr + 17}" text-anchor="middle" class="pm-n pm-qn">Q Burger <tspan class="vz-val">${zh ? "比較基準" : "baseline"}</tspan></text></g>`;
-  return `<figure class="vz-fig pm-fig"><figcaption>${zh ? "誰是 Q Burger 最直接的對手？" : "Which rival competes most directly with Q Burger?"}</figcaption>${g}</svg>
-    <p><b>${zh ? "看圖重點：" : "What it shows: "}</b>${zh ? "橘色圈是 Q Burger，離它越近，越可能直接競爭。麥味登就在圈裡：12 區都和 Q Burger 重疊，Q Burger 公開的 3 項服務它也都有。" : "The orange ring is Q Burger. The closer a rival is, the more direct the competition may be. My Warm Day sits inside the ring: it meets Q Burger in all 12 districts and offers all three services that Q Burger publishes."}</p>
-    <p class="note">${zh ? "圓越大，門市越多。RS 只計算公開資料看得到的服務：自有 App 點餐、集點／優惠、加盟支援。沒看到不代表沒有，所以這不是 Chen（1996）的正式分數。早安美芝城的市場重疊是下限。" : "Bigger circles mean more stores. RS counts only services seen in public sources: own app ordering, points or coupons, and franchise support. Not seen does not mean not offered, so these are not Chen's (1996) scores. Good Morning MACC's overlap is a lower bound."}</p></figure>`;
+  return `<figure class="vz-fig pm-fig"><figcaption>${zh ? "誰離 Q Burger 最近？越近，競爭越直接" : "Who is closest to Q Burger? Closer means more direct competition"}</figcaption><div class="pm-scroll">${g}</svg></div>
+    <p><b>${zh ? "看圖重點：" : "What it shows: "}</b>${zh ? "三家對手都在「市場和資源都相近」這一格，麥味登離 Q Burger 最近：12 區都有店，Q Burger 公開的 3 項服務它也都有。" : "All three rivals are in the zone with similar markets and resources. My Warm Day is closest to Q Burger: it has stores in all 12 districts and offers all three services that Q Burger publishes."}</p>
+    <p class="note">${zh ? "服務只算公開資料看得到的三項：自有 App 點餐、集點／優惠、加盟支援。沒看到不代表沒有，所以這不是 Chen（1996）的正式分數。早安美芝城的區數是下限。各品牌標誌屬於其所有人，這裡只用來辨識品牌。" : "We count three services seen in public sources: own app ordering, points or coupons, and franchise support. Not seen does not mean not offered, so these are not Chen's (1996) scores. Good Morning MACC's district count is a lower bound. Logos belong to their owners and are used here only to identify the brands."}</p></figure>`;
 }
 function rsTable() {
   const M = state.content.rs_matrix, zh = state.lang === "zh"; if (!M) return "";
@@ -374,6 +378,7 @@ function applyVisuals() {
     const heads = [...fw.querySelectorAll("h4")], rs = heads.find((x) => /^RS/.test(x.textContent));
     if (heads[0]) {
       heads[0].insertAdjacentHTML("beforebegin", positionMap());
+      const ps = document.querySelector(".pm-scroll"); if (ps) { const go = () => { ps.scrollLeft = ps.scrollWidth; }; go(); if ("ResizeObserver" in window) new ResizeObserver(go).observe(ps); }
       const tw = heads[0].nextElementSibling, d = document.createElement("details");
       d.innerHTML = `<summary>${state.lang === "zh" ? "看重疊了哪些行政區" : "See which districts overlap"}</summary>`;
       tw.before(d); d.appendChild(tw); heads[0].insertAdjacentHTML("afterend", chartOverlap());

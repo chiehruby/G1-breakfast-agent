@@ -6,7 +6,7 @@
 <title>Breakfast Atlas · G1</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
-<link rel="stylesheet" href="assets/style.css?v=1213d">
+<link rel="stylesheet" href="assets/style.css?v=1213p">
 </head>
 <body>
 <header class="topbar">
@@ -53,13 +53,12 @@
   </section>
 
   <section id="video">
-    <div class="sec-head"><div><span class="kicker">01</span><h2 data-i18n="nav.video">Project video</h2></div></div>
-    <video id="mainVideo" controls preload="metadata" playsinline></video>
-    <p id="videoNote" class="note"></p>
+    <div class="vid-head"><span class="kicker" data-i18n="vid.kick">▶ 2-minute animation</span><h2 data-i18n="vid.hook"></h2><p data-i18n="vid.lead"></p></div>
+    <div class="vid"><video id="mainVideo" controls preload="metadata" playsinline></video><p class="note"><span data-i18n="vid.meta"></span> <span id="videoNote"></span></p></div>
   </section>
 
   <section id="analysis">
-    <div class="sec-head"><div><span class="kicker">02</span><h2 data-i18n="nav.analysis">Analysis</h2></div>
+    <div class="sec-head"><div><span class="kicker">01</span><h2 data-i18n="nav.analysis">Analysis</h2></div>
       <button class="speak" data-speak="analysis" data-i18n="ui.listen">🔊 Listen</button></div>
     <details class="theory"><summary data-i18n="th.label">Theory behind this section</summary><p data-i18n-html="th.analysis"></p></details>
     <div class="map-insight" id="mapInsight"></div>
@@ -98,18 +97,22 @@
   </section>
 
   <section id="agent">
-    <div class="sec-head"><div><span class="kicker">03</span><h2 data-i18n="nav.agent">Ask the Agent</h2></div></div>
+    <div class="sec-head"><div><span class="kicker">02</span><h2 data-i18n="nav.agent">Ask the Agent</h2></div></div>
     <div class="agent-box">
-      <div class="panel">
-        <p style="margin-top:0" data-i18n="agent.intro">Pick a brand. The Agent searches the latest news, analyses it for Q Burger, and shows the answer here. Answers are not saved.</p>
-        <div id="agentBrands" class="chips"></div>
+      <div class="panel ag-side">
+        <h3 data-i18n="agent.ask">Which brand do you want to know about?</h3>
+        <div id="agentBrands" class="ag-brands"></div>
+        <p class="note" data-i18n="agent.intro"></p>
       </div>
-      <div id="agentOut" class="panel agent-out" aria-live="polite"><p class="note" data-i18n="agent.idle">The answer will appear here.</p></div>
+      <div class="ag-win">
+        <div class="ag-bar"><span class="ag-face" aria-hidden="true">🤖</span><b>Breakfast Agent</b><small data-i18n="agent.role">News seen from Q Burger's side</small></div>
+        <div id="agentOut" class="agent-out" aria-live="polite"><div class="ag-idle" data-i18n-html="agent.idle"></div></div>
+      </div>
     </div>
   </section>
 
   <section id="reports">
-    <div class="sec-head"><div><span class="kicker">04</span><h2 data-i18n="nav.reports">Weekly reports</h2></div></div>
+    <div class="sec-head"><div><span class="kicker">03</span><h2 data-i18n="nav.reports">Weekly reports</h2></div></div>
     <p><span class="schedule" id="scheduleText"></span></p>
     <p class="note" data-i18n="rep.note">Each run is saved as a new report. Older reports are never overwritten.</p>
     <div id="reportList" class="report-list"></div>
@@ -117,21 +120,21 @@
   </section>
 
   <section id="insights">
-    <div class="sec-head"><div><span class="kicker">05</span><h2 data-i18n="nav.insights">Business insights</h2></div>
+    <div class="sec-head"><div><span class="kicker">04</span><h2 data-i18n="nav.insights">Business insights</h2></div>
       <button class="speak" data-speak="insights" data-i18n="ui.listen">🔊 Listen</button></div>
     <details class="theory"><summary data-i18n="th.label">Theory behind this section</summary><p data-i18n-html="th.insights"></p></details>
     <ul id="insightList" class="panel"></ul>
   </section>
 
   <section id="conclusion">
-    <div class="sec-head"><div><span class="kicker">06</span><h2 data-i18n="nav.conclusion">Conclusion</h2></div>
+    <div class="sec-head"><div><span class="kicker">05</span><h2 data-i18n="nav.conclusion">Conclusion</h2></div>
       <button class="speak" data-speak="conclusion" data-i18n="ui.listen">🔊 Listen</button></div>
     <details class="theory"><summary data-i18n="th.label">Theory behind this section</summary><p data-i18n-html="th.conclusion"></p></details>
     <div id="conclusionText" class="panel"></div>
   </section>
 
   <section id="team">
-    <div class="sec-head"><div><span class="kicker">07</span><h2 data-i18n="nav.team">Team</h2></div>
+    <div class="sec-head"><div><span class="kicker">06</span><h2 data-i18n="nav.team">Team</h2></div>
       <button class="speak" data-speak="team" data-i18n="ui.listen">🔊 Listen</button></div>
     <div id="teamGrid" class="cards team"></div>
     <h3 data-i18n="team.collab">How we worked together</h3>
@@ -140,19 +143,19 @@
   </section>
 
   <section id="appendix">
-    <div class="sec-head"><div><span class="kicker">08</span><h2 data-i18n="nav.appendix">Appendices</h2></div></div>
+    <div class="sec-head"><div><span class="kicker">07</span><h2 data-i18n="nav.appendix">Appendices</h2></div></div>
     <details><summary data-i18n="ap.ai">A. AI-use disclosure</summary><div id="apAI"></div></details>
     <details><summary data-i18n="ap.src">B. Data sources and credits</summary><div id="apSrc"></div><div id="evidenceBox"></div></details>
     <details><summary data-i18n="ap.learn">C. Learning journey</summary><div id="apLearn"></div></details>
   </section>
 
   <section id="glossary">
-    <div class="sec-head"><div><span class="kicker">09</span><h2 data-i18n="nav.glossary">Glossary</h2></div></div>
+    <div class="sec-head"><div><span class="kicker">08</span><h2 data-i18n="nav.glossary">Glossary</h2></div></div>
     <dl id="glossaryList"></dl>
   </section>
 
   <section id="faq">
-    <div class="sec-head"><div><span class="kicker">10</span><h2 data-i18n="agent.faq">Frequently asked questions</h2></div></div>
+    <div class="sec-head"><div><span class="kicker">09</span><h2 data-i18n="agent.faq">Frequently asked questions</h2></div></div>
     <div id="agentFaq"></div>
   </section>
 </main>
@@ -165,8 +168,8 @@
 <dialog id="bioBox" aria-labelledby="bioName"></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
-<script src="assets/app.js?v=1213d"></script>
-<script src="assets/visuals.js?v=1213d"></script>
+<script src="assets/app.js?v=1213p"></script>
+<script src="assets/visuals.js?v=1213p"></script>
 <button id="toTop" class="to-top" hidden aria-label="Back to top">↑</button>
 </body>
 </html>

@@ -16,7 +16,7 @@ const UI = {
     "ui.listen":"🔊 Listen","ui.stop":"■ Stop","team.collab":"How we worked together",
     "an.map":"District competition map","an.metric":"Show","an.mapnote":"Colour = stores per 10,000 residents. ≥ = lower bound (partial list). Grey = no data.",
     "an.platform":"Platform strategy","an.bonus":"(bonus)","an.all":"All four brands",
-    "agent.intro":`Pick a brand. The Agent searches the latest news, analyses it for Q Burger, and shows the answer here. Answers are not saved. Live responses may be intermittent and can occasionally time out. The maximum wait is ${CONFIG.AGENT_TIMEOUT_MS / 1000} seconds.`,
+    "agent.intro":`Answers are not saved. Live responses can be unstable and sometimes time out. The longest wait is ${CONFIG.AGENT_TIMEOUT_MS / 1000} seconds.`,
     "agent.district":"Or pick a district:","agent.pick":"— choose —","agent.searching":`Searching the latest news and analysing… (up to ${CONFIG.AGENT_TIMEOUT_MS / 1000} seconds)`,
     "agent.fallback":"The live Agent is not available right now. Showing the latest weekly report instead.",
     "agent.live":"AI live analysis, not checked by the team.","agent.sources":"Sources",
@@ -34,7 +34,7 @@ const UI = {
     "an.boundaryNote":"District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">Township boundary (TWD97 lat/lon), MOI Land Surveying and Mapping Center (data.gov.tw #7441)</a> · License: <a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">Open Government Data License, version 1.0</a>.",
     "an.boundaryAttr":"District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">MOI NLSC (data.gov.tw #7441)</a> · <a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">OGDL v1.0</a>",
     "footer.credit":"© 2026 CDPS G1 · Map data © OpenStreetMap contributors · District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">MOI NLSC (data.gov.tw #7441)</a> (<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">Open Government Data License, v1.0</a>)",
-    "an.approx":"approximate location (lane)","agent.idle":"The answer will appear here.","agent.faq":"Frequently asked questions","nav.faq":"FAQ","an.hint":"Click a district on the map or in the grid to highlight it in both.","an.densTop":"Most stores across the four brands: {a} ({n}). Highest density: {b} ({x} per 10,000 residents).","an.leads":"leads {n}","an.leads0":"leads none","team.journey":"What we learned along the way","team.read":"Read my intro","team.close":"Close","team.moved":"The learning journey is now in the Team section."
+    "an.approx":"approximate location (lane)","agent.idle":"<p class=\"ag-hi\">👋 Hi! Press a brand button and I will look up its latest news.</p><p class=\"ag-how\">After you choose, I do three things for you:</p><ol class=\"ag-steps\"><li><span aria-hidden=\"true\">🔎</span><b>Search</b><small>I find recent news</small></li><li><span aria-hidden=\"true\">🧠</span><b>Analyse</b><small>I ask what it means for Q Burger</small></li><li><span aria-hidden=\"true\">💬</span><b>Answer</b><small>You read it here, with sources</small></li></ol>","agent.ask":"Which brand do you want to know about?","agent.role":"News seen from Q Burger's side","vid.hook":"Four breakfast chains, one city. Who leads where in Taipei?","vid.kick":"▶ 2-minute animation","vid.lead":"Does the chain with the most stores always win? Take 2 minutes to see how Taipei's breakfast map is divided.","vid.meta":"About 2 minutes · English narration · English and Chinese subtitles","agent.faq":"Frequently asked questions","nav.faq":"FAQ","an.hint":"Click a district on the map or in the grid to highlight it in both.","an.densTop":"Most stores across the four brands: {a} ({n}). Highest density: {b} ({x} per 10,000 residents).","an.leads":"leads {n}","an.leads0":"leads none","team.journey":"What we learned along the way","team.read":"Read my intro","team.close":"Close","team.moved":"The learning journey is now in the Team section."
   },
   zh: {
     "ui.more":"看更多","an.lowerBound":"早安美芝城的清單不完整，家數是下限（≥）。","map.pins":"{t} 家（地圖 {n} 點）","an.frameworks":"策略框架：PARTS · AMC · MC/RS · 平台策略","an.fullTable":"完整比較表（48 列）","ui.less":"收起",
@@ -46,7 +46,7 @@ const UI = {
     "ui.listen":"🔊 語音導覽","ui.stop":"■ 停止","team.collab":"我們如何合作",
     "an.map":"行政區競爭地圖","an.metric":"顯示","an.mapnote":"顏色＝每萬人店數。灰色＝資料未齊。",
     "an.platform":"平台策略","an.bonus":"（加分）","an.all":"四品牌合計",
-    "agent.intro":`選一個品牌，Agent 會即時搜尋最新新聞，從 Q Burger 的角度分析並顯示在這裡。結果不會存檔。即時回應目前不太穩定，偶爾可能逾時。等待上限為 ${CONFIG.AGENT_TIMEOUT_MS / 1000} 秒。`,
+    "agent.intro":`結果不會存檔。即時回應目前不太穩定，偶爾可能逾時。最多等待 ${CONFIG.AGENT_TIMEOUT_MS / 1000} 秒。`,
     "agent.district":"或選一個行政區：","agent.pick":"— 請選擇 —","agent.searching":`正在搜尋最新新聞並分析…（等待上限為 ${CONFIG.AGENT_TIMEOUT_MS / 1000} 秒）`,
     "agent.fallback":"即時 Agent 目前無法使用，改顯示最新一期週報。",
     "agent.live":"AI 即時分析，未經組員查核。","agent.sources":"來源",
@@ -64,7 +64,7 @@ const UI = {
     "an.boundaryNote":"行政區界線來源：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心「鄉鎮市區界線(TWD97經緯度)」（data.gov.tw #7441）</a>・授權：<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>。",
     "an.boundaryAttr":"行政區界線：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心（data.gov.tw #7441）</a>・<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>",
     "footer.credit":"© 2026 CDPS G1 · 地圖底圖 © OpenStreetMap 貢獻者 · 行政區界線：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心（data.gov.tw #7441）</a>（<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>）",
-    "an.approx":"約略位置（以巷定位）","agent.idle":"回答會顯示在這裡。","agent.faq":"常見問題","nav.faq":"常見問題","an.hint":"點地圖上的行政區或右邊的格子，兩邊會一起標出該區。","an.densTop":"四品牌合計：{a}門市最多（{n} 家）；{b}密度最高（每萬人 {x} 家）。","an.leads":"領先 {n} 區","an.leads0":"沒有領先","team.journey":"一路上學到什麼","team.read":"看自我介紹","team.close":"關閉","team.moved":"學習歷程已移到「團隊」區。"
+    "an.approx":"約略位置（以巷定位）","agent.idle":"<p class=\"ag-hi\">👋 嗨！點一個品牌按鈕，我幫你查最新消息。</p><p class=\"ag-how\">選好之後，我會自動做這三件事：</p><ol class=\"ag-steps\"><li><span aria-hidden=\"true\">🔎</span><b>搜尋</b><small>找出近期新聞</small></li><li><span aria-hidden=\"true\">🧠</span><b>分析</b><small>看看對 Q Burger 有什麼意義</small></li><li><span aria-hidden=\"true\">💬</span><b>回答</b><small>顯示在這裡，並附上來源</small></li></ol>","agent.ask":"想了解哪個品牌？","agent.role":"從 Q Burger 的角度看新聞","vid.hook":"四家早餐店搶臺北，誰在哪一區領先？","vid.kick":"▶ 2 分鐘動畫","vid.lead":"店開得最多，就一定贏嗎？花 2 分鐘，看懂臺北的早餐地盤戰。","vid.meta":"約 2 分鐘・英文旁白・中英文字幕","agent.faq":"常見問題","nav.faq":"常見問題","an.hint":"點地圖上的行政區或右邊的格子，兩邊會一起標出該區。","an.densTop":"四品牌合計：{a}門市最多（{n} 家）；{b}密度最高（每萬人 {x} 家）。","an.leads":"領先 {n} 區","an.leads0":"沒有領先","team.journey":"一路上學到什麼","team.read":"看自我介紹","team.close":"關閉","team.moved":"學習歷程已移到「團隊」區。"
   }
 };
 
@@ -309,7 +309,7 @@ function renderMap() {
     $("#rsTable").innerHTML = `<tr><th>${t("tbl.brand")}</th>${d.rs.cols.map((c) => `<th>${esc(loc(c))}</th>`).join("")}</tr>` +
       d.rs.rows.map((r) => `<tr><td>${esc(loc(r.brand))}</td>${r.vals.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("");
   }
-  $("#agentBrands").innerHTML = d.brands.map((b) => `<button data-brand="${esc(b.id)}">${esc(loc(b.name))}</button>`).join("");
+  $("#agentBrands").innerHTML = d.brands.map((b) => `<button data-brand="${esc(b.id)}" style="--b:${brandColor(b.id)}"><i aria-hidden="true"></i>${esc(loc(b.name))}</button>`).join("");
 }
 
 // ---------- reports ----------
