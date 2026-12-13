@@ -6,7 +6,7 @@
 <title>Breakfast Atlas · G1</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=1213b">
 </head>
 <body>
 <header class="topbar">
@@ -22,6 +22,7 @@
     <a href="#team" data-i18n="nav.team">Team</a>
     <a href="#appendix" data-i18n="nav.appendix">Appendix</a>
     <a href="#glossary" data-i18n="nav.glossary">Glossary</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
   </nav>
   <div class="tools">
     <button id="langBtn" aria-label="Switch language">中文</button>
@@ -36,7 +37,7 @@
       <h1 data-i18n-html="home.title">Who rules <span class="hl">Taipei's breakfast</span>?</h1>
       <p class="q-label" data-i18n="home.q">Research question</p>
       <p class="lead" data-i18n="home.lead">Where does Q Burger lead, and where is it under threat, against three rival chains across Taipei's 12 districts?</p>
-      <p class="answer" id="homeAnswer"></p>
+      <div class="answer" id="homeAnswer"></div>
       <div class="cta">
         <a class="btn primary" href="#analysis" data-i18n="home.cta1">Explore the map</a>
         <a class="btn" href="#video" data-i18n="home.cta3">Watch the 2-min video</a>
@@ -61,9 +62,10 @@
     <div class="sec-head"><div><span class="kicker">02</span><h2 data-i18n="nav.analysis">Analysis</h2></div>
       <button class="speak" data-speak="analysis" data-i18n="ui.listen">🔊 Listen</button></div>
     <details class="theory"><summary data-i18n="th.label">Theory behind this section</summary><p data-i18n-html="th.analysis"></p></details>
-    <p class="map-insight" id="mapInsight"></p>
+    <div class="map-insight" id="mapInsight"></div>
     <div class="panel brand-panel"><h3 style="margin-top:0" data-i18n="home.cardTitle">Stores in Taipei by brand</h3><div id="brandBars"></div><p class="note" id="brandBarsNote"></p><span hidden id="statStores"></span><span hidden id="statReports"></span></div>
     <h3 data-i18n="an.storeMap">Where the stores are</h3>
+    <p class="map-hint" data-i18n="an.hint"></p>
     <div id="brandChips" class="chips" role="group" aria-label="Brands"></div>
     <div class="map-grid">
       <div id="storeMap"></div>
@@ -74,6 +76,7 @@
           <select id="brandSel"></select>
         </div>
         <p class="note" data-i18n="an.densNote"></p>
+        <p id="densTop" class="dens-top"></p>
         <div id="districtMap" class="dmap" role="img" aria-label="Taipei districts"></div>
         <div class="legend lead-legend" id="leadLegend"></div>
         <div class="legend" id="densLegend"><span data-i18n="an.low">low</span><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i><span data-i18n="an.high">high</span><i style="background:var(--c0);margin-left:8px"></i><span data-i18n="an.na">no data</span></div>
@@ -103,8 +106,6 @@
       </div>
       <div id="agentOut" class="panel agent-out" aria-live="polite"><p class="note" data-i18n="agent.idle">The answer will appear here.</p></div>
     </div>
-    <h3 data-i18n="agent.faq">Frequently asked questions</h3>
-    <div id="agentFaq"></div>
   </section>
 
   <section id="reports">
@@ -134,7 +135,8 @@
       <button class="speak" data-speak="team" data-i18n="ui.listen">🔊 Listen</button></div>
     <div id="teamGrid" class="cards team"></div>
     <h3 data-i18n="team.collab">How we worked together</h3>
-    <div id="collabText" class="panel"></div>
+    <div id="collabText"></div>
+    <div id="collabFlow"></div>
   </section>
 
   <section id="appendix">
@@ -148,6 +150,11 @@
     <div class="sec-head"><div><span class="kicker">09</span><h2 data-i18n="nav.glossary">Glossary</h2></div></div>
     <dl id="glossaryList"></dl>
   </section>
+
+  <section id="faq">
+    <div class="sec-head"><div><span class="kicker">10</span><h2 data-i18n="agent.faq">Frequently asked questions</h2></div></div>
+    <div id="agentFaq"></div>
+  </section>
 </main>
 
 <footer>
@@ -155,10 +162,11 @@
   <p class="note" data-i18n-html="footer.credit">© 2026 CDPS G1 · Map data © OpenStreetMap contributors · District boundaries: <a href="https://data.gov.tw/dataset/7441" target="_blank" rel="noopener">MOI NLSC (data.gov.tw #7441)</a> (<a href="https://data.gov.tw/licenses" target="_blank" rel="noopener">Open Government Data License, v1.0</a>)</p>
 </footer>
 
+<dialog id="bioBox" aria-labelledby="bioName"></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
-<script src="assets/app.js"></script>
-<script src="assets/visuals.js"></script>
+<script src="assets/app.js?v=1213b"></script>
+<script src="assets/visuals.js?v=1213b"></script>
 <button id="toTop" class="to-top" hidden aria-label="Back to top">↑</button>
 </body>
 </html>

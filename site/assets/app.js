@@ -21,7 +21,7 @@ const UI = {
     "agent.fallback":"The live Agent is not available right now. Showing the latest weekly report instead.",
     "agent.live":"AI live analysis, not checked by the team.","agent.sources":"Sources",
     "rep.note":"Each run is saved as a new report. Older reports are never overwritten.","rep.period":"Reporting period","rep.run":"Run date",
-    "rep.pick":"Choose a week","rep.src":"Source","rep.runTbd":"to be confirmed","rep.backfill":"Backfill","rep.scheduled":"Scheduled","rep.none":"No reports yet.","rep.qb":"What it means for Q Burger","rep.events":"Events",
+    "rep.pick":"Choose a week","rep.src":"Source","rep.runTbd":"to be confirmed","rep.backfill":"Backfill","rep.scheduled":"Scheduled","rep.none":"No reports yet.","rep.qb":"What it means for Q Burger","rep.adv":"Q Burger could consider (inference)","rep.events":"Events",
     "ap.ai":"A. AI-use disclosure","ap.src":"B. Data sources and credits","ap.learn":"C. Learning journey",
     "tbl.district":"District","tbl.pop":"Population (people)","tbl.brand":"Brand","tbl.stores":"Stores (count)","tbl.density":"Stores per 10,000 people","tbl.cov":"Data completeness",
     "ph":"Placeholder",
@@ -34,7 +34,7 @@ const UI = {
     "an.boundaryNote":"District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">Township boundary (TWD97 lat/lon), MOI Land Surveying and Mapping Center (data.gov.tw #7441)</a> · License: <a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">Open Government Data License, version 1.0</a>.",
     "an.boundaryAttr":"District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">MOI NLSC (data.gov.tw #7441)</a> · <a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">OGDL v1.0</a>",
     "footer.credit":"© 2026 CDPS G1 · Map data © OpenStreetMap contributors · District boundaries: <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">MOI NLSC (data.gov.tw #7441)</a> (<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">Open Government Data License, v1.0</a>)",
-    "an.approx":"approximate location (lane)","agent.idle":"The answer will appear here.","agent.faq":"Frequently asked questions"
+    "an.approx":"approximate location (lane)","agent.idle":"The answer will appear here.","agent.faq":"Frequently asked questions","nav.faq":"FAQ","an.hint":"Click a district on the map or in the grid to highlight it in both.","an.densTop":"Most stores across the four brands: {a} ({n}). Highest density: {b} ({x} per 10,000 residents).","an.leads":"leads {n}","an.leads0":"leads none","team.journey":"What we learned along the way","team.read":"Read my intro","team.close":"Close","team.moved":"The learning journey is now in the Team section."
   },
   zh: {
     "ui.more":"看更多","an.lowerBound":"早安美芝城的清單不完整，家數是下限（≥）。","map.pins":"{t} 家（地圖 {n} 點）","an.frameworks":"策略框架：PARTS · AMC · MC/RS · 平台策略","an.fullTable":"完整比較表（48 列）","ui.less":"收起",
@@ -51,7 +51,7 @@ const UI = {
     "agent.fallback":"即時 Agent 目前無法使用，改顯示最新一期週報。",
     "agent.live":"AI 即時分析，未經組員查核。","agent.sources":"來源",
     "rep.note":"每次執行都另存新報告，舊報告不會被覆蓋。","rep.period":"報告期間","rep.run":"執行日期",
-    "rep.pick":"選擇週次","rep.src":"來源","rep.runTbd":"待確認","rep.backfill":"回溯補跑","rep.scheduled":"排程執行","rep.none":"尚無報告。","rep.qb":"對 Q Burger 的意義","rep.events":"事件",
+    "rep.pick":"選擇週次","rep.src":"來源","rep.runTbd":"待確認","rep.backfill":"回溯補跑","rep.scheduled":"排程執行","rep.none":"尚無報告。","rep.qb":"對 Q Burger 的意義","rep.adv":"Q Burger 可以考慮（推論）","rep.events":"事件",
     "ap.ai":"A. AI 使用揭露","ap.src":"B. 資料來源與版權致謝","ap.learn":"C. 學習歷程",
     "tbl.district":"行政區","tbl.pop":"人口（人）","tbl.brand":"品牌","tbl.stores":"店數（家）","tbl.density":"每萬人門市數（家）","tbl.cov":"資料完整度",
     "ph":"暫置內容",
@@ -64,7 +64,7 @@ const UI = {
     "an.boundaryNote":"行政區界線來源：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心「鄉鎮市區界線(TWD97經緯度)」（data.gov.tw #7441）</a>・授權：<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>。",
     "an.boundaryAttr":"行政區界線：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心（data.gov.tw #7441）</a>・<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>",
     "footer.credit":"© 2026 CDPS G1 · 地圖底圖 © OpenStreetMap 貢獻者 · 行政區界線：<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">內政部國土測繪中心（data.gov.tw #7441）</a>（<a href=\"https://data.gov.tw/licenses\" target=\"_blank\" rel=\"noopener\">政府資料開放授權條款-第1版</a>）",
-    "an.approx":"約略位置（以巷定位）","agent.idle":"回答會顯示在這裡。","agent.faq":"常見問題"
+    "an.approx":"約略位置（以巷定位）","agent.idle":"回答會顯示在這裡。","agent.faq":"常見問題","nav.faq":"常見問題","an.hint":"點地圖上的行政區或右邊的格子，兩邊會一起標出該區。","an.densTop":"四品牌合計：{a}門市最多（{n} 家）；{b}密度最高（每萬人 {x} 家）。","an.leads":"領先 {n} 區","an.leads0":"沒有領先","team.journey":"一路上學到什麼","team.read":"看自我介紹","team.close":"關閉","team.moved":"學習歷程已移到「團隊」區。"
   }
 };
 
@@ -154,17 +154,10 @@ function renderContent() {
   $("#teamGrid").innerHTML = c.team.map((m) => `
     <div class="card">
       ${m.video ? `<video controls preload="metadata" playsinline src="${esc(m.video)}"></video>` : `<div class="vid-ph">D-ID v2</div>`}
-      <b>${esc(m.name)}</b><span class="role">${esc(loc(m.role))}</span><div class="bio">${rich(m.bio)}</div>
-      <button class="more" type="button" aria-expanded="false">${t("ui.more")}</button>
+      <button class="tm-name" type="button" data-bio="${esc(m.name)}"><b>${esc(m.name)}</b><span class="role">${esc(loc(m.role))}</span><span class="tm-read">${t("team.read")} →</span></button>
     </div>`).join("");
   setTimeout(() => ["summaryText"].forEach((id) => clampLong(document.getElementById(id))), 0);
   if (typeof applyVisuals === "function") setTimeout(applyVisuals, 0);
-  // Long profiles: show a short preview; the button opens the rest.
-  document.querySelectorAll("#teamGrid .card").forEach((card) => {
-    const bio = card.querySelector(".bio"), btn = card.querySelector(".more");
-    if (bio.scrollHeight <= bio.clientHeight + 4) { btn.hidden = true; bio.classList.add("open"); return; }
-    btn.onclick = () => { const open = bio.classList.toggle("open"); btn.setAttribute("aria-expanded", open); btn.textContent = t(open ? "ui.less" : "ui.more"); };
-  });
   $("#glossaryList").innerHTML = c.glossary.filter((g) => !/^Term/.test(loc(g.term))).map((g) => `<div><dt>${esc(loc(g.term))}</dt><dd>${esc(loc(g.def)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</dd></div>`).join("");
   const v = $("#mainVideo");
   if (c.video?.src && v.getAttribute("data-src") !== c.video.src) {
@@ -221,7 +214,12 @@ function renderMapInsight(lead) {
   const sep = state.lang === "zh" ? "、" : ", ", names = (f) => Object.entries(lead).filter(([, x]) => f(x)).map(([dist]) => dName(dist));
   const byBrand = d.brands.filter((b) => b.id !== "qburger").map((b) => ({ b, list: names((x) => x.brand === b.id) })).filter((x) => x.list.length).sort((a, b) => b.list.length - a.list.length);
   const ties = Object.entries(lead).filter(([, x]) => !x.brand && x.total).map(([dist, x]) => `${dName(dist)}${state.lang === "zh" ? "（" : " ("}${x.tied.map(SHORTN).join(state.lang === "zh" ? "、" : " and ")}${state.lang === "zh" ? "）" : ")"}`);
-  box.innerHTML = `<b>${esc(t("an.leadInsight").replace("{n}", n))}</b> ` + [...byBrand.map((x) => t("an.leadBy").replace("{b}", loc(x.b.name)).replace("{n}", x.list.length).replace("{list}", x.list.join(sep))), ...(ties.length ? [t("an.tied").replace("{list}", ties.join(sep))] : [])].map(esc).join(" ");
+  const row = (color, name, count, list) => `<li><span class="lb-name"><i style="background:${color}"></i>${esc(name)}</span><span class="lb-n">${esc(count)}</span><span class="lb-d">${esc(list)}</span></li>`;
+  const short = (dists) => dists.map((x) => (state.lang === "zh" ? x.replace(/區$/, "") : x)).join(sep);
+  const qb = d.brands.find((b) => b.id === "qburger");
+  box.innerHTML = `<b>${esc(t("an.leadInsight").replace("{n}", n))}</b><ul class="lead-list">` +
+    [{ b: qb, list: names((x) => x.brand === "qburger") }, ...byBrand].map((x) => row(brandColor(x.b.id), loc(x.b.name), t("an.leads").replace("{n}", x.list.length), short(x.list))).join("") +
+    (ties.length ? row("#9a918a", t("an.tie"), state.lang === "zh" ? `${ties.length} 區` : String(ties.length), ties.join(sep)) : "") + "</ul>";
   const ans = $("#homeAnswer"); if (ans) ans.innerHTML = box.innerHTML;
   renderHomeMap(lead);
 }
@@ -294,8 +292,11 @@ function renderMap() {
     const dark = step >= 4;
     const selCls = state.selectedDistrict === dist ? " selected" : "";
     return `<div class="dcell${selCls}" data-district="${esc(dist)}" role="button" tabindex="0" aria-pressed="${state.selectedDistrict === dist ? "true" : "false"}" style="background:var(--c${step});color:${dark ? "#fff" : "var(--text)"}" title="${esc(dName(dist))}: ${v.per10k == null ? "—" : v.per10k.toFixed(2)}">
-      ${esc(dName(dist))}<small>${v.per10k == null ? "—" : (v.complete ? "" : "≥") + v.per10k.toFixed(2)}</small></div>`;
+      ${esc(dName(dist))}<small>${v.per10k == null ? "—" : (v.complete ? "" : "≥") + v.per10k.toFixed(2)}</small>${v.per10k == null ? "" : `<small class="dn">${(v.complete ? "" : "≥") + v.n}${state.lang === "zh" ? " 家" : " stores"}</small>`}</div>`;
   }).join("");
+  const ranked = Object.entries(vals).filter(([, v]) => v.per10k != null), byN = [...ranked].sort((a, b) => b[1].n - a[1].n)[0], byD = [...ranked].sort((a, b) => b[1].per10k - a[1].per10k)[0];
+  $("#densTop").hidden = cur !== "ALL" || !byN;
+  if (byN) $("#densTop").textContent = t("an.densTop").replace("{a}", dName(byN[0])).replace("{n}", "≥" + byN[1].n).replace("{b}", dName(byD[0])).replace("{x}", "≥" + byD[1].per10k.toFixed(2));
   const rows = Object.keys(d.population).map((dist) => {
     const v = vals[dist];
     return `<tr><td>${esc(dName(dist))}</td><td>${d.population[dist].toLocaleString()}</td><td>${v.per10k == null ? "—" : v.n.toLocaleString()}</td><td>${v.per10k == null ? "—" : v.per10k.toFixed(2)}</td><td>${esc(t(v.complete ? "cov.complete" : "cov.partial"))}</td></tr>`;
@@ -335,10 +336,11 @@ async function openReport(file) {
 
 function reportHTML(rep, meta) {
   if (!rep) return `<p class="note">Report file missing.</p>`;
+  const adv = state.content?.report_advice?.[meta?.file];
   const src = rep.run_source === "backfill" ? t("rep.backfill") : t("rep.scheduled");
   return `<p><span class="tag">${esc(src)}</span> ${t("rep.period")}: <b>${esc(rep.period)}</b> · ${t("rep.run")}: ${isDate(rep.run_date) ? esc(rep.run_date) : t("rep.runTbd")}</p>
     ${rep.placeholder ? `<p><span class="ph-tag">${t("ph")}</span></p>` : ""}
-    <h3>${t("rep.qb")}</h3><p>${esc(loc(rep.q_burger_implication))}</p>
+    <h3>${t("rep.qb")}</h3><p>${esc(loc(rep.q_burger_implication))}</p>${adv ? `<div class="rep-adv"><b>💡 ${t("rep.adv")}</b><p>${esc(loc(adv))}</p></div>` : ""}
     <h3>${t("rep.events")}</h3><ul class="ev-list">${(rep.events || []).map((e) => `<li><span class="ev-date">${esc((e.date || "").slice(5).replace("-", "/"))}</span><div><b>${esc(e.brand)}</b><br>${esc(loc(e.summary))} ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${t("rep.src")} ↗</a>` : ""}</div></li>`).join("") || "<li>—</li>"}</ul>`;
 }
 function renderReport() { const c = state.current; $("#reportView").innerHTML = c ? reportHTML(c.rep, c.meta) : ""; }
@@ -526,7 +528,7 @@ function renderHero() {
     return `<button class="chip" data-chip="${esc(b.id)}" aria-pressed="${state.hidden.has(b.id) ? "false" : "true"}"><span class="dot" style="background:${brandColor(b.id)}"></span>${esc(loc(b.name))} <small>${label}</small></button>`;
   }).join("");
 }
-let lmap = null, layers = {}, districtLayer = null, districtLayers = {};
+let lmap = null, layers = {}, districtLayer = null, districtLayers = {}, districtNames = [];
 function districtStyle(dist, hovered = false) {
   const isDark = document.documentElement.dataset.theme === "dark";
   const selected = state.selectedDistrict === dist;
@@ -545,7 +547,7 @@ function districtStyle(dist, hovered = false) {
   const fillColor = isDark ? "#f1e9df" : "#2b2118", fillOpacity = isDark ? 0.03 : 0.02;
   return {
     color: isDark ? "#d4c7b8" : "#5b4f45",
-    weight: hovered ? 2.4 : 1.4,
+    weight: hovered ? 3.2 : 2.2,
     opacity: hovered ? 0.95 : 0.8,
     dashArray: null,
     fillColor,
@@ -576,7 +578,7 @@ function renderDistrictBoundaries() {
   const LF = window.L;
   if (!lmap || !LF) return;
   if (districtLayer) { districtLayer.remove(); districtLayer = null; }
-  districtLayers = {};
+  districtLayers = {}; districtNames.forEach((x) => x.remove()); districtNames = [];
   if (!state.districts?.features?.length) return;
   if (!lmap.getPane("districtPane")) {
     const pane = lmap.createPane("districtPane");
@@ -590,12 +592,14 @@ function renderDistrictBoundaries() {
       const dist = feat?.properties?.district;
       if (!dist) return;
       districtLayers[dist] = layer;
-      layer.bindTooltip(dName(dist), { sticky: true, direction: "top", offset: [0, -6], className: "district-tooltip" });
+      let c = layer.getBounds().getCenter(); const nd = LABEL_NUDGE[dist]; if (nd) c = LF.latLng(c.lat + nd[0], c.lng + nd[1]);
+      districtNames.push(LF.tooltip({ permanent: true, direction: "center", className: "map-label store-label", interactive: false }).setLatLng(c).setContent(esc(state.lang === "zh" ? dist : dName(dist))));
       layer.on("mouseover", () => { if (state.selectedDistrict !== dist) layer.setStyle(districtStyle(dist, true)); });
       layer.on("mouseout", () => { if (state.selectedDistrict !== dist) layer.setStyle(districtStyle(dist, false)); });
       layer.on("click", (ev) => { LF.DomEvent.stopPropagation(ev); selectDistrict(dist); });
     },
   }).addTo(lmap);
+  districtNames.forEach((x) => x.addTo(lmap));
   updateDistrictStyles();
 }
 function renderStoreMap() {
@@ -604,7 +608,7 @@ function renderStoreMap() {
   const LF = window.L;  // Leaflet (our own loc() helper is for translations)
   if (!LF || !LF.map) { box.innerHTML = `<div class="map-empty">${t("an.noMap")}</div>`; return; }
   if (!lmap) {
-    lmap = LF.map(box, { scrollWheelZoom: false, zoomControl: true }).setView([25.06, 121.55], 12);
+    lmap = LF.map(box, { scrollWheelZoom: false, zoomControl: true, zoomSnap: 0.25 }).setView([25.06, 121.55], 12);
     LF.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, className: "soft-tiles", attribution: "© OpenStreetMap contributors" }).addTo(lmap);
   }
   renderDistrictBoundaries();
@@ -643,12 +647,20 @@ function renderStoreMap() {
     if (cluster) cluster.addLayers(g.getLayers()); else g.addTo(lmap);
   }
   const all = pts.filter((p) => !state.hidden.has(p.brand)).map((p) => [p.lat, p.lng]);
-  if (all.length) lmap.fitBounds(all, { padding: [24, 24], maxZoom: 14 });
+  if (districtLayer) lmap.fitBounds(districtLayer.getBounds(), { padding: [8, 8], animate: false });
+  else if (all.length) lmap.fitBounds(all, { padding: [24, 24], maxZoom: 14 });
   setTimeout(() => lmap.invalidateSize(), 50);
 }
 
 function renderAll() { renderStatic(); renderContent(); renderHero(); renderMap(); renderStoreMap(); renderReportList(); renderReport(); }
 
+function openBio(name) {
+  const m = state.content?.team.find((x) => x.name === name), box = $("#bioBox"); if (!m) return;
+  const year = loc(m.year);
+  box.innerHTML = `<button class="bio-x" type="button" data-bioclose aria-label="${t("team.close")}">✕</button><h3 id="bioName">${esc(m.name)}</h3><p class="role">${esc(loc(m.role))}${year ? ` · ${esc(year)}` : ""}</p><div class="bio-body">${rich(m.bio)}</div>`;
+  box.showModal();
+}
+$("#bioBox").addEventListener("click", (e) => { if (e.target.id === "bioBox" || e.target.closest("[data-bioclose]")) e.currentTarget.close(); });
 document.addEventListener("click", (e) => {
   const cell = e.target.closest("#districtMap .dcell[data-district]");
   if (cell) { selectDistrict(cell.dataset.district); return; }
@@ -664,11 +676,12 @@ document.addEventListener("click", (e) => {
     askAgent(lastAgentPayload);
   }
 }
-  else if (b.id === "themeBtn") { const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; localStorage.setItem("theme", n); renderHero(); renderStoreMap(); }
+  else if (b.id === "themeBtn") { const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; localStorage.setItem("theme", n); renderAll(); }
   else if (b.dataset.chipall) { state.hidden = b.dataset.chipall === "1" ? new Set() : new Set(state.density.brands.map((x) => x.id)); renderHero(); renderStoreMap(); }
   else if (b.id === "toTop") window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
   else if (b.dataset.chip) { const id = b.dataset.chip; state.hidden.has(id) ? state.hidden.delete(id) : state.hidden.add(id); renderHero(); renderStoreMap(); }
   else if (b.id === "menuBtn") { const open = $("#nav").classList.toggle("open"); b.setAttribute("aria-expanded", open); }
+  else if (b.dataset.bio) openBio(b.dataset.bio);
   else if (b.dataset.rep) openReport(b.dataset.rep);
   else if (b.dataset.brand) askAgent({ type: "brand", brand: b.dataset.brand });
   else if (b.classList.contains("speak")) speak(b);
@@ -696,7 +709,7 @@ function withW15(base, w) {
     c.framework_tables = {};
     for (const l of ["en", "zh"]) c.framework_tables[l] = base.framework_tables[l].replace(/(<h4>MC[\s\S]*?<\/h4>)<div[\s\S]*?<\/div>/, (m, h) => h + w.mc_table[l]).replace("<th>App ordering</th>", "<th>Own app ordering</th>").replace("<th>App 點餐</th>", "<th>自有 App 點餐</th>");
   }
-  c.team = base.team.map((m) => (w.team_bio?.[m.name] ? { ...m, bio: w.team_bio[m.name] } : m));
+  c.team = base.team.map((m) => ({ ...m, bio: w.team_bio?.[m.name] || m.bio, year: w.team_year?.[m.name] }));
   return c;
 }
 window.speechSynthesis?.getVoices();  // start loading voices early so the preferred ones are ready

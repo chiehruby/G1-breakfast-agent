@@ -1,503 +1,1117 @@
 {
-  "exec": {
-    "en": "We compare Q Burger with My Warm Day, Laya Burger and Good Morning MACC across Taipei's 12 districts. My Warm Day has the most confirmed stores (99) and leads in 7 districts. Q Burger is second with 62 stores and leads in 3: Beitou, Wanhua and Wenshan. It trails My Warm Day most in Xinyi and Songshan, by 8 stores each. We suggest that Q Burger defend the districts it leads, and rely on product differences and app membership where My Warm Day has more stores. The Good Morning MACC list is incomplete, so its count is a minimum.",
-    "zh": "我們比較 Q Burger 與麥味登、拉亞漢堡、早安美芝城在臺北 12 個行政區的布局。麥味登的已確認門市最多（99 家），在 7 區領先。Q Burger 以 62 家排第二，在北投、萬華、文山 3 區領先。Q Burger 在信義與松山落後麥味登最多，各差 8 家。建議 Q Burger 守住領先的行政區；在麥味登門市較多的地方，靠產品差異與 App 會員做出區隔。早安美芝城的清單不完整，家數是下限。"
+ "exec": {
+  "en": "We compare Q Burger with My Warm Day, Laya Burger and Good Morning MACC across Taipei's 12 districts. My Warm Day has the most confirmed stores (99) and leads in 7 districts. Q Burger is second with 62 stores and leads in 3: Beitou, Wanhua and Wenshan. It trails My Warm Day most in Xinyi and Songshan, by 8 stores each. We suggest that Q Burger defend the districts it leads, and rely on product differences and app membership where My Warm Day has more stores. The Good Morning MACC list is incomplete, so its count is a minimum.",
+  "zh": "我們比較 Q Burger 與麥味登、拉亞漢堡、早安美芝城在臺北 12 個行政區的布局。麥味登的已確認門市最多（99 家），在 7 區領先。Q Burger 以 62 家排第二，在北投、萬華、文山 3 區領先。Q Burger 在信義與松山落後麥味登最多，各差 8 家。建議 Q Burger 守住領先的行政區；在麥味登門市較多的地方，靠產品差異與 App 會員做出區隔。早安美芝城的清單不完整，家數是下限。"
+ },
+ "extra_sources": {
+  "W15-VN01": {
+   "title": {
+    "en": "Q Burger food safety page",
+    "zh": "Q Burger 食品安全頁"
+   },
+   "note": {
+    "en": "Names SGS as the service that tests its samples.",
+    "zh": "指出由 SGS 檢驗送驗樣品。"
+   },
+   "url": "https://www.qburger.com.tw/page/about-safety"
   },
-  "extra_sources": {
-    "W15-VN01": {
-      "title": {
-        "en": "Q Burger food safety page",
-        "zh": "Q Burger 食品安全頁"
-      },
-      "note": {
-        "en": "Names SGS as the service that tests its samples.",
-        "zh": "指出由 SGS 檢驗送驗樣品。"
-      },
-      "url": "https://www.qburger.com.tw/page/about-safety"
-    },
-    "STORES": {
-      "title": {
-        "en": "Team store lists and October 2026 population data",
-        "zh": "小組門市清單與 2026 年 10 月戶籍人口"
-      },
-      "note": {
-        "en": "Store counts and stores per 10,000 residents. Details are in Appendix B.",
-        "zh": "門市數與每萬人門市數，詳見附錄 B。"
-      },
-      "url": "#appendix"
-    },
-    "W15-RS01": {
-      "title": {
-        "en": "Q Burger franchise page",
-        "zh": "Q Burger 加盟頁"
-      },
-      "note": {
-        "en": "Online training, a smart replenishment module and refrigerated delivery.",
-        "zh": "線上培訓、智能訂貨模組與低溫配送。"
-      },
-      "url": "https://www.qburger.com.tw/page/franchise-info"
-    },
-    "W15-RS02": {
-      "title": {
-        "en": "Taiwan franchise association article, 26 October 2026",
-        "zh": "連鎖加盟協會文章，2026 年 10 月 26 日"
-      },
-      "note": {
-        "en": "My Warm Day's head office supplies its franchise stores and handles distribution.",
-        "zh": "麥味登總部供應加盟店商品並負責物流配送。"
-      },
-      "url": "https://www.tcfa.org.tw/announce_detail.asp?id=9214380"
-    },
-    "W15-RS03": {
-      "title": {
-        "en": "CNA news, 6 June 2025",
-        "zh": "中央社，2025 年 6 月 6 日"
-      },
-      "note": {
-        "en": "My Warm Day's store manager app covers ordering supplies and training.",
-        "zh": "麥味登的店長管理 APP 包含訂貨與教育訓練。"
-      },
-      "url": "https://www.cna.com.tw/news/afe/202506060046.aspx"
-    },
-    "W15-RS04": {
-      "title": {
-        "en": "Laya Burger franchise page",
-        "zh": "拉亞漢堡加盟頁"
-      },
-      "note": {
-        "en": "Two store formats, franchise planning and purchasing quality control.",
-        "zh": "兩種店型、加盟規劃，以及品管與採購系統。"
-      },
-      "url": "https://www.laya.com.tw/join/"
-    },
-    "W15-RS05": {
-      "title": {
-        "en": "Good Morning MACC franchise page",
-        "zh": "早安美芝城加盟頁"
-      },
-      "note": {
-        "en": "Central kitchen, own logistics, and staff training.",
-        "zh": "中央廚房、自有物流與教育訓練。"
-      },
-      "url": "https://www.macc.com.tw/franchise_feature.php"
-    }
+  "STORES": {
+   "title": {
+    "en": "Team store lists and October 2026 population data",
+    "zh": "小組門市清單與 2026 年 10 月戶籍人口"
+   },
+   "note": {
+    "en": "Store counts and stores per 10,000 residents. Details are in Appendix B.",
+    "zh": "門市數與每萬人門市數，詳見附錄 B。"
+   },
+   "url": "#appendix"
   },
-  "mc": {
-    "html": true,
-    "en": "<p><b>AMC</b> asks whether a rival notices a move, wants to respond and is able to. We have no dated evidence of a rival responding to Q Burger, so we make no AMC claim.</p><p><b>MC.</b> Chen's formula (1996, p. 118, Eq. 1) weighs each shared market by its importance to the focal firm and by the rival's share there. Our table is a simpler adaptation: it counts the districts where both brands have stores. It shows overlap and is not Chen's score.</p><p><b>RS.</b> Our table compares capabilities the brands have published. It does not measure their size.</p>",
-    "zh": "<p><b>AMC</b> 看對手是否察覺、是否想回應、是否有能力回應。我們沒有找到對手回應 Q Burger 的具日期證據，所以不做 AMC 的結論。</p><p><b>MC。</b>Chen 的公式（1996，p.118，公式 1）會考量每個共同市場對焦點企業的重要性，以及對手在該市場的占有率。我們的表是簡化版：只計算雙方都有門市的行政區數。它呈現重疊情形，不是 Chen 的 MC 分數。</p><p><b>RS。</b>我們的表比較各品牌公開過的能力，沒有衡量規模大小。</p>"
+  "W15-RS01": {
+   "title": {
+    "en": "Q Burger franchise page",
+    "zh": "Q Burger 加盟頁"
+   },
+   "note": {
+    "en": "Online training, a smart replenishment module and refrigerated delivery.",
+    "zh": "線上培訓、智能訂貨模組與低溫配送。"
+   },
+   "url": "https://www.qburger.com.tw/page/franchise-info"
   },
-  "parts": {
-    "html": true,
-    "en": "<ul><li><b>Players</b>: Q Burger (62 stores) faces My Warm Day (99), Laya Burger (43) and Good Morning MACC (at least 25). Delivery platforms are players too (<code>STORES</code>, <code>QB03</code>).</li><li><b>Added value</b>: The total value with Q Burger in the game, minus the total without it (Co-opetition, p. 45). App points and coupons are a possible source. Testing this needs app-usage and repeat-purchase data, which we do not have (<code>QB01</code>, <code>QB02</code>).</li><li><b>Rules</b>: Ordering, points and coupons run through Q Burger's own app. Commission terms on delivery platforms are not in our sources (<code>QB02</code>, <code>P03</code>).</li><li><b>Tactics</b>: Tactics shape how others see the game. Stores in all 12 districts and app offers may keep the brand visible. We have no evidence of how rivals see this (<code>STORES</code>, <code>QB02</code>, <code>P02</code>).</li><li><b>Scope</b>: We study 12 Taipei districts and online ordering. The real game is wider: Q Burger also ran co-branded campaigns in 2024 (<code>QB06</code>).</li></ul>",
-    "zh": "<ul><li><b>參與者（Players）</b>：Q Burger（62 家）面對麥味登（99 家）、拉亞漢堡（43 家）與早安美芝城（至少 25 家）。外送平台也是參與者（<code>STORES</code>、<code>QB03</code>）。</li><li><b>附加價值（Added value）</b>：有 Q Burger 時的總價值，減去沒有它時的總價值（Co-opetition，p.45）。App 集點與優惠券可能是來源之一，但要有 App 使用率與回購資料才能驗證，我們目前沒有（<code>QB01</code>、<code>QB02</code>）。</li><li><b>規則（Rules）</b>：點餐、集點與優惠券都在 Q Burger 自己的 App 進行。我們的來源沒有外送平台的抽成條件（<code>QB02</code>、<code>P03</code>）。</li><li><b>戰術（Tactics）</b>：戰術影響其他人如何看待賽局。12 區都有門市加上 App 優惠，可能有助於維持品牌能見度。我們沒有證據說明對手怎麼看（<code>STORES</code>、<code>QB02</code>、<code>P02</code>）。</li><li><b>範疇（Scope）</b>：我們研究臺北 12 區與線上點餐。實際賽局更大：Q Burger 在 2024 年也推出過聯名活動（<code>QB06</code>）。</li></ul>"
+  "W15-RS02": {
+   "title": {
+    "en": "Taiwan franchise association article, 26 October 2026",
+    "zh": "連鎖加盟協會文章，2026 年 10 月 26 日"
+   },
+   "note": {
+    "en": "My Warm Day's head office supplies its franchise stores and handles distribution.",
+    "zh": "麥味登總部供應加盟店商品並負責物流配送。"
+   },
+   "url": "https://www.tcfa.org.tw/announce_detail.asp?id=9214380"
   },
-  "platform": {
-    "html": true,
-    "en": "<ul><li><b>Own app vs. LINE channels</b>: Q Burger's own app offers ordering, points and coupons. Laya Burger offers Laya NOW pre-ordering and LINE QR ordering. Good Morning MACC sends customers to LINE membership (<code>QB02</code>, <code>LAYA01</code>, <code>MACC01</code>).</li><li><b>Channel control</b>: Running its own app may help Q Burger keep direct contact with members. This is an inference: usage, data rights and commissions are not in our sources (<code>QB02</code>, <code>P03</code>).</li><li><b>Channel or platform?</b>: A platform connects outside producers with consumers (Platform Revolution, ch. 1). We only see Q Burger selling its own meals, so we treat the app as a sales channel. Uber Eats and foodpanda fit the platform definition better (<code>QB02</code>, <code>QB03</code>, <code>QB04</code>).</li></ul>",
-    "zh": "<ul><li><b>自有 App 與 LINE 通路</b>：Q Burger 自有 App 提供點餐、集點與優惠券。拉亞漢堡提供 Laya NOW 預約與 LINE 掃碼點餐。早安美芝城引導顧客加入 LINE 會員（<code>QB02</code>、<code>LAYA01</code>、<code>MACC01</code>）。</li><li><b>通路控制</b>：自己經營 App 可能有助於 Q Burger 直接接觸會員。這是推論：我們的來源沒有使用率、資料權利與抽成資料（<code>QB02</code>、<code>P03</code>）。</li><li><b>是通路還是平台？</b>：平台連結外部生產者與消費者（Platform Revolution，第 1 章）。我們只看到 Q Burger 賣自己的餐點，所以把 App 視為銷售通路。Uber Eats 與 foodpanda 較符合平台的定義（<code>QB02</code>、<code>QB03</code>、<code>QB04</code>）。</li></ul>"
+  "W15-RS03": {
+   "title": {
+    "en": "CNA news, 6 June 2025",
+    "zh": "中央社，2025 年 6 月 6 日"
+   },
+   "note": {
+    "en": "My Warm Day's store manager app covers ordering supplies and training.",
+    "zh": "麥味登的店長管理 APP 包含訂貨與教育訓練。"
+   },
+   "url": "https://www.cna.com.tw/news/afe/202506060046.aspx"
   },
-  "insight_cards": {
-    "en": "<ul><li><b>My Warm Day leads 7 of 12 districts</b>: <p><span class='tag-f'>Fact</span>My Warm Day has 99 stores and Q Burger has 62. My Warm Day is 8 stores ahead in both Xinyi and Songshan.</p><p><span class='tag-i'>Inference</span>Q Burger is under the most pressure in these districts. Product differences and app membership may matter more there than trying to match store numbers.</p> (<code>STORES</code>, <code>QB02</code>)</li><li><b>Q Burger holds Beitou, Wanhua and Wenshan</b>: <p><span class='tag-f'>Fact</span>Q Burger has 8 stores in Beitou, 4 in Wanhua and 12 in Wenshan. In Wenshan, My Warm Day has 11, only one fewer.</p><p><span class='tag-i'>Inference</span>Wenshan is Q Burger's biggest base and its closest contest, so it may be the first district to defend.</p> (<code>STORES</code>)</li><li><b>Digital ordering alone does not set Q Burger apart</b>: <p><span class='tag-f'>Fact</span>All four brands publish an app or LINE channel for ordering or membership.</p><p><span class='tag-i'>Inference</span>Having an app is not enough to stand out. To say a rival is responding to Q Burger, we would need dated events.</p> (<code>QB02</code>, <code>LAYA01</code>, <code>MACC01</code>, <code>MWD01</code>, <code>P02</code>)</li></ul>",
-    "zh": "<ul><li><b>麥味登在 12 區中領先 7 區</b>：<p><span class='tag-f'>事實</span>麥味登有 99 家，Q Burger 有 62 家。在信義與松山，麥味登都多 8 家。</p><p><span class='tag-i'>推論</span>Q Burger 在這些行政區壓力最大。在這裡，產品差異與 App 會員可能比追趕門市數更重要。</p>（<code>STORES</code>、<code>QB02</code>）</li><li><b>Q Burger 守住北投、萬華與文山</b>：<p><span class='tag-f'>事實</span>Q Burger 在北投有 8 家、萬華 4 家、文山 12 家。麥味登在文山有 11 家，只少 1 家。</p><p><span class='tag-i'>推論</span>文山是 Q Burger 門市最多、也最接近被追上的行政區，可能要優先守住。</p>（<code>STORES</code>）</li><li><b>只有數位點餐，不足以讓 Q Burger 做出區隔</b>：<p><span class='tag-f'>事實</span>四個品牌都公開了 App 或 LINE 的點餐或會員管道。</p><p><span class='tag-i'>推論</span>有 App 不代表能脫穎而出。要說對手在回應 Q Burger，還需要具日期的事件。</p>（<code>QB02</code>、<code>LAYA01</code>、<code>MACC01</code>、<code>MWD01</code>、<code>P02</code>）</li></ul>"
+  "W15-RS04": {
+   "title": {
+    "en": "Laya Burger franchise page",
+    "zh": "拉亞漢堡加盟頁"
+   },
+   "note": {
+    "en": "Two store formats, franchise planning and purchasing quality control.",
+    "zh": "兩種店型、加盟規劃，以及品管與採購系統。"
+   },
+   "url": "https://www.laya.com.tw/join/"
   },
-  "valuenet_players": {
-    "customers": [
-      {
-        "name": {
-          "en": "Q Burger app members",
-          "zh": "Q Burger App 會員"
-        },
-        "why": {
-          "en": "Order and use points or coupons in the app. Taipei usage is unknown.",
-          "zh": "用 App 點餐、集點與使用優惠券。臺北使用率不明。"
-        },
-        "ids": [
-          "QB01",
-          "QB02"
-        ]
-      },
-      {
-        "name": {
-          "en": "Da'an Leye delivery customers",
-          "zh": "大安樂業店外送顧客"
-        },
-        "why": {
-          "en": "Can order from this Taipei store for delivery.",
-          "zh": "可以向這家臺北門市訂外送。"
-        },
-        "ids": [
-          "QB03"
-        ]
-      }
-    ],
-    "competitors": [
-      {
-        "name": {
-          "en": "Laya Burger",
-          "zh": "拉亞漢堡"
-        },
-        "why": {
-          "en": "Sells brunch, with pre-order and in-store pickup.",
-          "zh": "販售早午餐，可預約並到店取餐。"
-        },
-        "ids": [
-          "LAYA01",
-          "LAYA02",
-          "LAYA03"
-        ]
-      },
-      {
-        "name": {
-          "en": "Good Morning MACC",
-          "zh": "早安美芝城"
-        },
-        "why": {
-          "en": "Sells breakfast, with online orders through LINE membership.",
-          "zh": "販售早餐，可透過 LINE 會員線上點餐。"
-        },
-        "ids": [
-          "MACC01"
-        ]
-      },
-      {
-        "name": {
-          "en": "My Warm Day",
-          "zh": "麥味登"
-        },
-        "why": {
-          "en": "Sells breakfast, with app ordering and store pickup.",
-          "zh": "販售早餐，可用 App 點餐並到店取餐。"
-        },
-        "ids": [
-          "MWD01"
-        ]
-      }
-    ],
-    "complementors": [
-      {
-        "name": {
-          "en": "Uber Eats",
-          "zh": "Uber Eats"
-        },
-        "why": {
-          "en": "Delivers from the Da'an Leye store.",
-          "zh": "提供大安樂業店的外送。"
-        },
-        "ids": [
-          "QB03"
-        ],
-        "tag": {
-          "en": "Taipei",
-          "zh": "臺北"
-        }
-      },
-      {
-        "name": {
-          "en": "foodpanda",
-          "zh": "foodpanda"
-        },
-        "why": {
-          "en": "Delivers from a Taichung store and is listed in Taoyuan. Taipei coverage is pending.",
-          "zh": "提供台中門市外送，桃園也有列出。臺北覆蓋情形待查。"
-        },
-        "ids": [
-          "QB04"
-        ],
-        "tag": {
-          "en": "Outside Taipei",
-          "zh": "臺北以外"
-        }
-      },
-      {
-        "name": {
-          "en": "Zespri",
-          "zh": "Zespri"
-        },
-        "why": {
-          "en": "Limited-time co-branded product.",
-          "zh": "限時聯名商品。"
-        },
-        "ids": [
-          "QB06"
-        ],
-        "tag": {
-          "en": "Earlier campaign · 2024",
-          "zh": "過去活動・2024"
-        }
-      },
-      {
-        "name": {
-          "en": "Hutong Yakiniku",
-          "zh": "胡同燒肉"
-        },
-        "why": {
-          "en": "Limited-time co-branded product.",
-          "zh": "限時聯名商品。"
-        },
-        "ids": [
-          "QB06"
-        ],
-        "tag": {
-          "en": "Earlier campaign · 2024",
-          "zh": "過去活動・2024"
-        }
-      }
-    ],
-    "suppliers": [
-      {
-        "name": {
-          "en": "SGS",
-          "zh": "SGS"
-        },
-        "why": {
-          "en": "Tests food samples that Q Burger sends in.",
-          "zh": "檢驗 Q Burger 送驗的食品樣品。"
-        },
-        "ids": [
-          "W15-VN01"
-        ]
-      },
-      {
-        "name": {
-          "en": "Apple App Store",
-          "zh": "Apple App Store"
-        },
-        "why": {
-          "en": "Distributes the iOS ordering app.",
-          "zh": "上架 iOS 版訂餐 App。"
-        },
-        "ids": [
-          "QB02"
-        ]
-      },
-      {
-        "name": {
-          "en": "Food and packaging vendors",
-          "zh": "食材與包材廠商"
-        },
-        "why": {
-          "en": "Known only as categories. Our sources do not name them.",
-          "zh": "只知道類別，來源沒有列出廠商名稱。"
-        },
-        "ids": [
-          "QB05"
-        ],
-        "tag": {
-          "en": "Names pending",
-          "zh": "名稱待查"
-        }
-      }
+  "W15-RS05": {
+   "title": {
+    "en": "Good Morning MACC franchise page",
+    "zh": "早安美芝城加盟頁"
+   },
+   "note": {
+    "en": "Central kitchen, own logistics, and staff training.",
+    "zh": "中央廚房、自有物流與教育訓練。"
+   },
+   "url": "https://www.macc.com.tw/franchise_feature.php"
+  }
+ },
+ "mc": {
+  "html": true,
+  "en": "<p><b>AMC:</b> This asks whether a rival notices a move, wants to respond and is able to. We have no dated evidence of a rival responding to Q Burger, so we make no AMC claim.</p><p><b>MC:</b> Chen's formula (1996, p. 118, Eq. 1) weighs each shared market by its importance to the focal firm and by the rival's share there. Our table is a simpler adaptation: it counts the districts where both brands have stores. It shows overlap and is not Chen's score.</p><p><b>RS:</b> We only check whether each brand publicly offers a service, such as its own ordering app or franchise support. We have no data on scale, such as app member numbers, so we cannot say who has more resources.</p>",
+  "zh": "<p><b>AMC：</b>看對手是否察覺、是否想回應、是否有能力回應。我們沒有找到對手回應 Q Burger 的具日期證據，所以不做 AMC 的結論。</p><p><b>MC：</b>Chen 的公式（1996，p.118，公式 1）會考量每個共同市場對焦點企業的重要性，以及對手在該市場的占有率。我們的表是簡化版：只計算雙方都有門市的行政區數。它呈現重疊情形，不是 Chen 的 MC 分數。</p><p><b>RS：</b>我們只看各品牌「有沒有公開提供」某項服務，例如自有 App 點餐或加盟支援。我們沒有規模資料（例如 App 會員數），所以不能說誰的資源比較多。</p>"
+ },
+ "parts": {
+  "html": true,
+  "en": "<ul><li><b>Players</b>: Q Burger (62 stores) faces My Warm Day (99), Laya Burger (43) and Good Morning MACC (at least 25). Delivery platforms are players too (<code>STORES</code>, <code>QB03</code>).</li><li><b>Added value</b>: The total value with Q Burger in the game, minus the total without it (Co-opetition, p. 45). App points and coupons are a possible source. Testing this needs app-usage and repeat-purchase data, which we do not have (<code>QB01</code>, <code>QB02</code>).</li><li><b>Rules</b>: Ordering, points and coupons run through Q Burger's own app. Commission terms on delivery platforms are not in our sources (<code>QB02</code>, <code>P03</code>).</li><li><b>Tactics</b>: Tactics shape how others see the game. Stores in all 12 districts and app offers may keep the brand visible. We have no evidence of how rivals see this (<code>STORES</code>, <code>QB02</code>, <code>P02</code>).</li><li><b>Scope</b>: We study 12 Taipei districts and online ordering. The real game is wider: Q Burger also ran co-branded campaigns in 2024 (<code>QB06</code>).</li></ul>",
+  "zh": "<ul><li><b>參與者（Players）</b>：Q Burger（62 家）面對麥味登（99 家）、拉亞漢堡（43 家）與早安美芝城（至少 25 家）。外送平台也是參與者（<code>STORES</code>、<code>QB03</code>）。</li><li><b>附加價值（Added value）</b>：有 Q Burger 時的總價值，減去沒有它時的總價值（Co-opetition，p.45）。App 集點與優惠券可能是來源之一，但要有 App 使用率與回購資料才能驗證，我們目前沒有（<code>QB01</code>、<code>QB02</code>）。</li><li><b>規則（Rules）</b>：點餐、集點與優惠券都在 Q Burger 自己的 App 進行。我們的來源沒有外送平台的抽成條件（<code>QB02</code>、<code>P03</code>）。</li><li><b>戰術（Tactics）</b>：戰術影響其他人如何看待賽局。12 區都有門市加上 App 優惠，可能有助於維持品牌能見度。我們沒有證據說明對手怎麼看（<code>STORES</code>、<code>QB02</code>、<code>P02</code>）。</li><li><b>範疇（Scope）</b>：我們研究臺北 12 區與線上點餐。實際賽局更大：Q Burger 在 2024 年也推出過聯名活動（<code>QB06</code>）。</li></ul>"
+ },
+ "platform": {
+  "html": true,
+  "en": "<ul><li><b>Own app vs. LINE channels</b>: Q Burger's own app offers ordering, points and coupons. Laya Burger offers Laya NOW pre-ordering and LINE QR ordering. Good Morning MACC sends customers to LINE membership (<code>QB02</code>, <code>LAYA01</code>, <code>MACC01</code>).</li><li><b>Channel control</b>: Running its own app may help Q Burger keep direct contact with members. This is an inference: usage, data rights and commissions are not in our sources (<code>QB02</code>, <code>P03</code>).</li><li><b>Channel or platform?</b>: A platform connects outside producers with consumers (Platform Revolution, ch. 1). We only see Q Burger selling its own meals, so we treat the app as a sales channel. Uber Eats and foodpanda fit the platform definition better (<code>QB02</code>, <code>QB03</code>, <code>QB04</code>).</li></ul>",
+  "zh": "<ul><li><b>自有 App 與 LINE 通路</b>：Q Burger 自有 App 提供點餐、集點與優惠券。拉亞漢堡提供 Laya NOW 預約與 LINE 掃碼點餐。早安美芝城引導顧客加入 LINE 會員（<code>QB02</code>、<code>LAYA01</code>、<code>MACC01</code>）。</li><li><b>通路控制</b>：自己經營 App 可能有助於 Q Burger 直接接觸會員。這是推論：我們的來源沒有使用率、資料權利與抽成資料（<code>QB02</code>、<code>P03</code>）。</li><li><b>是通路還是平台？</b>：平台連結外部生產者與消費者（Platform Revolution，第 1 章）。我們只看到 Q Burger 賣自己的餐點，所以把 App 視為銷售通路。Uber Eats 與 foodpanda 較符合平台的定義（<code>QB02</code>、<code>QB03</code>、<code>QB04</code>）。</li></ul>"
+ },
+ "insight_cards": {
+  "en": "<ul><li><b>My Warm Day leads 7 of 12 districts</b>: <p><span class='tag-f'>Fact</span>My Warm Day has 99 stores and Q Burger has 62. My Warm Day is 8 stores ahead in both Xinyi and Songshan.</p><p><span class='tag-i'>Inference</span>Q Burger is under the most pressure in these districts. Product differences and app membership may matter more there than trying to match store numbers.</p><p><span class='tag-a'>Advice</span>Study foot traffic, costs and demand in Xinyi and Songshan before opening stores.</p> (<code>STORES</code>, <code>QB02</code>)</li><li><b>Q Burger holds Beitou, Wanhua and Wenshan</b>: <p><span class='tag-f'>Fact</span>Q Burger has 8 stores in Beitou, 4 in Wanhua and 12 in Wenshan. In Wenshan, My Warm Day has 11, only one fewer.</p><p><span class='tag-i'>Inference</span>Wenshan is Q Burger's biggest base and its closest contest, so it may be the first district to defend.</p><p><span class='tag-a'>Advice</span>Protect Wenshan first through service quality and customer retention.</p> (<code>STORES</code>)</li><li><b>Digital ordering alone does not set Q Burger apart</b>: <p><span class='tag-f'>Fact</span>All four brands publish an app or LINE channel for ordering or membership.</p><p><span class='tag-i'>Inference</span>Having an app is not enough to stand out. To say a rival is responding to Q Burger, we would need dated events.</p><p><span class='tag-a'>Advice</span>Compare the ordering and loyalty experience with rivals, then choose what to promote.</p> (<code>QB02</code>, <code>LAYA01</code>, <code>MACC01</code>, <code>MWD01</code>, <code>P02</code>)</li></ul>",
+  "zh": "<ul><li><b>麥味登在 12 區中領先 7 區</b>：<p><span class='tag-f'>事實</span>麥味登有 99 家，Q Burger 有 62 家。在信義與松山，麥味登都多 8 家。</p><p><span class='tag-i'>推論</span>Q Burger 在這些行政區壓力最大。在這裡，產品差異與 App 會員可能比追趕門市數更重要。</p><p><span class='tag-a'>建議</span>在信義與松山展店前，先看人流、成本與需求。</p>（<code>STORES</code>、<code>QB02</code>）</li><li><b>Q Burger 守住北投、萬華與文山</b>：<p><span class='tag-f'>事實</span>Q Burger 在北投有 8 家、萬華 4 家、文山 12 家。麥味登在文山有 11 家，只少 1 家。</p><p><span class='tag-i'>推論</span>文山是 Q Burger 門市最多、也最接近被追上的行政區，可能要優先守住。</p><p><span class='tag-a'>建議</span>優先守住文山：維持服務品質，留住顧客。</p>（<code>STORES</code>）</li><li><b>只有數位點餐，不足以讓 Q Burger 做出區隔</b>：<p><span class='tag-f'>事實</span>四個品牌都公開了 App 或 LINE 的點餐或會員管道。</p><p><span class='tag-i'>推論</span>有 App 不代表能脫穎而出。要說對手在回應 Q Burger，還需要具日期的事件。</p><p><span class='tag-a'>建議</span>先和對手比較點餐與會員體驗，再決定主打什麼。</p>（<code>QB02</code>、<code>LAYA01</code>、<code>MACC01</code>、<code>MWD01</code>、<code>P02</code>）</li></ul>"
+ },
+ "valuenet_players": {
+  "customers": [
+   {
+    "name": {
+     "en": "Q Burger app members",
+     "zh": "Q Burger App 會員"
+    },
+    "why": {
+     "en": "Order and use points or coupons in the app. Taipei usage is unknown.",
+     "zh": "用 App 點餐、集點與使用優惠券。臺北使用率不明。"
+    },
+    "ids": [
+     "QB01",
+     "QB02"
     ]
-  },
-  "valuenet_limit": {
-    "en": "These examples show who plays each role. They do not measure added value, chain-wide delivery coverage or fees.",
-    "zh": "這些例子說明誰扮演哪個角色，沒有衡量附加價值、全品牌外送覆蓋率或費用。"
-  },
-  "conclusion_panels": [
-    {
-      "q": {
-        "en": "Where does Q Burger lead, and where is it under threat?",
-        "zh": "Q Burger 在哪裡領先，又在哪裡受到威脅？"
-      },
-      "a": {
-        "en": "<p>Q Burger leads the recorded store counts in three districts: Beitou, Wanhua and Wenshan. My Warm Day leads in seven and Laya Burger in Zhongzheng. My Warm Day and Laya Burger tie in Da'an.</p><p>Q Burger's strength is concentrated. In Wenshan it is only one store ahead of My Warm Day. The widest gaps are in Xinyi and Songshan (8 stores each), then Zhongshan and Neihu (7 each).</p><p>This is a pressure signal based on store locations. It does not prove that a rival took action against Q Burger. (<code>STORES</code>)</p>",
-        "zh": "<p>依已收錄的門市數，Q Burger 在北投、萬華、文山 3 區領先。麥味登在 7 區領先，拉亞漢堡在中正區領先，麥味登與拉亞漢堡在大安區平手。</p><p>Q Burger 的優勢較集中。在文山只比麥味登多 1 家。落後最多的是信義與松山（各差 8 家），其次是中山與內湖（各差 7 家）。</p><p>這是從門市布局看到的競爭壓力，不能證明對手針對 Q Burger 採取了行動。（<code>STORES</code>）</p>"
-      }
+   },
+   {
+    "name": {
+     "en": "Da'an Leye delivery customers",
+     "zh": "大安樂業店外送顧客"
     },
-    {
-      "q": {
-        "en": "What should Q Burger do?",
-        "zh": "Q Burger 應該怎麼做？"
-      },
-      "a": {
-        "en": "<ul><li><b>Protect</b> Wenshan, Beitou and Wanhua through service quality and customer retention.</li><li><b>Investigate first</b> in Xinyi, Songshan, Zhongshan, Neihu and Zhongzheng. Check foot traffic, costs and demand before opening stores.</li><li><b>Watch My Warm Day first</b>, and keep comparing Laya Burger and Good Morning MACC.</li><li><b>Compare</b> digital ordering and loyalty experiences, menu prices and store formats before claiming an advantage.</li><li><b>Test</b> delivery and co-branding at suitable stores, and measure the added value.</li></ul>",
-        "zh": "<ul><li><b>守住</b>文山、北投、萬華：維持服務品質，留住顧客。</li><li><b>先評估</b>信義、松山、中山、內湖與中正：展店前先看人流、成本與需求。</li><li><b>優先關注麥味登</b>，並持續比較拉亞漢堡與早安美芝城。</li><li><b>先比較</b>數位點餐、會員體驗、菜單價格與店型，再判斷是否有優勢。</li><li><b>測試</b>外送與聯名：選擇適合的門市，並評估增加的價值。</li></ul>"
-      }
+    "why": {
+     "en": "Can order from this Taipei store for delivery.",
+     "zh": "可以向這家臺北門市訂外送。"
     },
-    {
-      "q": {
-        "en": "Why is My Warm Day the rival to watch first?",
-        "zh": "為什麼要優先關注麥味登？"
-      },
-      "a": {
-        "en": "<p><b>Same markets.</b> My Warm Day shares all 12 districts with Q Burger. Laya Burger shares 11, and Good Morning MACC at least 10. These counts give each district equal weight, so they are not Chen's weighted Market Commonality scores. (<code>STORES</code>)</p><p><b>Some similar resources.</b> All three rivals offer digital ordering (<code>QB01</code>, <code>QB02</code>, <code>MWD01</code>, <code>LAYA01</code>, <code>MACC01</code>). Q Burger and all three rivals also describe support for franchise stores, such as training, purchasing or delivery of supplies (<code>W15-RS01</code>, <code>W15-RS02</code>, <code>W15-RS03</code>, <code>W15-RS04</code>, <code>W15-RS05</code>).</p><p>This supports partial similarity only. We did not rank the brands on Resource Similarity.</p>",
-        "zh": "<p><b>市場相同。</b>麥味登與 Q Burger 在 12 區全部重疊，拉亞漢堡重疊 11 區，早安美芝城至少 10 區。這裡每一區的權重相同，不是 Chen 的加權市場共同性分數。（<code>STORES</code>）</p><p><b>部分資源相似。</b>三家對手都有數位點餐（<code>QB01</code>、<code>QB02</code>、<code>MWD01</code>、<code>LAYA01</code>、<code>MACC01</code>）。Q Burger 與三家對手也都公開了對加盟店的支援，例如教育訓練、採購或物流配送（<code>W15-RS01</code>、<code>W15-RS02</code>、<code>W15-RS03</code>、<code>W15-RS04</code>、<code>W15-RS05</code>）。</p><p>這只能說明部分相似。我們沒有替各品牌的資源相似性排名。</p>"
-      }
-    },
-    {
-      "q": {
-        "en": "What do AMC and Co-opetition add?",
-        "zh": "AMC 與競合理論補充了什麼？"
-      },
-      "a": {
-        "en": "<p><b>Awareness:</b> the Agent and weekly reports help monitor openings, promotions and launches. They do not prove that Q Burger noticed a rival's action.</p><p><b>Motivation:</b> a strong rival in shared districts may give Q Burger a reason to respond. The managers' real motives are unknown.</p><p><b>Capability:</b> ordering, training and logistics resources may support a response. Their scale and effect are not established.</p><p><b>Co-opetition:</b> delivery services and brand collaborations may add convenience or choice for customers. A partnership alone does not prove added value (Co-opetition, p. 45).</p>",
-        "zh": "<p><b>察覺：</b>Agent 與週報可協助追蹤展店、促銷與新品，但不能證明 Q Burger 已注意到對手的行動。</p><p><b>動機：</b>對手在重疊的行政區很強，可能讓 Q Burger 有理由回應。管理者的實際動機未知。</p><p><b>能力：</b>點餐、培訓與物流資源可能支持回應，但規模與成效尚未確認。</p><p><b>競合：</b>外送服務與品牌聯名可能增加顧客的便利或選擇。只有合作關係，不能證明產生了附加價值（Co-opetition，第 45 頁）。</p>"
-      }
-    },
-    {
-      "q": {
-        "en": "What are the limits?",
-        "zh": "有哪些限制？"
-      },
-      "a": {
-        "en": "<ul><li>Store counts show locations. They do not show sales or profit.</li><li>Registered population leaves out commuters and visitors.</li><li>The Good Morning MACC list is a lower bound. No listings were found in Beitou and Nangang, which does not prove there are no stores.</li><li>The Q Burger and Laya Burger lists were checked by the team, not by an independent audit.</li><li>An announcement does not prove a competitive response.</li></ul>",
-        "zh": "<ul><li>門市數只代表據點布局，不代表銷售或獲利。</li><li>戶籍人口不包含通勤者與訪客。</li><li>早安美芝城的清單是下限。北投與南港未查到門市，不代表確定沒有。</li><li>Q Burger 與拉亞漢堡的清單由小組核對，未經獨立稽核。</li><li>品牌公告不能證明是對競爭的回應。</li></ul>"
-      }
-    }
+    "ids": [
+     "QB03"
+    ]
+   }
   ],
-  "collab": {
-    "html": true,
-    "en": "<p>Each member prepared one part and passed it on. Store and population data went into the four-brand comparison, strategy evidence and course theory were linked to it, and the Agent, weekly reports and video were then brought together on one website. We reviewed each other's sections and corrected them before submission. What each member did and learned is on the cards above.</p>",
-    "zh": "<p>每位組員準備一個部分，再交給下一位接續。門市與人口資料先整理成四品牌比較，再連結策略證據與課程理論，最後和 Agent、週報、影片整合成同一個網站。繳交前，我們互相檢查各自的區塊並修正。每位組員做了什麼、學到什麼，寫在上面的卡片裡。</p>"
+  "competitors": [
+   {
+    "name": {
+     "en": "Laya Burger",
+     "zh": "拉亞漢堡"
+    },
+    "why": {
+     "en": "Sells brunch, with pre-order and in-store pickup.",
+     "zh": "販售早午餐，可預約並到店取餐。"
+    },
+    "ids": [
+     "LAYA01",
+     "LAYA02",
+     "LAYA03"
+    ]
+   },
+   {
+    "name": {
+     "en": "Good Morning MACC",
+     "zh": "早安美芝城"
+    },
+    "why": {
+     "en": "Sells breakfast, with online orders through LINE membership.",
+     "zh": "販售早餐，可透過 LINE 會員線上點餐。"
+    },
+    "ids": [
+     "MACC01"
+    ]
+   },
+   {
+    "name": {
+     "en": "My Warm Day",
+     "zh": "麥味登"
+    },
+    "why": {
+     "en": "Sells breakfast, with app ordering and store pickup.",
+     "zh": "販售早餐，可用 App 點餐並到店取餐。"
+    },
+    "ids": [
+     "MWD01"
+    ]
+   }
+  ],
+  "complementors": [
+   {
+    "name": {
+     "en": "Uber Eats",
+     "zh": "Uber Eats"
+    },
+    "why": {
+     "en": "Delivers from the Da'an Leye store.",
+     "zh": "提供大安樂業店的外送。"
+    },
+    "ids": [
+     "QB03"
+    ],
+    "tag": {
+     "en": "Taipei",
+     "zh": "臺北"
+    }
+   },
+   {
+    "name": {
+     "en": "foodpanda",
+     "zh": "foodpanda"
+    },
+    "why": {
+     "en": "Delivers from a Taichung store and is listed in Taoyuan. Taipei coverage is pending.",
+     "zh": "提供台中門市外送，桃園也有列出。臺北覆蓋情形待查。"
+    },
+    "ids": [
+     "QB04"
+    ],
+    "tag": {
+     "en": "Outside Taipei",
+     "zh": "臺北以外"
+    }
+   },
+   {
+    "name": {
+     "en": "Zespri",
+     "zh": "Zespri"
+    },
+    "why": {
+     "en": "Limited-time co-branded product.",
+     "zh": "限時聯名商品。"
+    },
+    "ids": [
+     "QB06"
+    ],
+    "tag": {
+     "en": "Earlier campaign · 2024",
+     "zh": "過去活動・2024"
+    }
+   },
+   {
+    "name": {
+     "en": "Hutong Yakiniku",
+     "zh": "胡同燒肉"
+    },
+    "why": {
+     "en": "Limited-time co-branded product.",
+     "zh": "限時聯名商品。"
+    },
+    "ids": [
+     "QB06"
+    ],
+    "tag": {
+     "en": "Earlier campaign · 2024",
+     "zh": "過去活動・2024"
+    }
+   }
+  ],
+  "suppliers": [
+   {
+    "name": {
+     "en": "SGS",
+     "zh": "SGS"
+    },
+    "why": {
+     "en": "Tests food samples that Q Burger sends in.",
+     "zh": "檢驗 Q Burger 送驗的食品樣品。"
+    },
+    "ids": [
+     "W15-VN01"
+    ]
+   },
+   {
+    "name": {
+     "en": "Apple App Store",
+     "zh": "Apple App Store"
+    },
+    "why": {
+     "en": "Distributes the iOS ordering app.",
+     "zh": "上架 iOS 版訂餐 App。"
+    },
+    "ids": [
+     "QB02"
+    ]
+   },
+   {
+    "name": {
+     "en": "Food and packaging vendors",
+     "zh": "食材與包材廠商"
+    },
+    "why": {
+     "en": "Known only as categories. Our sources do not name them.",
+     "zh": "只知道類別，來源沒有列出廠商名稱。"
+    },
+    "ids": [
+     "QB05"
+    ],
+    "tag": {
+     "en": "Names pending",
+     "zh": "名稱待查"
+    }
+   }
+  ]
+ },
+ "valuenet_limit": {
+  "en": "These examples show who plays each role. They do not measure added value, chain-wide delivery coverage or fees.",
+  "zh": "這些例子說明誰扮演哪個角色，沒有衡量附加價值、全品牌外送覆蓋率或費用。"
+ },
+ "conclusion_panels": [
+  {
+   "q": {
+    "en": "Where does Q Burger lead, and where is it under threat?",
+    "zh": "Q Burger 在哪裡領先，又在哪裡受到威脅？"
+   },
+   "a": {
+    "en": "<p>Q Burger leads the recorded store counts in three districts: Beitou, Wanhua and Wenshan. My Warm Day leads in seven and Laya Burger in Zhongzheng. My Warm Day and Laya Burger tie in Da'an.</p><p>Q Burger's strength is concentrated. In Wenshan it is only one store ahead of My Warm Day. The widest gaps are in Xinyi and Songshan (8 stores each), then Zhongshan and Neihu (7 each).</p><p>This is a pressure signal based on store locations. It does not prove that a rival took action against Q Burger. (<code>STORES</code>)</p>",
+    "zh": "<p>依已收錄的門市數，Q Burger 在北投、萬華、文山 3 區領先。麥味登在 7 區領先，拉亞漢堡在中正區領先，麥味登與拉亞漢堡在大安區平手。</p><p>Q Burger 的優勢較集中。在文山只比麥味登多 1 家。落後最多的是信義與松山（各差 8 家），其次是中山與內湖（各差 7 家）。</p><p>這是從門市布局看到的競爭壓力，不能證明對手針對 Q Burger 採取了行動。（<code>STORES</code>）</p>"
+   }
   },
-  "team_bio": {
-    "Ruby": {
-      "html": true,
-      "en": "<p>I coordinated handoffs and built the Trend Agent workflow.</p><p><b>What I did:</b> I deployed and tested the brand news endpoint, verified announcement dates and sources, and helped publish bilingual reports in the website archive.</p><p><b>What I learned:</b> I learned to distinguish what an announcement confirms from what it suggests about competition. Keeping the original links lets teammates check that distinction themselves.</p>",
-      "zh": "<p>我負責協調交接，並建立趨勢 Agent 的流程。</p><p><b>我做了什麼：</b>我部署並測試品牌新聞端點，核對公告日期與來源，並協助在網站發布雙語歷史週報。</p><p><b>我學到什麼：</b>我學會區分公告「證實了什麼」與它對競爭「暗示了什麼」。保留原始連結，讓組員能自己檢查這個差別。</p>"
-    },
-    "Kenny": {
-      "html": true,
-      "en": "<p>I connect competitive strategy theory to market evidence.</p><p><b>What I did:</b> I checked evidence for Q Burger's strategy analysis, developed the Value Net with evidence for each role, and flagged where sources covered a particular outlet, location or campaign.</p><p><b>What I learned:</b> A claim is easier to defend when the source, scope and limits are visible. Store overlap alone cannot establish that a rival reacted.</p>",
-      "zh": "<p>我把競爭策略理論連結到市場證據。</p><p><b>我做了什麼：</b>我查核 Q Burger 策略分析的證據，為價值網的每個角色找到依據，並標出哪些來源只涵蓋特定門市、地點或活動。</p><p><b>我學到什麼：</b>清楚寫出來源、範圍與限制，主張才站得住腳。單靠門市重疊，不能證明對手做出了回應。</p>"
-    },
+  {
+   "q": {
+    "en": "What should Q Burger do?",
+    "zh": "Q Burger 應該怎麼做？"
+   },
+   "a": {
+    "en": "<ul><li><b>Protect</b> Wenshan, Beitou and Wanhua through service quality and customer retention.</li><li><b>Investigate first</b> in Xinyi, Songshan, Zhongshan, Neihu and Zhongzheng. Check foot traffic, costs and demand before opening stores.</li><li><b>Watch My Warm Day first</b>, and keep comparing Laya Burger and Good Morning MACC.</li><li><b>Compare</b> digital ordering and loyalty experiences, menu prices and store formats before claiming an advantage.</li><li><b>Test</b> delivery and co-branding at suitable stores, and measure the added value.</li></ul>",
+    "zh": "<ul><li><b>守住</b>文山、北投、萬華：維持服務品質，留住顧客。</li><li><b>先評估</b>信義、松山、中山、內湖與中正：展店前先看人流、成本與需求。</li><li><b>優先關注麥味登</b>，並持續比較拉亞漢堡與早安美芝城。</li><li><b>先比較</b>數位點餐、會員體驗、菜單價格與店型，再判斷是否有優勢。</li><li><b>測試</b>外送與聯名：選擇適合的門市，並評估增加的價值。</li></ul>"
+   }
+  },
+  {
+   "q": {
+    "en": "Why is My Warm Day the rival to watch first?",
+    "zh": "為什麼要優先關注麥味登？"
+   },
+   "a": {
+    "en": "<p><b>Same markets.</b> My Warm Day shares all 12 districts with Q Burger. Laya Burger shares 11, and Good Morning MACC at least 10. These counts give each district equal weight, so they are not Chen's weighted Market Commonality scores. (<code>STORES</code>)</p><p><b>Some similar resources.</b> All three rivals offer digital ordering (<code>QB01</code>, <code>QB02</code>, <code>MWD01</code>, <code>LAYA01</code>, <code>MACC01</code>). Q Burger and all three rivals also describe support for franchise stores, such as training, purchasing or delivery of supplies (<code>W15-RS01</code>, <code>W15-RS02</code>, <code>W15-RS03</code>, <code>W15-RS04</code>, <code>W15-RS05</code>).</p><p>This supports partial similarity only. We did not rank the brands on Resource Similarity.</p>",
+    "zh": "<p><b>市場相同。</b>麥味登與 Q Burger 在 12 區全部重疊，拉亞漢堡重疊 11 區，早安美芝城至少 10 區。這裡每一區的權重相同，不是 Chen 的加權市場共同性分數。（<code>STORES</code>）</p><p><b>部分資源相似。</b>三家對手都有數位點餐（<code>QB01</code>、<code>QB02</code>、<code>MWD01</code>、<code>LAYA01</code>、<code>MACC01</code>）。Q Burger 與三家對手也都公開了對加盟店的支援，例如教育訓練、採購或物流配送（<code>W15-RS01</code>、<code>W15-RS02</code>、<code>W15-RS03</code>、<code>W15-RS04</code>、<code>W15-RS05</code>）。</p><p>這只能說明部分相似。我們沒有替各品牌的資源相似性排名。</p>"
+   }
+  },
+  {
+   "q": {
+    "en": "What do AMC and Co-opetition add?",
+    "zh": "AMC 與競合理論補充了什麼？"
+   },
+   "a": {
+    "en": "<p><b>Awareness:</b> the Agent and weekly reports help monitor openings, promotions and launches. They do not prove that Q Burger noticed a rival's action.</p><p><b>Motivation:</b> a strong rival in shared districts may give Q Burger a reason to respond. The managers' real motives are unknown.</p><p><b>Capability:</b> ordering, training and logistics resources may support a response. Their scale and effect are not established.</p><p><b>Co-opetition:</b> delivery services and brand collaborations may add convenience or choice for customers. A partnership alone does not prove added value (Co-opetition, p. 45).</p>",
+    "zh": "<p><b>察覺：</b>Agent 與週報可協助追蹤展店、促銷與新品，但不能證明 Q Burger 已注意到對手的行動。</p><p><b>動機：</b>對手在重疊的行政區很強，可能讓 Q Burger 有理由回應。管理者的實際動機未知。</p><p><b>能力：</b>點餐、培訓與物流資源可能支持回應，但規模與成效尚未確認。</p><p><b>競合：</b>外送服務與品牌聯名可能增加顧客的便利或選擇。只有合作關係，不能證明產生了附加價值（Co-opetition，第 45 頁）。</p>"
+   }
+  },
+  {
+   "q": {
+    "en": "What are the limits?",
+    "zh": "有哪些限制？"
+   },
+   "a": {
+    "en": "<ul><li>Store counts show locations. They do not show sales or profit.</li><li>Registered population leaves out commuters and visitors.</li><li>The Good Morning MACC list is a lower bound. No listings were found in Beitou and Nangang, which does not prove there are no stores.</li><li>The Q Burger and Laya Burger lists were checked by the team, not by an independent audit.</li><li>An announcement does not prove a competitive response.</li></ul>",
+    "zh": "<ul><li>門市數只代表據點布局，不代表銷售或獲利。</li><li>戶籍人口不包含通勤者與訪客。</li><li>早安美芝城的清單是下限。北投與南港未查到門市，不代表確定沒有。</li><li>Q Burger 與拉亞漢堡的清單由小組核對，未經獨立稽核。</li><li>品牌公告不能證明是對競爭的回應。</li></ul>"
+   }
+  }
+ ],
+ "collab": {
+  "html": true,
+  "en": "<p>Six people, four stages. Each stage changed what we did next. Click a name to meet the member.</p>",
+  "zh": "<p>六個人，四個階段，每個階段都影響了下一步。點名字可以認識組員。</p>"
+ },
+ "team_bio": {
+  "Ruby": {
+   "html": true,
+   "en": "<p>I coordinated handoffs and built the Trend Agent workflow.</p><p><b>What I did:</b> I deployed and tested the brand news endpoint, verified announcement dates and sources, and helped publish bilingual reports in the website archive.</p><p><b>What I learned:</b> I learned to distinguish what an announcement confirms from what it suggests about competition. Keeping the original links lets teammates check that distinction themselves.</p>",
+   "zh": "<p>我負責協調交接，並建立趨勢 Agent 的流程。</p><p><b>我做了什麼：</b>我部署並測試品牌新聞端點，核對公告日期與來源，並協助在網站發布雙語歷史週報。</p><p><b>我學到什麼：</b>我學會區分公告「證實了什麼」與它對競爭「暗示了什麼」。保留原始連結，讓組員能自己檢查這個差別。</p>"
+  },
+  "Kenny": {
+   "html": true,
+   "en": "<p>I connect competitive strategy theory to market evidence.</p><p><b>What I did:</b> I checked evidence for Q Burger's strategy analysis, developed the Value Net with evidence for each role, and flagged where sources covered a particular outlet, location or campaign.</p><p><b>What I learned:</b> A claim is easier to defend when the source, scope and limits are visible. Store overlap alone cannot establish that a rival reacted.</p>",
+   "zh": "<p>我把競爭策略理論連結到市場證據。</p><p><b>我做了什麼：</b>我查核 Q Burger 策略分析的證據，為價值網的每個角色找到依據，並標出哪些來源只涵蓋特定門市、地點或活動。</p><p><b>我學到什麼：</b>清楚寫出來源、範圍與限制，主張才站得住腳。單靠門市重疊，不能證明對手做出了回應。</p>"
+  },
+  "Koko": {
+   "html": true,
+   "en": "<p>Taipei breakfast store data collector and density analyst.</p><p><b>What I did:</b> I collected, cleaned and checked the Taipei store lists and district densities for My Warm Day and Good Morning MACC. I expanded My Warm Day's coverage from 5 districts to all 12 using the official directory.</p><p><b>What I learned:</b> I learned how partial listings skew comparisons and why clear lower-bound labels prevent misleading conclusions.</p>",
+   "zh": "<p>臺北早餐門市資料蒐集與密度分析。</p><p><b>我做了什麼：</b>我蒐集、整理並核對麥味登與早安美芝城的臺北門市清單與各區密度，並用官方門市清單把麥味登的覆蓋範圍從 5 區擴大到 12 區。</p><p><b>我學到什麼：</b>我學到不完整的清單會讓比較失真，以及清楚標示下限能避免誤導的結論。</p>"
+  },
+  "Angus": {
+   "html": true,
+   "en": "<p>I connect four-brand store data with resource similarity insights.</p><p><b>What I did:</b> I compared the resources of four Taipei breakfast chains on four operational dimensions, with source links and clear markers for missing items. I also helped align the comparison findings and data limits on the website.</p><p><b>What I learned:</b> I learned how to pair brand observations with explicit evidence limits so comparisons stay clear and verifiable.</p>",
+   "zh": "<p>我把四個品牌的門市資料與資源相似性連結起來。</p><p><b>我做了什麼：</b>我從四個營運面向比較臺北四家早餐連鎖品牌的資源，附上來源連結，並清楚標出缺少的資料。我也協助統整網站的比較發現與資料限制。</p><p><b>我學到什麼：</b>我學會在觀察品牌時，同時寫清楚證據的限制，讓比較清楚又可以查證。</p>"
+  },
+  "Natalia": {
+   "html": true,
+   "en": "<p><b>What I did:</b> I worked on store distribution, density analysis and data verification. I organized store data and calculated store density to compare breakfast brands across Taipei's districts. I also prepared the project overview video.</p><p><b>What I learned:</b> I learned how to combine reliable data, AI tools and visual storytelling to communicate business competition more clearly in a practical project.</p>",
+   "zh": "<p><b>我做了什麼：</b>我負責門市分布、密度分析與資料核對。我整理門市資料並計算門市密度，比較各早餐品牌在臺北各行政區的布局，也製作專案介紹影片。</p><p><b>我學到什麼：</b>我學會在實作專案中結合可靠的資料、AI 工具與視覺敘事，把商業競爭說得更清楚。</p>"
+  },
+  "Tina": {
+   "html": true,
+   "en": "<p><b>What I did:</b> I integrated everyone's work and built the website. I worked through ideas with AI and often checked the direction with our team leader, Ruby. We passed files along: I discussed a task with AI and prepared a file, then teammates worked on it with their own AI and sent it back.</p><p><b>What I learned:</b> The hardest part of integration is that one change affects everything else, so each change means checking the other parts again. I also saw that we all had different experience with AI, so the way we shared work had to change too. Next time, I will try adding prompts to the PRD and handoff files, so teammates can have deeper discussions with their own AI.</p><p>Thank you to every teammate for the care you put into your part. You made this project complete.</p>",
+   "zh": "<p><b>我做了什麼：</b>我負責整合大家的內容，並建置網站。過程中我和 AI 來回討論，也常和組長 Ruby 確認方向。我們會傳檔案接力：我先和 AI 討論並整理成檔案，組員再拿去和自己的 AI 討論，改完後傳回給我。</p><p><b>我學到什麼：</b>整合最難的是牽一髮而動全身，改了一個地方，其他地方也要跟著檢查。我也發現，每個人使用 AI 的經驗不同，分工方式也要跟著調整。下次我會試著在 PRD 和交接檔案裡附上提示詞，讓組員能和自己的 AI 討論得更深入。</p><p>謝謝每位組員盡心完成自己的部分，這個專案才能這麼完整。</p>"
+  }
+ },
+ "appendix_ai": {
+  "html": true,
+  "en": "<div class=\"table-wrap\"><table><tr><th>Who</th><th>Tool and use</th><th>How it was checked</th></tr><tr><td>Kenny</td><td>ChatGPT: finding candidate public sources, drafting bilingual paraphrases and organizing the evidence table.</td><td>Facts were compared with the original brand pages or developer listings. Kenny's final review is pending.</td></tr><tr><td>Tina</td><td>Claude: translating text between English and Chinese, writing website code, and shortening or drafting website text.</td><td>Group review is pending.</td></tr><tr><td>Koko</td><td>Gemini Notebook: cleaning and deduplicating store lists, structuring the CSV files and drafting the English self-intro.</td><td>Checked district counts by hand, compared duplicate addresses with official pages and proofread the English.</td></tr><tr><td>Natalia</td><td>ChatGPT: organizing data, understanding analysis methods and drafting English video scripts.</td><td>Compared the outputs with project data and team instructions.</td></tr><tr><td>Angus</td><td>Gemini: drafting and structuring the Resource Similarity comparison and the intro text.</td><td>Cross-checked against W14 data, source links and the work plan.</td></tr><tr><td>Ruby</td><td>ChatGPT: research question, Trend Agent planning, PRD, team work plans, presentation scripts, FAQ and conclusion.</td><td>Checked tasks against the instructor's announcements and team decisions, and brand rankings against store counts in each district.</td></tr><tr><td>Ruby</td><td>Codex: developing and debugging the Trend Agent.</td><td>Reran the workflow, then checked test results, event fields, source links and GitHub Actions logs.</td></tr><tr><td>Ruby</td><td>Google Gemini (Gemini API): turning brand news into candidate events with dates and summaries.</td><td>Compared dates and summaries with the original announcements, and flagged items with too little text.</td></tr><tr><td>Trend Agent</td><td>The live answer is generated by AI from brand announcements.</td><td>Live answers are not checked by the team. Open the source links to verify them.</td></tr><tr><td>Group, W12 tests</td><td>AI-assisted extraction of trend events and a Gemini API test.</td><td>4 of 23 events were confirmed by a person at that time.</td></tr></table></div>",
+  "zh": "<div class=\"table-wrap\"><table><tr><th>誰</th><th>工具與用途</th><th>如何查核</th></tr><tr><td>Kenny</td><td>ChatGPT：尋找可能的公開來源、草擬雙語改寫、整理證據表。</td><td>已對照品牌原始頁面或開發商頁面。Kenny 的最終確認待完成。</td></tr><tr><td>Tina</td><td>Claude：中英翻譯、撰寫網站程式、精簡或草擬網站文字。</td><td>全組確認待完成。</td></tr><tr><td>Koko</td><td>Gemini Notebook：整理門市清單並刪除重複、建立 CSV 欄位、草擬英文自我介紹。</td><td>人工核對各區家數、對照官方頁面檢查重複地址，並校對英文。</td></tr><tr><td>Natalia</td><td>ChatGPT：整理資料、了解分析方法、草擬英文影片腳本。</td><td>與專案資料及小組說明比對。</td></tr><tr><td>Angus</td><td>Gemini：草擬並整理資源相似性比較與自我介紹。</td><td>與 W14 資料、來源連結及工作計畫交叉核對。</td></tr><tr><td>Ruby</td><td>ChatGPT：研究問題、趨勢 Agent 規劃、PRD、小組工作計畫、簡報講稿、FAQ 與結論。</td><td>對照老師公告與小組決定檢查任務，並用各區門市數核對品牌排名。</td></tr><tr><td>Ruby</td><td>Codex：開發趨勢 Agent 並除錯。</td><td>重新執行流程，檢查測試結果、事件欄位、來源連結與 GitHub Actions 紀錄。</td></tr><tr><td>Ruby</td><td>Google Gemini（Gemini API）：把品牌新聞整理成附日期與摘要的候選事件。</td><td>與原始公告比對日期與摘要，並標出內文不足的項目。</td></tr><tr><td>趨勢 Agent</td><td>即時回答由 AI 根據品牌公告產生。</td><td>即時回答未經組員查核，請開啟來源連結確認。</td></tr><tr><td>全組，W12 測試</td><td>用 AI 輔助擷取趨勢事件，並測試 Gemini API。</td><td>當時 23 筆事件中，有 4 筆經人工確認。</td></tr></table></div>"
+ },
+ "appendix_sources": {
+  "html": true,
+  "en": "<div class=\"table-wrap\"><table><tr><th>Used for</th><th>Source</th><th>Credit and limits</th></tr><tr><td>Store counts and map</td><td>Official store lists of all four brands; Taipei food-ingredient registry for My Warm Day; Google Maps check for Good Morning MACC</td><td>The Good Morning MACC list is incomplete, so its count is a minimum.</td></tr><tr><td>Stores per 10,000 residents</td><td><a href=\"https://data.gov.tw/dataset/128370\" target=\"_blank\" rel=\"noopener\">Taipei registered population, October 2026</a></td><td>Government open data. Registered residents are not the same as breakfast demand.</td></tr><tr><td>Map</td><td>OpenStreetMap; <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">district boundaries</a></td><td>© OpenStreetMap contributors. Boundaries: MOI NLSC, Open Government Data License v1.0.</td></tr><tr><td>Strategy theory</td><td>Chen (1996), <a href=\"https://doi.org/10.5465/amr.1996.9602161567\" target=\"_blank\" rel=\"noopener\">Competitor analysis and interfirm rivalry</a>; Brandenburger &amp; Nalebuff, Co-opetition (1996); Parker, Van Alstyne &amp; Choudary, Platform Revolution (2016)</td><td>Paraphrased and cited. No book text is reproduced.</td></tr><tr><td>Weekly reports</td><td>Brand announcements, linked beside each event</td><td>Each event keeps its original link.</td></tr><tr><td>Strategy evidence</td><td>Brand websites, app listings and delivery listings in the table below</td><td>Paraphrased with links. Brand names belong to their owners.</td></tr></table></div>",
+  "zh": "<div class=\"table-wrap\"><table><tr><th>用途</th><th>來源</th><th>致謝與限制</th></tr><tr><td>門市數與地圖</td><td>四個品牌的官方門市清單；麥味登另參考臺北市食材登錄平台；早安美芝城另以 Google 地圖核對</td><td>早安美芝城的清單不完整，家數是下限。</td></tr><tr><td>每萬人門市數</td><td><a href=\"https://data.gov.tw/dataset/128370\" target=\"_blank\" rel=\"noopener\">臺北市 2026 年 10 月戶籍人口</a></td><td>政府開放資料。戶籍人口不等於早餐需求。</td></tr><tr><td>地圖</td><td>OpenStreetMap；<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">行政區界線</a></td><td>© OpenStreetMap 貢獻者。界線：內政部國土測繪中心，政府資料開放授權條款第 1 版。</td></tr><tr><td>策略理論</td><td>Chen（1996），<a href=\"https://doi.org/10.5465/amr.1996.9602161567\" target=\"_blank\" rel=\"noopener\">Competitor analysis and interfirm rivalry</a>；Brandenburger 與 Nalebuff，《Co-opetition》（1996）；Parker、Van Alstyne 與 Choudary，《Platform Revolution》（2016）</td><td>以改寫方式引用，沒有轉載書本原文。</td></tr><tr><td>週報</td><td>品牌公告，連結附在每則事件旁</td><td>每則事件都保留原始連結。</td></tr><tr><td>策略證據</td><td>品牌官網、App 上架頁與外送頁面，列在下表</td><td>以改寫方式引用並附連結。品牌名稱屬於各自的權利人。</td></tr></table></div>"
+ },
+ "timeline": [
+  {
+   "when": "W12",
+   "title": {
+    "en": "Test the data sources",
+    "zh": "測試資料來源"
+   },
+   "did": {
+    "en": "We tested store lists, the Nanmen case area, trend events and the Gemini API, then checked the results.",
+    "zh": "測試門市清單、南門案例圈、趨勢事件與 Gemini API，再查核結果。"
+   },
+   "learned": {
+    "en": "Results depend on what a website lets us read. Keep the source link, date and review status beside each claim.",
+    "zh": "結果取決於網站讓我們讀到什麼。每項說法旁都要保留來源、日期與查核狀態。"
+   }
+  },
+  {
+   "when": "W14",
+   "title": {
+    "en": "Build the four-brand comparison",
+    "zh": "建立四品牌比較"
+   },
+   "did": {
+    "en": "We combined store data, population data and strategy evidence, then published the first full website.",
+    "zh": "合併門市資料、人口資料與策略證據，並發布第一版完整網站。"
+   },
+   "learned": {
+    "en": "Compare the same function across brands, and agree on one population figure before calculating density.",
+    "zh": "跨品牌要比較相同的功能；計算密度前，先統一人口數字。"
+   }
+  },
+  {
+   "when": "W15",
+   "title": {
+    "en": "Review and revise",
+    "zh": "檢查與修正"
+   },
+   "did": {
+    "en": "We reviewed the website, rechecked three theory citations, completed My Warm Day's store list and added past weekly reports.",
+    "zh": "檢查網站、重新核對三項理論引用、補齊麥味登的門市清單，並補上過去的週報。"
+   },
+   "learned": {
+    "en": "A partial list can hide the real leader. My Warm Day went from 15 to 99 confirmed stores once all 12 districts were covered, and our main finding changed.",
+    "zh": "不完整的清單會掩蓋真正的領先者。麥味登補齊 12 區後，從 15 家變成 99 家，我們的主要發現也跟著改變。"
+   }
+  }
+ ],
+ "mc_table": {
+  "en": "<div class=\"table-wrap\"><table><tr><th>Rival</th><th>Districts shared with Q Burger</th><th>Shared districts</th><th>Data status</th></tr><tr><td>My Warm Day</td><td>12 / 12</td><td>Beitou, Shilin, Neihu, Datong, Zhongshan, Songshan, Nangang, Wanhua, Zhongzheng, Da'an, Xinyi, Wenshan</td><td>Complete list</td></tr><tr><td>Laya Burger</td><td>11 / 12</td><td>Beitou, Shilin, Neihu, Datong, Zhongshan, Songshan, Nangang, Zhongzheng, Da'an, Xinyi, Wenshan</td><td>Complete list</td></tr><tr><td>Good Morning MACC</td><td>≥10 / 12</td><td>Shilin, Neihu, Datong, Zhongshan, Songshan, Wanhua, Zhongzheng, Da'an, Xinyi, Wenshan</td><td>Lower bound</td></tr></table></div>",
+  "zh": "<div class=\"table-wrap\"><table><tr><th>對手</th><th>與 Q Burger 重疊的行政區</th><th>重疊行政區</th><th>資料狀態</th></tr><tr><td>麥味登</td><td>12 / 12</td><td>北投區、士林區、內湖區、大同區、中山區、松山區、南港區、萬華區、中正區、大安區、信義區、文山區</td><td>清單完整</td></tr><tr><td>拉亞漢堡</td><td>11 / 12</td><td>北投區、士林區、內湖區、大同區、中山區、松山區、南港區、中正區、大安區、信義區、文山區</td><td>清單完整</td></tr><tr><td>早安美芝城</td><td>≥10 / 12</td><td>士林區、內湖區、大同區、中山區、松山區、萬華區、中正區、大安區、信義區、文山區</td><td>下限</td></tr></table></div>"
+ },
+ "findings_table": {
+  "en": "<div class=\"table-wrap\"><table><tr><th>Brand</th><th>Source and coverage</th><th>Confirmed stores</th><th>Highest density: stores (per 10,000 residents)</th><th>Limits</th></tr><tr><td><b>My Warm Day</b></td><td>Official store list, all 12 districts, plus 7 stores listed only in the food-ingredient registry</td><td>99</td><td>Xinyi 15 (0.75), Zhongshan 14 (0.67), Songshan 12 (0.65)</td><td>Checked on 12 December 2026. The 7 registry-only stores are not on the official list.</td></tr><tr><td><b>Q Burger</b></td><td>Official store list, all 12 districts</td><td>62</td><td>Wenshan 12 (0.48), Xinyi 7 (0.35), Beitou 8 (0.34)</td><td>Checked by hand; no independent audit.</td></tr><tr><td><b>Laya Burger</b></td><td>Official store list, all 12 districts</td><td>43</td><td>Zhongzheng 7 (0.49), Neihu 7 (0.26), Beitou 5 (0.21)</td><td>No listings found in Wanhua after a manual check.</td></tr><tr><td><b>Good Morning MACC</b></td><td>Official store locator checked on Google Maps</td><td>≥25</td><td>Datong 4 (0.35), Xinyi 6 (0.30), Wenshan 5 (0.20)</td><td>Lower bound. No listings found in Beitou and Nangang, which does not prove there are none.</td></tr></table></div>",
+  "zh": "<div class=\"table-wrap\"><table><tr><th>品牌</th><th>來源與覆蓋</th><th>已確認門市</th><th>密度最高的行政區：家數（每萬人）</th><th>限制</th></tr><tr><td><b>麥味登</b></td><td>官方門市清單，12 區完整，另加 7 家只列在食材登錄平台的門市</td><td>99</td><td>信義區 15 (0.75)、中山區 14 (0.67)、松山區 12 (0.65)</td><td>2026 年 12 月 12 日查核。7 家只列在登錄平台的門市不在官方清單上。</td></tr><tr><td><b>Q Burger</b></td><td>官方門市清單，12 區完整</td><td>62</td><td>文山區 12 (0.48)、信義區 7 (0.35)、北投區 8 (0.34)</td><td>人工查核，未經獨立稽核。</td></tr><tr><td><b>拉亞漢堡</b></td><td>官方門市清單，12 區完整</td><td>43</td><td>中正區 7 (0.49)、內湖區 7 (0.26)、北投區 5 (0.21)</td><td>人工查核後，萬華區未查到門市。</td></tr><tr><td><b>早安美芝城</b></td><td>官網門市據點，並以 Google 地圖核對</td><td>≥25</td><td>大同區 4 (0.35)、信義區 6 (0.30)、文山區 5 (0.20)</td><td>下限。北投與南港未查到門市，不代表確定沒有。</td></tr></table></div>"
+ },
+ "conclusion": {
+  "html": true,
+  "en": "<p>Q Burger has 62 confirmed stores across all 12 Taipei districts, supported by online ordering, member points and coupons in its app (<code>QB01</code>, <code>QB02</code>). It leads in Beitou, Wanhua and Wenshan, while My Warm Day leads in 7 districts with 99 stores. We recommend that Q Burger keep service quality high in its dense districts, review store formats and digital ordering in low-density districts such as Da'an, and track rivals' moves with dated evidence. Density uses October 2026 registered population. Good Morning MACC (25 stores) is a lower bound, and our sources give no usage, commission or data-rights figures, so cross-brand comparisons should be read with care.</p>",
+  "zh": "<p>Q Burger 在臺北市 12 區共有 62 家已確認門市，並以 App 提供線上訂餐、會員集點與優惠券（<code>QB01</code>、<code>QB02</code>）。它在北投、萬華與文山領先，麥味登則以 99 家門市在 7 區領先。建議 Q Burger 在高密度行政區維持營運品質，在大安等低密度行政區評估門市型態與數位點餐，並用具日期的證據追蹤對手動作。密度以 2026 年 10 月戶籍人口計算。早安美芝城（25 家）是下限，我們的來源也沒有使用率、抽成或資料權利的數字，跨品牌比較應審慎解讀。</p>"
+ },
+ "agent_faq": [
+  {
+   "q": {
+    "en": "What can I do with Breakfast Atlas?",
+    "zh": "這個網站能幫我做什麼？"
+   },
+   "a": {
+    "en": "<p>Breakfast Atlas helps you see where Q Burger leads in store count and where rival chains have a stronger presence across Taipei City. You can also follow recent brand news, such as product launches, collaborations, and store openings.</p>",
+    "zh": "<p>Breakfast Atlas 能幫你看出 Q Burger 在臺北市哪些行政區的門市數領先，以及哪些區的競爭品牌有更多門市。你也可以追蹤品牌的近期動態，例如新品上市、聯名和展店。</p>"
+   }
+  },
+  {
+   "q": {
+    "en": "How does the AI Agent work?",
+    "zh": "AI Agent 是如何運作的？"
+   },
+   "a": {
+    "en": "<p>The AI Agent collects information from official brand announcements and organizes it by brand, announcement date, topic, and original source. It uses Gemini to analyze the collected information and generate news summaries from Q Burger’s perspective. The results are presented as brand news summaries and weekly reports, with original source links for verification.</p>",
+    "zh": "<p>AI Agent 蒐集各品牌的官方公告，並依照品牌、公告日期、主題及原始來源整理資料。接著使用 Gemini 分析蒐集到的資訊，從 Q Burger 的角度產生新聞摘要。分析結果以品牌新聞摘要及歷史週報呈現，並附上原始來源連結，方便使用者查證。</p>"
+   }
+  },
+  {
+   "q": {
+    "en": "Why do some weekly reports cover a different month from when the event takes place?",
+    "zh": "為什麼有些週報涵蓋的期間，會和活動舉辦的月份不同？"
+   },
+   "a": {
+    "en": "<p>We group events by the date the brand published the announcement. For example, Q Burger announced its Doritos collaboration on November 25, so it appears in the Week 48 report even though the campaign was scheduled to start on December 9.</p>",
+    "zh": "<p>我們按照品牌發布公告的日期判定週次。例如，Q Burger 在 11 月 25 日公布多力多滋聯名，所以這則公告收錄在 W48，而活動預定於 12 月 9 日登場。</p>"
+   }
+  },
+  {
+   "q": {
+    "en": "How can I use the Agent to compare brands and ask questions I can check?",
+    "zh": "我怎麼用 Agent 比較品牌，並提出可以查證的問題？"
+   },
+   "a": {
+    "en": "<p>Start by comparing what each brand announced, such as Q Burger’s collaboration with Doritos and Laya Burger’s collaboration with ChaTraMue. These announcements might prompt you to ask how often each brand launches collaborations. You can explore earlier weekly reports and check the original sources to see whether a pattern emerges.</p>",
+    "zh": "<p>先比較各品牌發布的消息，例如 Q Burger 與多力多滋合作，拉亞漢堡則與手標泰茶合作。這些公告可能會讓你想進一步了解各品牌多久推出一次聯名。你可以查閱歷史週報及原始資料來源，觀察是否存在特定的品牌行動模式。</p>"
+   }
+  },
+  {
+   "q": {
+    "en": "Why do the weekly reports include store openings outside Taipei City?",
+    "zh": "地圖只看臺北市，為什麼週報會出現臺北市以外的展店消息？"
+   },
+   "a": {
+    "en": "<p>Our Co-opetition analysis focuses on Taipei City’s 12 districts, using store listings checked by our team and public population data from the Taipei City Government. The weekly reports follow official brand announcements across Taiwan, so they also include store openings outside Taipei City. For more information, see <b>Appendix B: Data sources and credits</b>.</p>",
+    "zh": "<p>我們的競合分析聚焦於臺北市 12 個行政區，使用小組核對過的門市資料及臺北市政府公開的人口資料。週報則追蹤各品牌在全臺發布的官方公告，因此也會收錄臺北市以外的展店消息。詳細資料請見<b>附錄 B： 資料來源與版權致謝</b>。</p>"
+   }
+  }
+ ],
+ "parts_rows": [
+  {
+   "k": "P",
+   "t": {
+    "en": "Players",
+    "zh": "參與者"
+   },
+   "see": {
+    "en": "Three rival chains, plus delivery platforms.",
+    "zh": "三家連鎖對手，加上外送平台。"
+   },
+   "so": {
+    "en": "Watch My Warm Day first. It has the most stores and meets Q Burger in all 12 districts.",
+    "zh": "先注意麥味登：門市最多，12 區都和 Q Burger 碰頭。"
+   },
+   "ids": [
+    "STORES",
+    "QB03"
+   ]
+  },
+  {
+   "k": "A",
+   "t": {
+    "en": "Added value",
+    "zh": "附加價值"
+   },
+   "see": {
+    "en": "App points and coupons are one possible source (Co-opetition, p. 45).",
+    "zh": "App 集點與優惠券可能是來源之一（Co-opetition，p.45）。"
+   },
+   "so": {
+    "en": "All four brands have an app or LINE channel, so an app alone may not be special enough.",
+    "zh": "四個品牌都有 App 或 LINE，只有 App 可能不夠特別。"
+   },
+   "ids": [
+    "QB01",
+    "QB02",
+    "MWD01",
+    "LAYA01",
+    "MACC01"
+   ]
+  },
+  {
+   "k": "R",
+   "t": {
+    "en": "Rules",
+    "zh": "規則"
+   },
+   "see": {
+    "en": "Ordering, points and coupons run in Q Burger's own app. Delivery orders use outside platforms.",
+    "zh": "點餐、集點與優惠券走自有 App，外送訂單走外部平台。"
+   },
+   "so": {
+    "en": "Q Burger may have more say over offers in its own app.",
+    "zh": "在自有 App 上，Q Burger 可能更能決定優惠方式。"
+   },
+   "ids": [
+    "QB02",
+    "QB03"
+   ]
+  },
+  {
+   "k": "T",
+   "t": {
+    "en": "Tactics",
+    "zh": "戰術"
+   },
+   "see": {
+    "en": "Q Burger has stores in all 12 districts and runs app offers.",
+    "zh": "Q Burger 在 12 區都有門市，也有 App 優惠。"
+   },
+   "so": {
+    "en": "Staying visible in its 3 leading districts may signal that Q Burger will defend them.",
+    "zh": "在領先的 3 區維持能見度，可能讓對手覺得 Q Burger 會守住。"
+   },
+   "ids": [
+    "STORES",
+    "QB02"
+   ]
+  },
+  {
+   "k": "S",
+   "t": {
+    "en": "Scope",
+    "zh": "範疇"
+   },
+   "see": {
+    "en": "We study 12 districts and online ordering. The real game also includes co-branding.",
+    "zh": "我們看 12 區與線上點餐，實際賽局還包含聯名。"
+   },
+   "so": {
+    "en": "Co-branding may reach new customers. Test it before expanding.",
+    "zh": "聯名可能帶來新顧客，擴大前先測試。"
+   },
+   "ids": [
+    "QB06"
+   ]
+  }
+ ],
+ "rs_matrix": {
+  "cols": [
+   {
+    "en": "Own app ordering",
+    "zh": "自有 App 點餐"
+   },
+   {
+    "en": "Points / coupons",
+    "zh": "集點／優惠"
+   },
+   {
+    "en": "LINE ordering / membership",
+    "zh": "LINE 點餐／會員"
+   },
+   {
+    "en": "Franchise support",
+    "zh": "加盟支援"
+   },
+   {
+    "en": "Menu / positioning",
+    "zh": "菜單／品牌定位"
+   }
+  ],
+  "rows": {
+   "qburger": [
+    [
+     "QB01",
+     "QB02"
+    ],
+    [
+     "QB02"
+    ],
+    [],
+    [
+     "W15-RS01"
+    ],
+    []
+   ],
+   "mwd": [
+    [
+     "MWD01"
+    ],
+    [
+     "MWD01"
+    ],
+    [],
+    [
+     "W15-RS02",
+     "W15-RS03"
+    ],
+    []
+   ],
+   "laya": [
+    [
+     "LAYA01"
+    ],
+    [],
+    [
+     "LAYA01"
+    ],
+    [
+     "W15-RS04"
+    ],
+    [
+     "LAYA02",
+     "LAYA03"
+    ]
+   ],
+   "macc": [
+    [],
+    [
+     "MACC01"
+    ],
+    [
+     "MACC01"
+    ],
+    [
+     "MACC02",
+     "W15-RS05"
+    ],
+    []
+   ]
+  }
+ },
+ "valuenet_rel": {
+  "customers": {
+   "en": "buy breakfast",
+   "zh": "購買早餐"
+  },
+  "suppliers": {
+   "en": "provide services and goods",
+   "zh": "提供服務與原料"
+  },
+  "competitors": {
+   "en": "attract the same customers",
+   "zh": "爭取同一群顧客"
+  },
+  "complementors": {
+   "en": "make Q Burger more useful",
+   "zh": "讓 Q Burger 更有吸引力"
+  }
+ },
+ "actions": [
+  {
+   "ic": "🛡️",
+   "v": {
+    "en": "Protect",
+    "zh": "守住"
+   },
+   "w": {
+    "en": "Wenshan, Beitou, Wanhua",
+    "zh": "文山、北投、萬華"
+   },
+   "do": {
+    "en": "Keep service quality high and keep existing customers.",
+    "zh": "維持服務品質，留住現有顧客。"
+   },
+   "why": {
+    "en": "Q Burger leads here, but by only 1 store in Wenshan.",
+    "zh": "這 3 區由 Q Burger 領先，但文山只多 1 家。"
+   }
+  },
+  {
+   "ic": "🔍",
+   "v": {
+    "en": "Investigate first",
+    "zh": "先評估"
+   },
+   "w": {
+    "en": "Xinyi, Songshan, Zhongshan, Neihu, Zhongzheng",
+    "zh": "信義、松山、中山、內湖、中正"
+   },
+   "do": {
+    "en": "Check foot traffic, costs and demand before opening stores.",
+    "zh": "展店前先看人流、成本與需求。"
+   },
+   "why": {
+    "en": "Q Burger is 4 to 8 stores behind the leader. A gap alone does not prove there is room for more stores.",
+    "zh": "Q Burger 落後領先者 4 到 8 家，但有差距不代表還有展店空間。"
+   }
+  },
+  {
+   "ic": "👀",
+   "v": {
+    "en": "Watch first",
+    "zh": "優先關注"
+   },
+   "w": {
+    "en": "My Warm Day",
+    "zh": "麥味登"
+   },
+   "do": {
+    "en": "Follow its openings, promotions and launches. Keep comparing the other two rivals.",
+    "zh": "追蹤展店、促銷與新品，並持續比較另外兩家對手。"
+   },
+   "why": {
+    "en": "It has the most stores (99) and shares all 12 districts with Q Burger.",
+    "zh": "門市最多（99 家），而且 12 區都和 Q Burger 重疊。"
+   }
+  },
+  {
+   "ic": "⚖️",
+   "v": {
+    "en": "Compare",
+    "zh": "先比較"
+   },
+   "w": {
+    "en": "Ordering, loyalty, prices, formats",
+    "zh": "點餐、會員、價格、店型"
+   },
+   "do": {
+    "en": "Find out where Q Burger is really better before claiming an advantage.",
+    "zh": "先找出 Q Burger 真正比較好的地方，再說是優勢。"
+   },
+   "why": {
+    "en": "All four brands already have an app or LINE channel.",
+    "zh": "四個品牌都已經有 App 或 LINE 管道。"
+   }
+  },
+  {
+   "ic": "🧪",
+   "v": {
+    "en": "Test",
+    "zh": "小規模測試"
+   },
+   "w": {
+    "en": "Delivery and co-branding",
+    "zh": "外送與聯名"
+   },
+   "do": {
+    "en": "Try them at suitable stores and measure the added value.",
+    "zh": "選適合的門市試行，並評估增加的價值。"
+   },
+   "why": {
+    "en": "Partners may add convenience or choice. A partnership alone does not prove added value.",
+    "zh": "合作可能增加便利或選擇，但有合作不等於有附加價值。"
+   }
+  }
+ ],
+ "collab_steps": [
+  {
+   "who": [
+    "Koko",
+    "Natalia"
+   ],
+   "t": {
+    "en": "Collect stores",
+    "zh": "蒐集門市"
+   },
+   "d": {
+    "en": "Store lists for four brands, using the same population data",
+    "zh": "四個品牌的門市清單，並統一人口資料"
+   }
+  },
+  {
+   "who": [
+    "Kenny"
+   ],
+   "t": {
+    "en": "Find evidence",
+    "zh": "整理證據"
+   },
+   "d": {
+    "en": "Public sources for strategy and theory",
+    "zh": "策略與理論的公開來源"
+   }
+  },
+  {
+   "who": [
+    "Angus"
+   ],
+   "t": {
+    "en": "Compare brands",
+    "zh": "比較品牌"
+   },
+   "d": {
+    "en": "Four-brand comparison and insights",
+    "zh": "四品牌比較與洞察"
+   }
+  },
+  {
+   "who": [
+    "Ruby"
+   ],
+   "t": {
+    "en": "Build the Agent",
+    "zh": "建立 Agent"
+   },
+   "d": {
+    "en": "Brand news, weekly reports and submission",
+    "zh": "品牌新聞、週報與繳交"
+   }
+  },
+  {
+   "who": [
+    "Tina"
+   ],
+   "t": {
+    "en": "Put it together",
+    "zh": "整合網站"
+   },
+   "d": {
+    "en": "Website, media and deployment",
+    "zh": "網站、影音與部署"
+   }
+  },
+  {
+   "who": [
+    "All"
+   ],
+   "t": {
+    "en": "Check and fix",
+    "zh": "檢查修正"
+   },
+   "d": {
+    "en": "Everyone reviews their own section",
+    "zh": "每個人檢查自己的區塊"
+   }
+  }
+ ],
+ "report_advice": {
+  "2026-W43.json": {
+   "en": "Record how many new app members the opening offer brings, and use the result when planning offers in Taipei.",
+   "zh": "記錄開幕優惠帶來多少新 App 會員，規劃臺北的優惠時可以參考。"
+  },
+  "2026-W44.json": {
+   "en": "Show the sourcing and inspection information in stores and in the app, so customers can easily see it.",
+   "zh": "把食材採購與檢驗說明放在門市和 App，讓顧客容易看到。"
+  },
+  "2026-W45.json": {
+   "en": "Track sales and repeat orders of the winter dish before deciding how long to keep it.",
+   "zh": "追蹤冬季新品的銷量與回購，再決定要賣多久。"
+  },
+  "2026-W46.json": {
+   "en": "My Warm Day also promotes its ingredients. Q Burger could label its coffee and milk clearly on the menu and in the app.",
+   "zh": "麥味登也在強調食材。Q Burger 可以在菜單和 App 清楚標示咖啡豆與鮮乳的特色。"
+  },
+  "2026-W47.json": {
+   "en": "Compare Laya Burger's opening offer with Q Burger's own app-member offers.",
+   "zh": "把拉亞漢堡的開幕優惠，和自己的 App 會員優惠做比較。"
+  },
+  "2026-W48.json": {
+   "en": "After the Doritos launch, record sales and new app members. Also check how music is managed across stores.",
+   "zh": "多力多滋聯名上市後，記錄銷量與新會員數；同時檢查各門市怎麼管理公播音樂。"
+  },
+  "2026-W49.json": {
+   "en": "Review the results of Q Burger's own Doritos campaign before choosing the next partner.",
+   "zh": "先看自己和多力多滋聯名的成效，再決定下一個合作對象。"
+  },
+  "2026-W50.json": {
+   "en": "Check sales of the three avocado meals at selected stores before offering them more widely.",
+   "zh": "先看三款酪梨餐在指定門市的銷售，再決定是否擴大販售。"
+  }
+ },
+ "weeks": [
+  {
+   "when": "W12",
+   "title": {
+    "en": "Test the data sources",
+    "zh": "測試資料來源"
+   },
+   "did": {
+    "en": "We tested store lists, the Nanmen case area, trend events and the Gemini API, then checked the results.",
+    "zh": "測試門市清單、南門案例圈、趨勢事件與 Gemini API，再查核結果。"
+   },
+   "learned": {
+    "en": "Results depend on what a website lets us read. Keep the source link, date and review status beside each claim.",
+    "zh": "結果取決於網站讓我們讀到什麼。每項說法旁都要保留來源、日期與查核狀態。"
+   },
+   "ic": "🧪",
+   "people": {
     "Koko": {
-      "html": true,
-      "en": "<p>Taipei breakfast store data collector and density analyst.</p><p><b>What I did:</b> I collected, cleaned and checked the Taipei store lists and district densities for My Warm Day and Good Morning MACC. I expanded My Warm Day's coverage from 5 districts to all 12 using the official directory.</p><p><b>What I learned:</b> I learned how partial listings skew comparisons and why clear lower-bound labels prevent misleading conclusions.</p>",
-      "zh": "<p>臺北早餐門市資料蒐集與密度分析。</p><p><b>我做了什麼：</b>我蒐集、整理並核對麥味登與早安美芝城的臺北門市清單與各區密度，並用官方門市清單把麥味登的覆蓋範圍從 5 區擴大到 12 區。</p><p><b>我學到什麼：</b>我學到不完整的清單會讓比較失真，以及清楚標示下限能避免誤導的結論。</p>"
-    },
-    "Angus": {
-      "html": true,
-      "en": "<p>I connect four-brand store data with resource similarity insights.</p><p><b>What I did:</b> I compared the resources of four Taipei breakfast chains on four operational dimensions, with source links and clear markers for missing items. I also helped align the comparison findings and data limits on the website.</p><p><b>What I learned:</b> I learned how to pair brand observations with explicit evidence limits so comparisons stay clear and verifiable.</p>",
-      "zh": "<p>我把四個品牌的門市資料與資源相似性連結起來。</p><p><b>我做了什麼：</b>我從四個營運面向比較臺北四家早餐連鎖品牌的資源，附上來源連結，並清楚標出缺少的資料。我也協助統整網站的比較發現與資料限制。</p><p><b>我學到什麼：</b>我學會在觀察品牌時，同時寫清楚證據的限制，讓比較清楚又可以查證。</p>"
+     "en": "Tested the My Warm Day list",
+     "zh": "測試麥味登門市清單"
     },
     "Natalia": {
-      "html": true,
-      "en": "<p>I am Natalia, a fourth-year IPCM student.</p><p><b>What I did:</b> I worked on store distribution, density analysis and data verification. I organized store data and calculated store density to compare breakfast brands across Taipei's districts. I also prepared the project overview video.</p><p><b>What I learned:</b> I learned how to combine reliable data, AI tools and visual storytelling to communicate business competition more clearly in a practical project.</p>",
-      "zh": "<p>我是 Natalia，IPCM 四年級學生。</p><p><b>我做了什麼：</b>我負責門市分布、密度分析與資料核對。我整理門市資料並計算門市密度，比較各早餐品牌在臺北各行政區的布局，也製作專案介紹影片。</p><p><b>我學到什麼：</b>我學會在實作專案中結合可靠的資料、AI 工具與視覺敘事，把商業競爭說得更清楚。</p>"
+     "en": "Mapped the Nanmen case area",
+     "zh": "整理南門案例圈"
+    },
+    "Kenny": {
+     "en": "Checked the test results",
+     "zh": "查核測試結果"
+    },
+    "Angus": {
+     "en": "Tested the Q Burger list",
+     "zh": "測試 Q Burger 門市清單"
+    },
+    "Ruby": {
+     "en": "Tested trend events and Gemini",
+     "zh": "測試趨勢事件與 Gemini"
+    },
+    "Tina": {
+     "en": "Combined all test results",
+     "zh": "整合所有測試結果"
     }
+   }
   },
-  "appendix_ai": {
-    "html": true,
-    "en": "<div class=\"table-wrap\"><table><tr><th>Who</th><th>Tool and use</th><th>How it was checked</th></tr><tr><td>Kenny</td><td>ChatGPT: finding candidate public sources, drafting bilingual paraphrases and organizing the evidence table.</td><td>Facts were compared with the original brand pages or developer listings. Kenny's final review is pending.</td></tr><tr><td>Tina</td><td>Claude: translating text between English and Chinese, writing website code, and shortening or drafting website text.</td><td>Group review is pending.</td></tr><tr><td>Koko</td><td>Gemini Notebook: cleaning and deduplicating store lists, structuring the CSV files and drafting the English self-intro.</td><td>Checked district counts by hand, compared duplicate addresses with official pages and proofread the English.</td></tr><tr><td>Natalia</td><td>ChatGPT: organizing data, understanding analysis methods and drafting English video scripts.</td><td>Compared the outputs with project data and team instructions.</td></tr><tr><td>Angus</td><td>Gemini: drafting and structuring the Resource Similarity comparison and the intro text.</td><td>Cross-checked against W14 data, source links and the work plan.</td></tr><tr><td>Ruby</td><td>ChatGPT: research question, Trend Agent planning, PRD, team work plans, presentation scripts, FAQ and conclusion.</td><td>Checked tasks against the instructor's announcements and team decisions, and brand rankings against store counts in each district.</td></tr><tr><td>Ruby</td><td>Codex: developing and debugging the Trend Agent.</td><td>Reran the workflow, then checked test results, event fields, source links and GitHub Actions logs.</td></tr><tr><td>Ruby</td><td>Google Gemini (Gemini API): turning brand news into candidate events with dates and summaries.</td><td>Compared dates and summaries with the original announcements, and flagged items with too little text.</td></tr><tr><td>Trend Agent</td><td>The live answer is generated by AI from brand announcements.</td><td>Live answers are not checked by the team. Open the source links to verify them.</td></tr><tr><td>Group, W12 tests</td><td>AI-assisted extraction of trend events and a Gemini API test.</td><td>4 of 23 events were confirmed by a person at that time.</td></tr></table></div>",
-    "zh": "<div class=\"table-wrap\"><table><tr><th>誰</th><th>工具與用途</th><th>如何查核</th></tr><tr><td>Kenny</td><td>ChatGPT：尋找可能的公開來源、草擬雙語改寫、整理證據表。</td><td>已對照品牌原始頁面或開發商頁面。Kenny 的最終確認待完成。</td></tr><tr><td>Tina</td><td>Claude：中英翻譯、撰寫網站程式、精簡或草擬網站文字。</td><td>全組確認待完成。</td></tr><tr><td>Koko</td><td>Gemini Notebook：整理門市清單並刪除重複、建立 CSV 欄位、草擬英文自我介紹。</td><td>人工核對各區家數、對照官方頁面檢查重複地址，並校對英文。</td></tr><tr><td>Natalia</td><td>ChatGPT：整理資料、了解分析方法、草擬英文影片腳本。</td><td>與專案資料及小組說明比對。</td></tr><tr><td>Angus</td><td>Gemini：草擬並整理資源相似性比較與自我介紹。</td><td>與 W14 資料、來源連結及工作計畫交叉核對。</td></tr><tr><td>Ruby</td><td>ChatGPT：研究問題、趨勢 Agent 規劃、PRD、小組工作計畫、簡報講稿、FAQ 與結論。</td><td>對照老師公告與小組決定檢查任務，並用各區門市數核對品牌排名。</td></tr><tr><td>Ruby</td><td>Codex：開發趨勢 Agent 並除錯。</td><td>重新執行流程，檢查測試結果、事件欄位、來源連結與 GitHub Actions 紀錄。</td></tr><tr><td>Ruby</td><td>Google Gemini（Gemini API）：把品牌新聞整理成附日期與摘要的候選事件。</td><td>與原始公告比對日期與摘要，並標出內文不足的項目。</td></tr><tr><td>趨勢 Agent</td><td>即時回答由 AI 根據品牌公告產生。</td><td>即時回答未經組員查核，請開啟來源連結確認。</td></tr><tr><td>全組，W12 測試</td><td>用 AI 輔助擷取趨勢事件，並測試 Gemini API。</td><td>當時 23 筆事件中，有 4 筆經人工確認。</td></tr></table></div>"
-  },
-  "appendix_sources": {
-    "html": true,
-    "en": "<div class=\"table-wrap\"><table><tr><th>Used for</th><th>Source</th><th>Credit and limits</th></tr><tr><td>Store counts and map</td><td>Official store lists of all four brands; Taipei food-ingredient registry for My Warm Day; Google Maps check for Good Morning MACC</td><td>The Good Morning MACC list is incomplete, so its count is a minimum.</td></tr><tr><td>Stores per 10,000 residents</td><td><a href=\"https://data.gov.tw/dataset/128370\" target=\"_blank\" rel=\"noopener\">Taipei registered population, October 2026</a></td><td>Government open data. Registered residents are not the same as breakfast demand.</td></tr><tr><td>Map</td><td>OpenStreetMap; <a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">district boundaries</a></td><td>© OpenStreetMap contributors. Boundaries: MOI NLSC, Open Government Data License v1.0.</td></tr><tr><td>Strategy theory</td><td>Chen (1996), <a href=\"https://doi.org/10.5465/amr.1996.9602161567\" target=\"_blank\" rel=\"noopener\">Competitor analysis and interfirm rivalry</a>; Brandenburger &amp; Nalebuff, Co-opetition (1996); Parker, Van Alstyne &amp; Choudary, Platform Revolution (2016)</td><td>Paraphrased and cited. No book text is reproduced.</td></tr><tr><td>Weekly reports</td><td>Brand announcements, linked beside each event</td><td>Each event keeps its original link.</td></tr><tr><td>Strategy evidence</td><td>Brand websites, app listings and delivery listings in the table below</td><td>Paraphrased with links. Brand names belong to their owners.</td></tr></table></div>",
-    "zh": "<div class=\"table-wrap\"><table><tr><th>用途</th><th>來源</th><th>致謝與限制</th></tr><tr><td>門市數與地圖</td><td>四個品牌的官方門市清單；麥味登另參考臺北市食材登錄平台；早安美芝城另以 Google 地圖核對</td><td>早安美芝城的清單不完整，家數是下限。</td></tr><tr><td>每萬人門市數</td><td><a href=\"https://data.gov.tw/dataset/128370\" target=\"_blank\" rel=\"noopener\">臺北市 2026 年 10 月戶籍人口</a></td><td>政府開放資料。戶籍人口不等於早餐需求。</td></tr><tr><td>地圖</td><td>OpenStreetMap；<a href=\"https://data.gov.tw/dataset/7441\" target=\"_blank\" rel=\"noopener\">行政區界線</a></td><td>© OpenStreetMap 貢獻者。界線：內政部國土測繪中心，政府資料開放授權條款第 1 版。</td></tr><tr><td>策略理論</td><td>Chen（1996），<a href=\"https://doi.org/10.5465/amr.1996.9602161567\" target=\"_blank\" rel=\"noopener\">Competitor analysis and interfirm rivalry</a>；Brandenburger 與 Nalebuff，《Co-opetition》（1996）；Parker、Van Alstyne 與 Choudary，《Platform Revolution》（2016）</td><td>以改寫方式引用，沒有轉載書本原文。</td></tr><tr><td>週報</td><td>品牌公告，連結附在每則事件旁</td><td>每則事件都保留原始連結。</td></tr><tr><td>策略證據</td><td>品牌官網、App 上架頁與外送頁面，列在下表</td><td>以改寫方式引用並附連結。品牌名稱屬於各自的權利人。</td></tr></table></div>"
-  },
-  "timeline": [
-    {
-      "when": "W12",
-      "title": {
-        "en": "Test the data sources",
-        "zh": "測試資料來源"
-      },
-      "did": {
-        "en": "We tested store lists, the Nanmen case area, trend events and the Gemini API, then checked the results.",
-        "zh": "測試門市清單、南門案例圈、趨勢事件與 Gemini API，再查核結果。"
-      },
-      "learned": {
-        "en": "Results depend on what a website lets us read. Keep the source link, date and review status beside each claim.",
-        "zh": "結果取決於網站讓我們讀到什麼。每項說法旁都要保留來源、日期與查核狀態。"
-      }
+  {
+   "when": "W13",
+   "ic": "🧭",
+   "title": {
+    "en": "Widen the question",
+    "zh": "擴大研究範圍"
+   },
+   "did": {
+    "en": "We built a first working version with Q Burger, My Warm Day and one case area. Our teacher then suggested comparing more chains.",
+    "zh": "做出第一個可運作的版本，包含 Q Burger、麥味登與一個案例區。老師接著建議比較更多連鎖品牌。"
+   },
+   "learned": {
+    "en": "One small area could not show who leads Taipei. We moved to four brands and 12 districts.",
+    "zh": "只看一個小區域，看不出誰領先臺北。我們因此改成比較四個品牌、12 個行政區。"
+   },
+   "people": {
+    "Koko": {
+     "en": "Prepared My Warm Day stores",
+     "zh": "整理麥味登門市"
     },
-    {
-      "when": "W14",
-      "title": {
-        "en": "Build the four-brand comparison",
-        "zh": "建立四品牌比較"
-      },
-      "did": {
-        "en": "We combined store data, population data and strategy evidence, then published the first full website.",
-        "zh": "合併門市資料、人口資料與策略證據，並發布第一版完整網站。"
-      },
-      "learned": {
-        "en": "Compare the same function across brands, and agree on one population figure before calculating density.",
-        "zh": "跨品牌要比較相同的功能；計算密度前，先統一人口數字。"
-      }
+    "Natalia": {
+     "en": "Compared two Nanmen stores",
+     "zh": "比較南門圈兩家門市"
     },
-    {
-      "when": "W15",
-      "title": {
-        "en": "Review and revise",
-        "zh": "檢查與修正"
-      },
-      "did": {
-        "en": "We reviewed the website, rechecked three theory citations, completed My Warm Day's store list and added past weekly reports.",
-        "zh": "檢查網站、重新核對三項理論引用、補齊麥味登的門市清單，並補上過去的週報。"
-      },
-      "learned": {
-        "en": "A partial list can hide the real leader. My Warm Day went from 15 to 99 confirmed stores once all 12 districts were covered, and our main finding changed.",
-        "zh": "不完整的清單會掩蓋真正的領先者。麥味登補齊 12 區後，從 15 家變成 99 家，我們的主要發現也跟著改變。"
-      }
+    "Kenny": {
+     "en": "Wrote theory cards and evidence",
+     "zh": "撰寫理論卡與證據"
+    },
+    "Angus": {
+     "en": "Checked Q Burger stores",
+     "zh": "檢查 Q Burger 門市"
+    },
+    "Ruby": {
+     "en": "Tested the Agent workflow",
+     "zh": "測試 Agent 流程"
+    },
+    "Tina": {
+     "en": "Built a local test site",
+     "zh": "建立本機測試網站"
     }
-  ],
-  "mc_table": {
-    "en": "<div class=\"table-wrap\"><table><tr><th>Rival</th><th>Districts shared with Q Burger</th><th>Shared districts</th><th>Data status</th></tr><tr><td>My Warm Day</td><td>12 / 12</td><td>Beitou, Shilin, Neihu, Datong, Zhongshan, Songshan, Nangang, Wanhua, Zhongzheng, Da'an, Xinyi, Wenshan</td><td>Complete list</td></tr><tr><td>Laya Burger</td><td>11 / 12</td><td>Beitou, Shilin, Neihu, Datong, Zhongshan, Songshan, Nangang, Zhongzheng, Da'an, Xinyi, Wenshan</td><td>Complete list</td></tr><tr><td>Good Morning MACC</td><td>≥10 / 12</td><td>Shilin, Neihu, Datong, Zhongshan, Songshan, Wanhua, Zhongzheng, Da'an, Xinyi, Wenshan</td><td>Lower bound</td></tr></table></div>",
-    "zh": "<div class=\"table-wrap\"><table><tr><th>對手</th><th>與 Q Burger 重疊的行政區</th><th>重疊行政區</th><th>資料狀態</th></tr><tr><td>麥味登</td><td>12 / 12</td><td>北投區、士林區、內湖區、大同區、中山區、松山區、南港區、萬華區、中正區、大安區、信義區、文山區</td><td>清單完整</td></tr><tr><td>拉亞漢堡</td><td>11 / 12</td><td>北投區、士林區、內湖區、大同區、中山區、松山區、南港區、中正區、大安區、信義區、文山區</td><td>清單完整</td></tr><tr><td>早安美芝城</td><td>≥10 / 12</td><td>士林區、內湖區、大同區、中山區、松山區、萬華區、中正區、大安區、信義區、文山區</td><td>下限</td></tr></table></div>"
+   }
   },
-  "findings_table": {
-    "en": "<div class=\"table-wrap\"><table><tr><th>Brand</th><th>Source and coverage</th><th>Confirmed stores</th><th>Highest density: stores (per 10,000 residents)</th><th>Limits</th></tr><tr><td><b>My Warm Day</b></td><td>Official store list, all 12 districts, plus 7 stores listed only in the food-ingredient registry</td><td>99</td><td>Xinyi 15 (0.75), Zhongshan 14 (0.67), Songshan 12 (0.65)</td><td>Checked on 12 December 2026. The 7 registry-only stores are not on the official list.</td></tr><tr><td><b>Q Burger</b></td><td>Official store list, all 12 districts</td><td>62</td><td>Wenshan 12 (0.48), Xinyi 7 (0.35), Beitou 8 (0.34)</td><td>Checked by hand; no independent audit.</td></tr><tr><td><b>Laya Burger</b></td><td>Official store list, all 12 districts</td><td>43</td><td>Zhongzheng 7 (0.49), Neihu 7 (0.26), Beitou 5 (0.21)</td><td>No listings found in Wanhua after a manual check.</td></tr><tr><td><b>Good Morning MACC</b></td><td>Official store locator checked on Google Maps</td><td>≥25</td><td>Datong 4 (0.35), Xinyi 6 (0.30), Wenshan 5 (0.20)</td><td>Lower bound. No listings found in Beitou and Nangang, which does not prove there are none.</td></tr></table></div>",
-    "zh": "<div class=\"table-wrap\"><table><tr><th>品牌</th><th>來源與覆蓋</th><th>已確認門市</th><th>密度最高的行政區：家數（每萬人）</th><th>限制</th></tr><tr><td><b>麥味登</b></td><td>官方門市清單，12 區完整，另加 7 家只列在食材登錄平台的門市</td><td>99</td><td>信義區 15 (0.75)、中山區 14 (0.67)、松山區 12 (0.65)</td><td>2026 年 12 月 12 日查核。7 家只列在登錄平台的門市不在官方清單上。</td></tr><tr><td><b>Q Burger</b></td><td>官方門市清單，12 區完整</td><td>62</td><td>文山區 12 (0.48)、信義區 7 (0.35)、北投區 8 (0.34)</td><td>人工查核，未經獨立稽核。</td></tr><tr><td><b>拉亞漢堡</b></td><td>官方門市清單，12 區完整</td><td>43</td><td>中正區 7 (0.49)、內湖區 7 (0.26)、北投區 5 (0.21)</td><td>人工查核後，萬華區未查到門市。</td></tr><tr><td><b>早安美芝城</b></td><td>官網門市據點，並以 Google 地圖核對</td><td>≥25</td><td>大同區 4 (0.35)、信義區 6 (0.30)、文山區 5 (0.20)</td><td>下限。北投與南港未查到門市，不代表確定沒有。</td></tr></table></div>"
-  },
-  "conclusion": {
-    "html": true,
-    "en": "<p>Q Burger has 62 confirmed stores across all 12 Taipei districts, supported by online ordering, member points and coupons in its app (<code>QB01</code>, <code>QB02</code>). It leads in Beitou, Wanhua and Wenshan, while My Warm Day leads in 7 districts with 99 stores. We recommend that Q Burger keep service quality high in its dense districts, review store formats and digital ordering in low-density districts such as Da'an, and track rivals' moves with dated evidence. Density uses October 2026 registered population. Good Morning MACC (25 stores) is a lower bound, and our sources give no usage, commission or data-rights figures, so cross-brand comparisons should be read with care.</p>",
-    "zh": "<p>Q Burger 在臺北市 12 區共有 62 家已確認門市，並以 App 提供線上訂餐、會員集點與優惠券（<code>QB01</code>、<code>QB02</code>）。它在北投、萬華與文山領先，麥味登則以 99 家門市在 7 區領先。建議 Q Burger 在高密度行政區維持營運品質，在大安等低密度行政區評估門市型態與數位點餐，並用具日期的證據追蹤對手動作。密度以 2026 年 10 月戶籍人口計算。早安美芝城（25 家）是下限，我們的來源也沒有使用率、抽成或資料權利的數字，跨品牌比較應審慎解讀。</p>"
-  },
-  "agent_faq": [
-    {
-      "q": {
-        "en": "What can I do with Breakfast Atlas?",
-        "zh": "這個網站能幫我做什麼？"
-      },
-      "a": {
-        "en": "<p>Breakfast Atlas helps you see where Q Burger leads in store count and where rival chains have a stronger presence across Taipei City. You can also follow recent brand news, such as product launches, collaborations, and store openings.</p>",
-        "zh": "<p>Breakfast Atlas 能幫你看出 Q Burger 在臺北市哪些行政區的門市數領先，以及哪些區的競爭品牌有更多門市。你也可以追蹤品牌的近期動態，例如新品上市、聯名和展店。</p>"
-      }
+  {
+   "when": "W14",
+   "title": {
+    "en": "Build the four-brand comparison",
+    "zh": "建立四品牌比較"
+   },
+   "did": {
+    "en": "We combined store data, population data and strategy evidence, then published the first full website.",
+    "zh": "合併門市資料、人口資料與策略證據，並發布第一版完整網站。"
+   },
+   "learned": {
+    "en": "Compare the same function across brands, and agree on one population figure before calculating density.",
+    "zh": "跨品牌要比較相同的功能；計算密度前，先統一人口數字。"
+   },
+   "ic": "🏗️",
+   "people": {
+    "Koko": {
+     "en": "My Warm Day and MACC stores",
+     "zh": "麥味登與早安美芝城門市"
     },
-    {
-      "q": {
-        "en": "How does the AI Agent work?",
-        "zh": "AI Agent 是如何運作的？"
-      },
-      "a": {
-        "en": "<p>The AI Agent collects information from official brand announcements and organizes it by brand, announcement date, topic, and original source. It uses Gemini to analyze the collected information and generate news summaries from Q Burger’s perspective. The results are presented as brand news summaries and weekly reports, with original source links for verification.</p>",
-        "zh": "<p>AI Agent 蒐集各品牌的官方公告，並依照品牌、公告日期、主題及原始來源整理資料。接著使用 Gemini 分析蒐集到的資訊，從 Q Burger 的角度產生新聞摘要。分析結果以品牌新聞摘要及歷史週報呈現，並附上原始來源連結，方便使用者查證。</p>"
-      }
+    "Natalia": {
+     "en": "Q Burger and Laya stores, video",
+     "zh": "Q Burger 與拉亞門市、影片"
     },
-    {
-      "q": {
-        "en": "Why do some weekly reports cover a different month from when the event takes place?",
-        "zh": "為什麼有些週報涵蓋的期間，會和活動舉辦的月份不同？"
-      },
-      "a": {
-        "en": "<p>We group events by the date the brand published the announcement. For example, Q Burger announced its Doritos collaboration on November 25, so it appears in the Week 48 report even though the campaign was scheduled to start on December 9.</p>",
-        "zh": "<p>我們按照品牌發布公告的日期判定週次。例如，Q Burger 在 11 月 25 日公布多力多滋聯名，所以這則公告收錄在 W48，而活動預定於 12 月 9 日登場。</p>"
-      }
+    "Kenny": {
+     "en": "Strategy evidence and glossary",
+     "zh": "策略證據與名詞表"
     },
-    {
-      "q": {
-        "en": "How can I use the Agent to compare brands and ask questions I can check?",
-        "zh": "我怎麼用 Agent 比較品牌，並提出可以查證的問題？"
-      },
-      "a": {
-        "en": "<p>Start by comparing what each brand announced, such as Q Burger’s collaboration with Doritos and Laya Burger’s collaboration with ChaTraMue. These announcements might prompt you to ask how often each brand launches collaborations. You can explore earlier weekly reports and check the original sources to see whether a pattern emerges.</p>",
-        "zh": "<p>先比較各品牌發布的消息，例如 Q Burger 與多力多滋合作，拉亞漢堡則與手標泰茶合作。這些公告可能會讓你想進一步了解各品牌多久推出一次聯名。你可以查閱歷史週報及原始資料來源，觀察是否存在特定的品牌行動模式。</p>"
-      }
+    "Angus": {
+     "en": "Four-brand comparison",
+     "zh": "四品牌比較與洞察"
     },
-    {
-      "q": {
-        "en": "Why do the weekly reports include store openings outside Taipei City?",
-        "zh": "地圖只看臺北市，為什麼週報會出現臺北市以外的展店消息？"
-      },
-      "a": {
-        "en": "<p>Our Co-opetition analysis focuses on Taipei City’s 12 districts, using store listings checked by our team and public population data from the Taipei City Government. The weekly reports follow official brand announcements across Taiwan, so they also include store openings outside Taipei City. For more information, see <b>Appendix B: Data sources and credits</b>.</p>",
-        "zh": "<p>我們的競合分析聚焦於臺北市 12 個行政區，使用小組核對過的門市資料及臺北市政府公開的人口資料。週報則追蹤各品牌在全臺發布的官方公告，因此也會收錄臺北市以外的展店消息。詳細資料請見<b>附錄 B： 資料來源與版權致謝</b>。</p>"
-      }
+    "Ruby": {
+     "en": "Agent and weekly reports",
+     "zh": "Agent 與週報"
+    },
+    "Tina": {
+     "en": "Website and deployment",
+     "zh": "網站與部署"
     }
-  ]
+   }
+  },
+  {
+   "when": "W15",
+   "title": {
+    "en": "Review and revise",
+    "zh": "檢查與修正"
+   },
+   "did": {
+    "en": "We reviewed the website, rechecked three theory citations, completed My Warm Day's store list and added past weekly reports.",
+    "zh": "檢查網站、重新核對三項理論引用、補齊麥味登的門市清單，並補上過去的週報。"
+   },
+   "learned": {
+    "en": "A partial list can hide the real leader. My Warm Day went from 15 to 99 confirmed stores once all 12 districts were covered, and our main finding changed.",
+    "zh": "不完整的清單會掩蓋真正的領先者。麥味登補齊 12 區後，從 15 家變成 99 家，我們的主要發現也跟著改變。"
+   },
+   "ic": "✨",
+   "people": {
+    "Koko": {
+     "en": "Completed the My Warm Day list",
+     "zh": "補齊麥味登 12 區清單"
+    },
+    "Natalia": {
+     "en": "Revised the project video",
+     "zh": "修改專案影片"
+    },
+    "Kenny": {
+     "en": "Built the Value Net",
+     "zh": "整理價值網"
+    },
+    "Angus": {
+     "en": "Compared brand resources",
+     "zh": "比較各品牌資源"
+    },
+    "Ruby": {
+     "en": "Wrote the conclusion and FAQ",
+     "zh": "撰寫結論與常見問題"
+    },
+    "Tina": {
+     "en": "Redesigned and checked the site",
+     "zh": "改版並檢查網站"
+    }
+   }
+  }
+ ],
+ "team_year": {
+  "Koko": {
+   "en": "BAITIA · Master's, Year 1",
+   "zh": "BAITIA・碩士班一年級"
+  },
+  "Natalia": {
+   "en": "IPCM · Year 4",
+   "zh": "IPCM・四年級"
+  },
+  "Kenny": {
+   "en": "BAITIA · Master's, Year 1",
+   "zh": "BAITIA・碩士班一年級"
+  },
+  "Angus": {
+   "en": "IPCM · Year 4",
+   "zh": "IPCM・四年級"
+  },
+  "Ruby": {
+   "en": "IBS · Master's, Year 1",
+   "zh": "IBS・碩士班一年級"
+  },
+  "Tina": {
+   "en": "IBS · Year 3",
+   "zh": "IBS・三年級"
+  }
+ }
 }
