@@ -755,10 +755,23 @@ window.speechSynthesis?.getVoices();  // start loading voices early so the prefe
   if (index.status === "fulfilled") {
     const all = [...index.value.reports].sort((a, b) => (a.period < b.period ? 1 : -1));
     // Hide placeholder reports: keep a report only if it has at least one real event.
-    const keep = await Promise.all(all.map((m) => getJSON("data/reports/" + m.file)
-      .then((r) => (r.events || []).some((e) => e.event_id && !/TBD/.test(e.event_id)))
-      .catch(() => false)));
-    state.reports = all.filter((_, i) => keep[i]);
+// Show approved reports, including approved placeholders.
+const keep = await Promise.all(
+    all.map((entry) =>
+        getJSON("data/reports/" + entry.file)
+            .then((report) => {
+                if (report.approved !== true) return false;
+                if (report.placeholder === true) return true;
+                if (report.placeholder !== false) return false;
+
+                return (report.events || []).some(
+                    (event) => event.event_id && !/TBD/.test(event.event_id)
+                );
+            })
+            .catch(() => false)
+    )
+);
+state.reports = all.filter((_, i) => keep[i]);
   }
   renderAll();
   if (state.reports[0]) openReport(state.reports[0].file);
