@@ -337,7 +337,7 @@ async function openReport(file) {
 function reportHTML(rep, meta) {
   if (!rep) return `<p class="note">Report file missing.</p>`;
   const adv = state.content?.report_advice?.[meta?.file];
-  const src = rep.run_source === "backfill" ? t("rep.backfill") : rep.run_source === "manual" ? t("rep.manual") : t("rep.scheduled");
+  const src = rep.run_source === "backfill" ? t("rep.backfill") : /^manual/.test(rep.run_source || "") ? t("rep.manual") : t("rep.scheduled");
   return `<p><span class="tag">${esc(src)}</span> ${t("rep.period")}: <b>${esc(rep.period)}</b> · ${t("rep.run")}: ${isDate(rep.run_date) ? esc(rep.run_date) : t("rep.runTbd")}</p>
     ${rep.placeholder ? `<p><span class="ph-tag">${t("ph")}</span></p>` : ""}
     <h3>${t("rep.qb")}</h3><p>${esc(loc(rep.q_burger_implication))}</p>${adv ? `<div class="rep-adv"><b>💡 ${t("rep.adv")}</b><p>${esc(loc(adv))}</p></div>` : ""}
