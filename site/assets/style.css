@@ -595,3 +595,4 @@ dialog#bioBox::backdrop{background:rgba(30,22,16,.5);backdrop-filter:blur(3px)}
   #printDoc footer{margin-top:18px;border-top:1px solid #e0d3c0;padding-top:6px;font-size:9pt;color:#5d5045}
   @page{size:A4;margin:16mm}
 }
+.pm-fig figcaption small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--muted)}
