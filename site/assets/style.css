@@ -596,3 +596,8 @@ dialog#bioBox::backdrop{background:rgba(30,22,16,.5);backdrop-filter:blur(3px)}
   @page{size:A4;margin:16mm}
 }
 .pm-fig figcaption small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--muted)}
+
+/* Course ID for live answers */
+.ag-id{margin:0 0 16px;padding:14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}.ag-id[hidden]{display:none}.ag-id label{display:block;margin-bottom:8px;font-weight:700}
+.ag-id form>div{display:flex;gap:8px}.ag-id input{flex:1;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:16px}
+.ag-id button{min-height:44px}.ag-id .note{margin:8px 0 0}.ag-ok{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;font-weight:600}.ag-ok button{flex:none}

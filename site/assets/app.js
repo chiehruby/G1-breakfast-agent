@@ -4,6 +4,7 @@ const CONFIG = {
   AGENT_URL: "",
   AGENT_TIMEOUT_MS: 60000,
   AGENT_BRANDS: ["qburger", "mwd"],  // brands the live service answers for; add an id here when it supports more
+  AGENT_LOGIN: false,  // true = the service in AGENT_URL checks a course ID. The ID list lives only in that service.
 };
 
 const UI = {
@@ -19,6 +20,8 @@ const UI = {
     "an.platform":"Platform strategy","an.bonus":"(bonus)","an.all":"All four brands",
     "agent.intro":`Answers are not saved. Live responses can be unstable and sometimes time out. The longest wait is ${CONFIG.AGENT_TIMEOUT_MS / 1000} seconds.`,
     "agent.district":"Or pick a district:","agent.pick":"— choose —","agent.searching":`Searching the latest news and analysing… (up to ${CONFIG.AGENT_TIMEOUT_MS / 1000} seconds)`,
+    "id.label":"Student or staff ID","id.go":"Unlock","id.hint":"Students and TAs: enter your student ID. Teachers: enter your staff ID. Live answers are only for people in this course. Everyone can still read the weekly reports.","id.checking":"Checking…","id.ok":"Live Agent unlocked. {n} live answers left today.","id.out":"Sign out","id.use":"Each live answer counts once. Failed answers and switching language do not count.","id.other":"This answer is in Chinese.","id.again":"Get an English answer","id.cost":"Uses one live answer.",
+    "id.denied":"We could not find this ID. Please check it and try again.","id.fail":"We could not check your ID right now. Please try again later.","id.need":"Enter your ID to get a live answer.","id.limit":"You have used all your live answers for today.","id.week":"Showing the latest weekly report that mentions {b}.",
     "agent.fallback":"The live Agent is not available right now. Showing the latest weekly report instead.",
     "agent.fbBrand":"The live Agent is not available right now. Showing the latest weekly report that mentions {b}.","agent.noLive":"Live answers do not cover {b} yet. Showing the latest weekly report that mentions it.","agent.noNews":"Live answers do not cover {b} yet, and our weekly reports have no announcements from it so far. This does not mean the brand had no news.","agent.live":"AI live analysis, not checked by the team.","agent.sources":"Sources",
     "rep.note":"Each run is saved as a new report. Older reports are never overwritten. If the current week’s report isn’t available by 7:00 p.m. Taiwan time on the scheduled release day, our team will publish it manually.","rep.period":"Reporting period","rep.run":"Run date",
@@ -49,6 +52,8 @@ const UI = {
     "an.platform":"平台策略","an.bonus":"（加分）","an.all":"四品牌合計",
     "agent.intro":`結果不會存檔。即時回應目前不太穩定，偶爾可能逾時。最多等待 ${CONFIG.AGENT_TIMEOUT_MS / 1000} 秒。`,
     "agent.district":"或選一個行政區：","agent.pick":"— 請選擇 —","agent.searching":`正在搜尋最新新聞並分析…（等待上限為 ${CONFIG.AGENT_TIMEOUT_MS / 1000} 秒）`,
+    "id.label":"學號或工號","id.go":"解鎖","id.hint":"學生和助教請輸入學號，老師請輸入工號。即時回答只開放這門課的人使用。週報大家都可以看。","id.checking":"檢查中…","id.ok":"已解鎖，今天還可以用 {n} 次即時回答。","id.out":"登出","id.use":"每次即時回答算一次，回答失敗或切換語言都不扣次數。","id.other":"這份回答是英文的。","id.again":"產生中文回答","id.cost":"會用掉一次即時回答。",
+    "id.denied":"找不到這個號碼，請檢查後再試一次。","id.fail":"現在無法檢查號碼，請稍後再試。","id.need":"輸入學號或工號，才能使用即時回答。","id.limit":"你今天的即時回答次數用完了。","id.week":"先顯示最近一期提到「{b}」的週報。",
     "agent.fallback":"即時 Agent 目前無法使用，改顯示最新一期週報。",
     "agent.fbBrand":"即時 Agent 目前無法使用，改顯示最近一期提到「{b}」的週報。","agent.noLive":"{b}目前還不支援即時回答，改顯示最近一期有它消息的週報。","agent.noNews":"{b}目前還不支援即時回答，週報也還沒有收錄它的公告。這不代表品牌沒有動態。","agent.live":"AI 即時分析，未經組員查核。","agent.sources":"來源",
     "rep.note":"每次執行都另存新報告，舊報告不會被覆蓋。如果當週週報在預定發布日晚上 7:00（台灣時間）前還沒上線，會由我們團隊手動發布。","rep.period":"報告期間","rep.run":"執行日期",
@@ -335,6 +340,7 @@ function renderMap() {
     $("#rsTable").innerHTML = `<tr><th>${t("tbl.brand")}</th>${d.rs.cols.map((c) => `<th>${esc(loc(c))}</th>`).join("")}</tr>` +
       d.rs.rows.map((r) => `<tr><td>${esc(loc(r.brand))}</td>${r.vals.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("");
   }
+  renderAccess();
   $("#agentBrands").innerHTML = d.brands.map((b) => `<button data-brand="${esc(b.id)}" style="--b:${brandColor(b.id)}"><i aria-hidden="true"></i>${esc(loc(b.name))}</button>`).join("");
 }
 
@@ -399,13 +405,62 @@ function exportPdf(kind) {
 let lastAgentPayload = null;
 let agentRequestId = 0;
 
-async function askAgent(payload) {
+// Course-only access. The ID stays in this browser tab and is checked by the service, never here.
+let idLeft = null;
+const courseId = () => { try { return sessionStorage.getItem("courseId") || ""; } catch { return ""; } };
+function setCourseId(id, left) {
+  try { id ? sessionStorage.setItem("courseId", id) : sessionStorage.removeItem("courseId"); } catch { /* private mode */ }
+  idLeft = id && Number.isFinite(left) ? left : null;
+}
+function renderAccess(msg = "") {
+  const box = $("#agentAccess");
+  if (!box) return;
+  box.hidden = !CONFIG.AGENT_LOGIN;
+  if (box.hidden) return;
+  box.innerHTML = idLeft !== null
+    ? `<p class="ag-ok"><span>🔓 ${esc(t("id.ok").replace("{n}", idLeft))}</span><button type="button" id="idOut">${t("id.out")}</button></p><p class="note">${t("id.use")}</p>`
+    : `<form id="idForm"><label for="idIn">🔒 ${t("id.label")}</label><div><input id="idIn" inputmode="numeric" autocomplete="off" maxlength="12" required aria-describedby="idMsg"><button type="submit">${t("id.go")}</button></div><p class="note" id="idMsg" role="status">${esc(msg || t("id.hint"))}</p></form>`;
+}
+async function checkId(id) {
+  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const res = await fetch(CONFIG.AGENT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ topic: "check_access", id }), signal: controller.signal });
+    const r = await res.json();
+    if (r.ok === true) { setCourseId(id, r.remaining); return ""; }
+    if (r.error === "ACCESS_DENIED") { setCourseId(""); return t("id.denied"); }
+    return t("id.fail");
+  } catch { return t("id.fail"); } finally { clearTimeout(timer); }
+}
+document.addEventListener("submit", async (e) => {
+  if (e.target.id !== "idForm") return;
+  e.preventDefault();
+  const id = $("#idIn").value.replace(/\s/g, ""), btn = e.target.querySelector("button");
+  if (!id) return;
+  btn.disabled = true; $("#idMsg").textContent = t("id.checking");
+  renderAccess(await checkId(id));
+  ($("#idIn") || $("#idOut")).focus();
+});
+document.addEventListener("click", (e) => { if (e.target.id === "idOut") { setCourseId(""); renderAccess(); $("#idIn").focus(); } });
+
+// Live answers stay in memory, so switching language never asks the service again by itself.
+const liveAnswers = {};
+let agentBusy = 0;  // id of the live request still waiting
+async function askAgent(payload, langSwitch = false) {
+  if (langSwitch && agentBusy && agentBusy === agentRequestId) return;  // let the running request finish
   lastAgentPayload = { ...payload };
   agentPdf = null;
   const brandObj = state.density?.brands.find((b) => b.id === payload.brand), brandName = brandObj ? loc(brandObj.name) : "";
   const pdfTitle = `${t("pdf.live")}${brandName ? `${state.lang === "zh" ? "：" : ": "}${brandName}` : ""}`;
-  const requestId = ++agentRequestId;
+  const requestId = ++agentRequestId, askedLang = state.lang;
   const out = $("#agentOut");
+  if (langSwitch && payload.type === "brand") {
+    const same = liveAnswers[payload.brand + state.lang], other = liveAnswers[payload.brand + (state.lang === "zh" ? "en" : "zh")];
+    if (same) return showAgent(same, { title: pdfTitle, brand: payload.brand, warn: t("pdf.warn") });
+    if (other) {
+      out.innerHTML = `<p class="note">${t("id.other")}</p><p><button type="button" data-brand="${esc(payload.brand)}">${t("id.again")}</button>${CONFIG.AGENT_LOGIN ? ` <small>${t("id.cost")}</small>` : ""}</p>${other}`;
+      return;
+    }
+  }
   out.innerHTML = `<p><span class="spinner"></span>${t("agent.searching")}</p>`;
 
   const unavailable = state.lang === "zh"
@@ -424,7 +479,9 @@ async function askAgent(payload) {
 
   // The current live endpoint handles brand news.
   const liveBrand = CONFIG.AGENT_BRANDS.includes(payload.brand);
-  if (CONFIG.AGENT_URL && payload.type === "brand" && liveBrand) {
+  let locked = CONFIG.AGENT_LOGIN && liveBrand ? (idLeft === null ? "id.need" : idLeft === 0 ? "id.limit" : "") : "";
+  if (CONFIG.AGENT_URL && payload.type === "brand" && liveBrand && !locked && !langSwitch) {
+    agentBusy = requestId;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), CONFIG.AGENT_TIMEOUT_MS);
 
@@ -432,12 +489,18 @@ async function askAgent(payload) {
       const response = await fetch(CONFIG.AGENT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ topic: "brand_news", brand: payload.brand, lang: state.lang }),
+        body: JSON.stringify({ topic: "brand_news", brand: payload.brand, lang: askedLang, ...(CONFIG.AGENT_LOGIN ? { id: courseId() } : {}) }),
         signal: controller.signal,
       });
 
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const result = await response.json();
+      if (CONFIG.AGENT_LOGIN) {
+        if (result.error === "ACCESS_DENIED") { locked = "id.need"; setCourseId(""); }
+        else if (result.error === "DAILY_LIMIT") { locked = "id.limit"; idLeft = 0; }
+        else if (Number.isFinite(result.remaining)) idLeft = result.remaining;
+        renderAccess();
+      }
 if (requestId !== agentRequestId) return;
       const summary = typeof result.summary === "string" ? result.summary.trim() : "";
 
@@ -453,8 +516,9 @@ if (requestId !== agentRequestId) return;
           ? "AI 即時分析，未人工查核"
           : "Live AI analysis, not manually verified";
 
-        showAgent(`<p class="note">${esc(label)}</p>${mdLite(summary)}` +
-          (links ? `<ul class="ag-src">${links}</ul>` : ""), { title: pdfTitle, brand: payload.brand, warn: t("pdf.warn") });
+        liveAnswers[payload.brand + askedLang] = `<p class="note">${esc(label)}</p>${mdLite(summary)}` + (links ? `<ul class="ag-src">${links}</ul>` : "");
+        if (askedLang !== state.lang) { agentBusy = 0; return askAgent(payload, true); }
+        showAgent(liveAnswers[payload.brand + askedLang], { title: pdfTitle, brand: payload.brand, warn: t("pdf.warn") });
         return;
       }
 
@@ -474,6 +538,7 @@ if (requestId !== agentRequestId) return;
       console.warn("Agent request failed, using website fallback:", error.message);
     } finally {
       clearTimeout(timer);
+      if (agentBusy === requestId) agentBusy = 0;
     }
   }
 
@@ -498,7 +563,7 @@ if (requestId !== agentRequestId) return;
         (report.events || []).some((e) => !brandObj || e.brand === brandObj.name.en)
       ) {
         if (requestId !== agentRequestId) return;
-        const why = brandObj ? t(liveBrand ? "agent.fbBrand" : "agent.noLive").replace("{b}", brandName) : t("agent.fallback");
+        const why = locked && brandObj ? `${t(locked)} ${t("id.week").replace("{b}", brandName)}` : brandObj ? t(liveBrand ? "agent.fbBrand" : "agent.noLive").replace("{b}", brandName) : t("agent.fallback");
         showAgent(`<p class="note">${esc(why)}</p>` + reportHTML(report, meta),
           { title: `${t("pdf.week")} ${repName(meta)}`, file: `Breakfast-Atlas_${meta.file.replace(".json", "")}`, warn: t("pdf.warnWeek") });
         return;
@@ -733,7 +798,7 @@ document.addEventListener("click", (e) => {
   renderAll();
 
   if (lastAgentPayload) {
-    askAgent(lastAgentPayload);
+    askAgent(lastAgentPayload, true);
   }
 }
   else if (b.id === "themeBtn") { const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; store.set("theme", n); renderAll(); }
@@ -783,6 +848,8 @@ window.speechSynthesis?.getVoices();  // start loading voices early so the prefe
   setupReveal();
   const [content, density, districts, index, cfg, w15] = await Promise.allSettled([getJSON("data/content.json"), getJSON("data/density.json"), getJSON("data/taipei_districts.geojson"), getJSON("data/reports/index.json"), getJSON("data/config.json"), getJSON("data/w15_content.json")]);
   if (cfg.status === "fulfilled" && cfg.value.AGENT_URL) CONFIG.AGENT_URL = cfg.value.AGENT_URL;
+  if (cfg.status === "fulfilled") CONFIG.AGENT_LOGIN = cfg.value.AGENT_LOGIN === true;
+  if (CONFIG.AGENT_LOGIN && courseId()) checkId(courseId()).then(() => renderAccess());
   if (content.status === "fulfilled") state.content = withW15(content.value, w15.value); else console.error(content.reason);
   if (density.status === "fulfilled") state.density = density.value; else console.error(density.reason);
   if (districts.status === "fulfilled") state.districts = districts.value; else console.error(districts.reason);
