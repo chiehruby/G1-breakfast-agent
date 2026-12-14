@@ -3,6 +3,7 @@ const CONFIG = {
   // Ruby's Apps Script web app URL goes here (no API key in the front end). Empty = use fallback.
   AGENT_URL: "",
   AGENT_TIMEOUT_MS: 60000,
+  AGENT_BRANDS: ["qburger", "mwd"],  // brands the live service answers for; add an id here when it supports more
 };
 
 const UI = {
@@ -19,7 +20,7 @@ const UI = {
     "agent.intro":`Answers are not saved. Live responses can be unstable and sometimes time out. The longest wait is ${CONFIG.AGENT_TIMEOUT_MS / 1000} seconds.`,
     "agent.district":"Or pick a district:","agent.pick":"— choose —","agent.searching":`Searching the latest news and analysing… (up to ${CONFIG.AGENT_TIMEOUT_MS / 1000} seconds)`,
     "agent.fallback":"The live Agent is not available right now. Showing the latest weekly report instead.",
-    "agent.live":"AI live analysis, not checked by the team.","agent.sources":"Sources",
+    "agent.fbBrand":"The live Agent is not available right now. Showing the latest weekly report that mentions {b}.","agent.noLive":"Live answers do not cover {b} yet. Showing the latest weekly report that mentions it.","agent.noNews":"Live answers do not cover {b} yet, and our weekly reports have no announcements from it so far. This does not mean the brand had no news.","agent.live":"AI live analysis, not checked by the team.","agent.sources":"Sources",
     "rep.note":"Each run is saved as a new report. Older reports are never overwritten. If the current week’s report isn’t available by 7:00 p.m. Taiwan time on the scheduled release day, our team will publish it manually.","rep.period":"Reporting period","rep.run":"Run date",
     "rep.pick":"Choose a week","pdf.btn":"Download PDF","pdf.hint":"Choose “Save as PDF” in the print window.","pdf.live":"Agent brand analysis","pdf.week":"Weekly report","pdf.made":"Created","pdf.warn":"Live AI analysis. It has not been checked by a person. Open the sources before using it.","pdf.warnWeek":"The live Agent was not available, so this is an approved weekly report. It may cover other brands.","pdf.foot":"Breakfast Atlas · CDPS-EMI G1 · Course project, not an official report from any brand","rep.src":"Source","rep.runTbd":"to be confirmed","rep.backfill":"Backfill","rep.scheduled":"Scheduled","rep.manual":"Published manually","rep.none":"No reports yet.","rep.qb":"What it means for Q Burger","rep.adv":"Q Burger could consider (inference)","rep.events":"Events",
     "ap.ai":"A. AI-use disclosure","ap.src":"B. Data sources and credits","ap.learn":"C. Learning journey",
@@ -49,7 +50,7 @@ const UI = {
     "agent.intro":`結果不會存檔。即時回應目前不太穩定，偶爾可能逾時。最多等待 ${CONFIG.AGENT_TIMEOUT_MS / 1000} 秒。`,
     "agent.district":"或選一個行政區：","agent.pick":"— 請選擇 —","agent.searching":`正在搜尋最新新聞並分析…（等待上限為 ${CONFIG.AGENT_TIMEOUT_MS / 1000} 秒）`,
     "agent.fallback":"即時 Agent 目前無法使用，改顯示最新一期週報。",
-    "agent.live":"AI 即時分析，未經組員查核。","agent.sources":"來源",
+    "agent.fbBrand":"即時 Agent 目前無法使用，改顯示最近一期提到「{b}」的週報。","agent.noLive":"{b}目前還不支援即時回答，改顯示最近一期有它消息的週報。","agent.noNews":"{b}目前還不支援即時回答，週報也還沒有收錄它的公告。這不代表品牌沒有動態。","agent.live":"AI 即時分析，未經組員查核。","agent.sources":"來源",
     "rep.note":"每次執行都另存新報告，舊報告不會被覆蓋。如果當週週報在預定發布日晚上 7:00（台灣時間）前還沒上線，會由我們團隊手動發布。","rep.period":"報告期間","rep.run":"執行日期",
     "rep.pick":"選擇週次","pdf.btn":"下載 PDF","pdf.hint":"在列印視窗選「另存為 PDF」。","pdf.live":"Agent 品牌分析","pdf.week":"週報","pdf.made":"產生時間","pdf.warn":"AI 即時分析，未經人工查核。使用前請打開來源確認。","pdf.warnWeek":"即時 Agent 無法使用，這份是已核准的週報，可能包含其他品牌。","pdf.foot":"Breakfast Atlas · CDPS-EMI G1 · 課程專題，非各品牌官方報告","rep.src":"來源","rep.runTbd":"待確認","rep.backfill":"回溯補跑","rep.scheduled":"排程執行","rep.manual":"手動發布","rep.none":"尚無報告。","rep.qb":"對 Q Burger 的意義","rep.adv":"Q Burger 可以考慮（推論）","rep.events":"事件",
     "ap.ai":"A. AI 使用揭露","ap.src":"B. 資料來源與版權致謝","ap.learn":"C. 學習歷程",
@@ -420,7 +421,8 @@ async function askAgent(payload) {
   };
 
   // The current live endpoint handles brand news.
-  if (CONFIG.AGENT_URL && payload.type === "brand" && payload.brand) {
+  const liveBrand = CONFIG.AGENT_BRANDS.includes(payload.brand);
+  if (CONFIG.AGENT_URL && payload.type === "brand" && liveBrand) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), CONFIG.AGENT_TIMEOUT_MS);
 
@@ -491,10 +493,11 @@ if (requestId !== agentRequestId) return;
       if (
         report.approved === true &&
         report.placeholder === false &&
-        (report.events || []).length > 0
+        (report.events || []).some((e) => !brandObj || e.brand === brandObj.name.en)
       ) {
         if (requestId !== agentRequestId) return;
-        showAgent(`<p class="note">${t("agent.fallback")}</p>` + reportHTML(report, meta),
+        const why = brandObj ? t(liveBrand ? "agent.fbBrand" : "agent.noLive").replace("{b}", brandName) : t("agent.fallback");
+        showAgent(`<p class="note">${esc(why)}</p>` + reportHTML(report, meta),
           { title: `${t("pdf.week")} ${repName(meta)}`, file: `Breakfast-Atlas_${meta.file.replace(".json", "")}`, warn: t("pdf.warnWeek") });
         return;
       }
@@ -503,7 +506,7 @@ if (requestId !== agentRequestId) return;
     }
   }
 
-  out.innerHTML = `<p class="note">${esc(unavailable)}</p>`;
+  out.innerHTML = `<p class="note">${esc(brandObj && !liveBrand && candidates.length ? t("agent.noNews").replace("{b}", brandName) : unavailable)}</p>`;
 }
 
 // ---------- audio guide ----------
