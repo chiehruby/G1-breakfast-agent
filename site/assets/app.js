@@ -11,7 +11,7 @@ const UI = {
     "draft":"DRAFT — Some parts still wait for team files: the live Agent, weekly reports and some videos and profiles.",
     "nav.home":"Home","nav.team":"Team","nav.summary":"Summary","nav.video":"Video","nav.analysis":"Analysis","nav.insights":"Insights",
     "nav.agent":"Agent","nav.reports":"Reports","nav.conclusion":"Conclusion","nav.appendix":"Appendix","nav.glossary":"Glossary",
-    "home.title":"Breakfast Atlas","home.lead":"Where does Q Burger lead, and where is it under threat, against three rival chains across Taipei's 12 districts?",
+    "home.title":"Breakfast Atlas","home.why":"Why Q Burger?","home.whyText":"Among the four brands we compare, Q Burger has the second most stores in Taipei and is present in all 12 districts. It leads in three districts but trails clearly in Xinyi and Songshan. Where should it defend, and where should it catch up? That is what we want to analyse.","home.lead":"Where does Q Burger lead, and where is it under threat, against three rival chains across Taipei's 12 districts?",
     "home.c1":"District map, MC, RS, PARTS","home.c2":"Ask the Agent about a rival","home.c3":"Weekly report history","home.c4":"2-minute project video",
     "ui.listen":"🔊 Listen","ui.stop":"■ Stop","team.collab":"How we worked together",
     "an.map":"District competition map","an.metric":"Show","an.mapnote":"Colour = stores per 10,000 residents. ≥ = lower bound (partial list). Grey = no data.",
@@ -20,8 +20,8 @@ const UI = {
     "agent.district":"Or pick a district:","agent.pick":"— choose —","agent.searching":`Searching the latest news and analysing… (up to ${CONFIG.AGENT_TIMEOUT_MS / 1000} seconds)`,
     "agent.fallback":"The live Agent is not available right now. Showing the latest weekly report instead.",
     "agent.live":"AI live analysis, not checked by the team.","agent.sources":"Sources",
-    "rep.note":"Each run is saved as a new report. Older reports are never overwritten.","rep.period":"Reporting period","rep.run":"Run date",
-    "rep.pick":"Choose a week","rep.src":"Source","rep.runTbd":"to be confirmed","rep.backfill":"Backfill","rep.scheduled":"Scheduled","rep.manual":"Published manually","rep.none":"No reports yet.","rep.qb":"What it means for Q Burger","rep.adv":"Q Burger could consider (inference)","rep.events":"Events",
+    "rep.note":"Each run is saved as a new report. Older reports are never overwritten. If the current week’s report isn’t available by 7:00 p.m. Taiwan time on the scheduled release day, our team will publish it manually.","rep.period":"Reporting period","rep.run":"Run date",
+    "rep.pick":"Choose a week","pdf.btn":"Download PDF","pdf.hint":"Choose “Save as PDF” in the print window.","pdf.live":"Agent brand analysis","pdf.week":"Weekly report","pdf.made":"Created","pdf.warn":"Live AI analysis. It has not been checked by a person. Open the sources before using it.","pdf.warnWeek":"The live Agent was not available, so this is an approved weekly report. It may cover other brands.","pdf.foot":"Breakfast Atlas · CDPS-EMI G1 · Course project, not an official report from any brand","rep.src":"Source","rep.runTbd":"to be confirmed","rep.backfill":"Backfill","rep.scheduled":"Scheduled","rep.manual":"Published manually","rep.none":"No reports yet.","rep.qb":"What it means for Q Burger","rep.adv":"Q Burger could consider (inference)","rep.events":"Events",
     "ap.ai":"A. AI-use disclosure","ap.src":"B. Data sources and credits","ap.learn":"C. Learning journey",
     "tbl.district":"District","tbl.pop":"Population (people)","tbl.brand":"Brand","tbl.stores":"Stores (count)","tbl.density":"Stores per 10,000 people","tbl.cov":"Data completeness",
     "ph":"Placeholder",
@@ -41,7 +41,7 @@ const UI = {
     "draft":"草稿：部分內容仍待組員交件（即時 Agent、週報、部分影片與簡介）。",
     "nav.home":"首頁","nav.team":"團隊","nav.summary":"執行摘要","nav.video":"影片","nav.analysis":"分析","nav.insights":"洞察",
     "nav.agent":"Agent","nav.reports":"週報","nav.conclusion":"結論","nav.appendix":"附錄","nav.glossary":"名詞表",
-    "home.title":"早餐地圖 Breakfast Atlas","home.lead":"Q Burger 在臺北 12 區面對三家對手，在哪裡領先、在哪裡受威脅？",
+    "home.title":"早餐地圖 Breakfast Atlas","home.why":"為什麼選 Q Burger？","home.whyText":"在我們比較的四個品牌中，Q Burger 在臺北的門市數排第二，12 區都有店。它在 3 區領先，但在信義和松山明顯落後。哪裡該守、哪裡該追，正是我們想分析的問題。","home.lead":"Q Burger 在臺北 12 區面對三家對手，在哪裡領先、在哪裡受威脅？",
     "home.c1":"行政區地圖、MC、RS、PARTS","home.c2":"請 Agent 分析對手","home.c3":"歷史週報","home.c4":"兩分鐘專題影片",
     "ui.listen":"🔊 語音導覽","ui.stop":"■ 停止","team.collab":"我們如何合作",
     "an.map":"行政區競爭地圖","an.metric":"顯示","an.mapnote":"顏色＝每萬人店數。灰色＝資料未齊。",
@@ -50,8 +50,8 @@ const UI = {
     "agent.district":"或選一個行政區：","agent.pick":"— 請選擇 —","agent.searching":`正在搜尋最新新聞並分析…（等待上限為 ${CONFIG.AGENT_TIMEOUT_MS / 1000} 秒）`,
     "agent.fallback":"即時 Agent 目前無法使用，改顯示最新一期週報。",
     "agent.live":"AI 即時分析，未經組員查核。","agent.sources":"來源",
-    "rep.note":"每次執行都另存新報告，舊報告不會被覆蓋。","rep.period":"報告期間","rep.run":"執行日期",
-    "rep.pick":"選擇週次","rep.src":"來源","rep.runTbd":"待確認","rep.backfill":"回溯補跑","rep.scheduled":"排程執行","rep.manual":"手動發布","rep.none":"尚無報告。","rep.qb":"對 Q Burger 的意義","rep.adv":"Q Burger 可以考慮（推論）","rep.events":"事件",
+    "rep.note":"每次執行都另存新報告，舊報告不會被覆蓋。如果當週週報在預定發布日晚上 7:00（台灣時間）前還沒上線，會由我們團隊手動發布。","rep.period":"報告期間","rep.run":"執行日期",
+    "rep.pick":"選擇週次","pdf.btn":"下載 PDF","pdf.hint":"在列印視窗選「另存為 PDF」。","pdf.live":"Agent 品牌分析","pdf.week":"週報","pdf.made":"產生時間","pdf.warn":"AI 即時分析，未經人工查核。使用前請打開來源確認。","pdf.warnWeek":"即時 Agent 無法使用，這份是已核准的週報，可能包含其他品牌。","pdf.foot":"Breakfast Atlas · CDPS-EMI G1 · 課程專題，非各品牌官方報告","rep.src":"來源","rep.runTbd":"待確認","rep.backfill":"回溯補跑","rep.scheduled":"排程執行","rep.manual":"手動發布","rep.none":"尚無報告。","rep.qb":"對 Q Burger 的意義","rep.adv":"Q Burger 可以考慮（推論）","rep.events":"事件",
     "ap.ai":"A. AI 使用揭露","ap.src":"B. 資料來源與版權致謝","ap.learn":"C. 學習歷程",
     "tbl.district":"行政區","tbl.pop":"人口（人）","tbl.brand":"品牌","tbl.stores":"店數（家）","tbl.density":"每萬人門市數（家）","tbl.cov":"資料完整度",
     "ph":"暫置內容",
@@ -366,7 +366,31 @@ function reportHTML(rep, meta) {
     <h3>${t("rep.qb")}</h3><p>${esc(loc(rep.q_burger_implication))}</p>${adv ? `<div class="rep-adv"><b>💡 ${t("rep.adv")}</b><p>${esc(loc(adv))}</p></div>` : ""}
     <h3>${t("rep.events")}</h3><ul class="ev-list">${(rep.events || []).map((e) => `<li><span class="ev-date">${esc((e.date || "").slice(5).replace("-", "/"))}</span><div><b>${esc(e.brand)}</b><br>${esc(loc(e.summary))} ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${t("rep.src")} ↗</a>` : ""}</div></li>`).join("") || "<li>—</li>"}</ul>`;
 }
-function renderReport() { const c = state.current; $("#reportView").innerHTML = c ? reportHTML(c.rep, c.meta) : ""; }
+function renderReport() { const c = state.current; $("#reportView").innerHTML = c ? reportHTML(c.rep, c.meta) + (c.rep ? pdfButton("report") : "") : ""; }
+
+// ---------- PDF export: fills a one-page layout and opens the browser's print window (Save as PDF) ----------
+const pdfButton = (kind) => `<p class="pdf-row"><button type="button" class="pdf-btn" data-pdf="${kind}">⬇ ${t("pdf.btn")}</button><span class="note">${t("pdf.hint")}</span></p>`;
+let agentPdf = null;
+function showAgent(html, info) {
+  agentPdf = { html, when: new Date(), ...info };
+  $("#agentOut").innerHTML = html + pdfButton("agent");
+}
+function exportPdf(kind) {
+  const c = state.current, weekly = (rep, meta) => ({ title: `${t("pdf.week")} ${repName(meta)}`, file: `Breakfast-Atlas_${meta.file.replace(".json", "")}`, html: reportHTML(rep, meta), when: new Date() });
+  const doc = kind === "report" ? c?.rep && weekly(c.rep, c.meta) : agentPdf;
+  if (!doc) return;
+  const d = doc.when, two = (n) => String(n).padStart(2, "0"), day = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+  let el = $("#printDoc");
+  if (!el) { el = document.createElement("article"); el.id = "printDoc"; document.body.append(el); }
+  el.innerHTML = `<header><b>Breakfast Atlas</b><span>${t("pdf.made")}: ${day} ${two(d.getHours())}:${two(d.getMinutes())}</span></header>
+    <h1>${esc(doc.title)}</h1>${doc.warn ? `<p class="pd-warn">⚠ ${esc(doc.warn)}</p>` : ""}<div class="pd-body">${doc.html}</div>
+    <footer>${t("pdf.foot")}<br>${esc(location.origin + location.pathname)}</footer>`;
+  const title = document.title;
+  document.title = doc.file || `Breakfast-Atlas_${doc.brand}_${day}`;  // the browser suggests this as the file name
+  document.body.classList.add("printing");
+  window.addEventListener("afterprint", () => { document.title = title; document.body.classList.remove("printing"); }, { once: true });
+  window.print();
+}
 
 // ---------- agent ----------
 let lastAgentPayload = null;
@@ -374,6 +398,9 @@ let agentRequestId = 0;
 
 async function askAgent(payload) {
   lastAgentPayload = { ...payload };
+  agentPdf = null;
+  const brandObj = state.density?.brands.find((b) => b.id === payload.brand), brandName = brandObj ? loc(brandObj.name) : "";
+  const pdfTitle = `${t("pdf.live")}${brandName ? `${state.lang === "zh" ? "：" : ": "}${brandName}` : ""}`;
   const requestId = ++agentRequestId;
   const out = $("#agentOut");
   out.innerHTML = `<p><span class="spinner"></span>${t("agent.searching")}</p>`;
@@ -422,8 +449,8 @@ if (requestId !== agentRequestId) return;
           ? "AI 即時分析，未人工查核"
           : "Live AI analysis, not manually verified";
 
-        out.innerHTML = `<p class="note">${esc(label)}</p>${mdLite(summary)}` +
-          (links ? `<ul>${links}</ul>` : "");
+        showAgent(`<p class="note">${esc(label)}</p>${mdLite(summary)}` +
+          (links ? `<ul class="ag-src">${links}</ul>` : ""), { title: pdfTitle, brand: payload.brand, warn: t("pdf.warn") });
         return;
       }
 
@@ -433,10 +460,10 @@ if (requestId !== agentRequestId) return;
         const dates = [result.run_date, period].filter(Boolean).join(" · ");
         const link = safeLink(result.report_url);
 
-        out.innerHTML = `<p class="note">${t("agent.fallback")}</p>` +
+        showAgent(`<p class="note">${t("agent.fallback")}</p>` +
           `${mdLite(summary)}` +
           (dates ? `<p class="note">${esc(dates)}</p>` : "") +
-          (link ? `<p>${link}</p>` : "");
+          (link ? `<p>${link}</p>` : ""), { title: t("pdf.week"), file: "Breakfast-Atlas_weekly-report", warn: t("pdf.warnWeek") });
         return;
       }
     } catch (error) {
@@ -466,8 +493,9 @@ if (requestId !== agentRequestId) return;
         report.placeholder === false &&
         (report.events || []).length > 0
       ) {
-        out.innerHTML =
-          `<p class="note">${t("agent.fallback")}</p>` + reportHTML(report, meta);
+        if (requestId !== agentRequestId) return;
+        showAgent(`<p class="note">${t("agent.fallback")}</p>` + reportHTML(report, meta),
+          { title: `${t("pdf.week")} ${repName(meta)}`, file: `Breakfast-Atlas_${meta.file.replace(".json", "")}`, warn: t("pdf.warnWeek") });
         return;
       }
     } catch (error) {
@@ -710,6 +738,7 @@ document.addEventListener("click", (e) => {
   else if (b.id === "menuBtn") { const open = $("#nav").classList.toggle("open"); b.setAttribute("aria-expanded", open); }
   else if (b.dataset.bio) openBio(b.dataset.bio);
   else if (b.dataset.rep) openReport(b.dataset.rep);
+  else if (b.dataset.pdf) exportPdf(b.dataset.pdf);
   else if (b.dataset.brand) askAgent({ type: "brand", brand: b.dataset.brand });
   else if (b.classList.contains("speak")) speak(b);
 });
