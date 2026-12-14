@@ -69,7 +69,9 @@ const UI = {
   }
 };
 
-const state = { hidden: new Set(), lang: localStorage.getItem("lang") || "en", content: null, density: null, districts: null, selectedDistrict: null, reports: [], current: null };
+// Browsers can block storage when another site shows this page in an iframe, so never let it stop the page.
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* blocked: keep for this visit only */ } } };
+const state = { hidden: new Set(), lang: store.get("lang") || "en", content: null, density: null, districts: null, selectedDistrict: null, reports: [], current: null };
 const $ = (s) => document.querySelector(s);
 const t = (k) => UI[state.lang][k] ?? k;
 const loc = (o) => (o && typeof o === "object" && ("en" in o || "zh" in o)) ? (o[state.lang] ?? o.en ?? "") : (o ?? "");
@@ -726,7 +728,7 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   if (b.id === "langBtn") {
   state.lang = state.lang === "en" ? "zh" : "en";
-  localStorage.setItem("lang", state.lang);
+  store.set("lang", state.lang);
   speechSynthesis?.cancel();
   renderAll();
 
@@ -734,7 +736,7 @@ document.addEventListener("click", (e) => {
     askAgent(lastAgentPayload);
   }
 }
-  else if (b.id === "themeBtn") { const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; localStorage.setItem("theme", n); renderAll(); }
+  else if (b.id === "themeBtn") { const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; store.set("theme", n); renderAll(); }
   else if (b.dataset.chipall) { state.hidden = b.dataset.chipall === "1" ? new Set() : new Set(state.density.brands.map((x) => x.id)); renderHero(); renderStoreMap(); }
   else if (b.id === "toTop") window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
   else if (b.dataset.chip) { const id = b.dataset.chip; state.hidden.has(id) ? state.hidden.delete(id) : state.hidden.add(id); renderHero(); renderStoreMap(); }
@@ -774,7 +776,7 @@ function withW15(base, w) {
 window.speechSynthesis?.getVoices();  // start loading voices early so the preferred ones are ready
 
 (async function init() {
-  const saved = localStorage.getItem("theme");
+  const saved = store.get("theme");
   if (saved) document.documentElement.dataset.theme = saved;
   else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
   renderStatic();
